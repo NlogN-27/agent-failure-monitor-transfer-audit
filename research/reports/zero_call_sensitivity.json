@@ -1,0 +1,59 @@
+{
+  "families": {
+    "computer_use": {
+      "baseline_mixed_units": 150,
+      "baseline_within_family_wu_auroc": 0.5816666666666667,
+      "full_mixed_units_touched": 0,
+      "without_zero_call_C_by_fold": {
+        "0": 10.0,
+        "1": 0.01,
+        "2": 10.0,
+        "3": 0.01,
+        "4": 10.0
+      },
+      "without_zero_call_mixed_units": 150,
+      "without_zero_call_wu_auroc": 0.5816666666666667,
+      "zero_call_failure_rate": 0.09090909090909091,
+      "zero_call_failures": 5,
+      "zero_call_runs": 55,
+      "zero_call_runs_in_full_mixed_units": 0,
+      "zero_call_units": 24
+    },
+    "mcp": {
+      "baseline_mixed_units": 461,
+      "baseline_within_family_wu_auroc": 0.6024945770065075,
+      "full_mixed_units_touched": 16,
+      "without_zero_call_C_by_fold": {
+        "0": 0.1,
+        "1": 10.0,
+        "2": 0.01,
+        "3": 0.1,
+        "4": 0.01
+      },
+      "without_zero_call_mixed_units": 459,
+      "without_zero_call_wu_auroc": 0.5942265795206971,
+      "zero_call_failure_rate": 1.0,
+      "zero_call_failures": 203,
+      "zero_call_runs": 203,
+      "zero_call_runs_in_full_mixed_units": 16,
+      "zero_call_units": 144
+    }
+  },
+  "frozen_input_sha256": {
+    "adapter_report": "60569580184db976b1f595f095d0f9bd3cc778c66c25851d61f900561ca876cb",
+    "coverage_report": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4",
+    "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
+    "external_source_manifest": "36bc4638c35ca0bb6e2c0e36c86a4770c38aa31328aaf9ff65c637dab54471eb",
+    "feature_code": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+    "feature_table": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+    "feature_table_logical": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+    "feature_table_manifest": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179",
+    "independence_report": "6ba2787a1dc3e4298c091fe1f8ea01215867a16d00c537a59ac8160917c8af5f",
+    "source_identity_report": "d99b1b3f09caaafdd8ba55415d8c5cf28efcbd801f66b13e9cc8010e8bbfa17f"
+  },
+  "frozen_results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+  "method": "remove complete 75%-progress runs with call_count == 0, then rerun the unchanged nested within-family reference",
+  "progress": 75,
+  "schema": "zero-call-sensitivity/1.0",
+  "status": "post-result reviewer-requested sensitivity; frozen result unchanged"
+}

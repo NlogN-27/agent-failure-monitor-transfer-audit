@@ -1,0 +1,184 @@
+{
+  "code_sha256": {
+    "scripts/run_manuscript_analysis.py": "a0a34797da402725876efd7e18723ca84cf2bbfac096bb6f1eb49d01becae681",
+    "src/trace_slicing/manuscript_analysis.py": "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47"
+  },
+  "content_policy": "identifiers, labels, scores and declared flags only; no task, message, tool, argument or output text",
+  "description": "one row per complete 75% target run of the frozen primary pairwise model in its held-out outer fold; label 1 = failure; alarm = calibrated_risk >= threshold; keep_<sensitivity> = retained by that declared family restriction (null outside its family); swe_source = declared SWE dataset breakdown",
+  "inputs": {
+    "execution_attempts_sha256": "9e57561e140ff6444c6dde3de3d3d7e2b837916fc3a4571226d3862a416984ae",
+    "frozen_code_sha256": {
+      "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+      "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+      "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "frozen_input_sha256": {
+      "adapter_report": "60569580184db976b1f595f095d0f9bd3cc778c66c25851d61f900561ca876cb",
+      "coverage_report": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4",
+      "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
+      "external_source_manifest": "36bc4638c35ca0bb6e2c0e36c86a4770c38aa31328aaf9ff65c637dab54471eb",
+      "feature_code": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+      "feature_table": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+      "feature_table_logical": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+      "feature_table_manifest": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179",
+      "independence_report": "6ba2787a1dc3e4298c091fe1f8ea01215867a16d00c537a59ac8160917c8af5f",
+      "source_identity_report": "d99b1b3f09caaafdd8ba55415d8c5cf28efcbd801f66b13e9cc8010e8bbfa17f"
+    },
+    "implementation_clarifications_sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae",
+    "preregistration_raw_sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad",
+    "results_path": "reports/failure_transfer_results.json",
+    "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+  },
+  "predictions": {
+    "columns": [
+      "run_id",
+      "family",
+      "unit_id",
+      "cluster_id",
+      "label",
+      "raw_score",
+      "calibrated_risk",
+      "threshold",
+      "alarm",
+      "mixed_unit",
+      "keep_computer_use_exclude_harness_bug",
+      "keep_computer_use_gelato_30b_only",
+      "keep_computer_use_exclude_status_only",
+      "keep_computer_use_exclude_step_counter_gap",
+      "keep_mcp_notion_postgres_only",
+      "swe_source"
+    ],
+    "logical_sha256": "98d35830d9a312a699e95c150a822be67a2ab8e6a51565ce07cc17495eace64d",
+    "path": "reports/failure_transfer_primary_predictions.parquet",
+    "rows": 105255,
+    "rows_by_family": {
+      "computer_use": 2166,
+      "general_assistant": 11200,
+      "mcp": 9644,
+      "swe": 82245
+    },
+    "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+  },
+  "schema": "failure-transfer-primary-predictions/0.1",
+  "software": {
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scipy": "1.15.1",
+    "sklearn": "1.6.1"
+  },
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-09
+  },
+  "verification": {
+    "computer_use": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "general_assistant": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "mcp": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "swe": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "failure-transfer-execution-attempts/0.1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "date": "2026-11-11",
+      "status": "failed_before_results_write",
+      "command": "python scripts/run_failure_transfer.py --execute",
+      "stage": "75% progress, SWE held out, pooled-linear diagnostic C selection",
+      "error": "LogisticRegression.predict_proba received NaN from rows outside the frozen complete-case mask",
+      "root_cause": "Ranker.score transformed and predicted every row before downstream metrics applied their complete-case mask",
+      "model_scores_printed": false,
+      "model_scores_saved": false,
+      "results_file_created": false,
+      "design_changed": false,
+      "fix": "Ranker.score predicts only rows complete on its selected columns and returns NaN for incomplete rows"
+    },
+    {
+      "attempt": 2,
+      "date": "2026-11-11",
+      "status": "terminated_by_30_minute_foreground_tool_timeout_before_results_write",
+      "command": "python scripts/run_failure_transfer.py --execute",
+      "progress": "completed 75% SWE holdout and began 75% MCP holdout",
+      "model_scores_printed": false,
+      "model_scores_saved": false,
+      "results_file_created": false,
+      "design_changed": false,
+      "next": "run the unchanged v2-frozen implementation as a background process"
+    },
+    {
+      "attempt": 3,
+      "date": "2026-11-11",
+      "status": "completed",
+      "command": "python scripts/run_failure_transfer.py --execute (background, unchanged implementation v2)",
+      "results_file": "reports/failure_transfer_results.json",
+      "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+      "result_branch": "no_signal",
+      "design_changed": false
+    }
+  ]
+}

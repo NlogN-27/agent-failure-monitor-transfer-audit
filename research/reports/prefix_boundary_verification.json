@@ -1,0 +1,25 @@
+{
+  "conclusion": "the published table and results use the call-fraction boundary because their manifest pins the verified structural_features.py hash",
+  "example": {
+    "call_fraction_call_count": 3.0,
+    "call_fraction_kept_events": 11,
+    "call_positions_zero_based": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "event_fraction_call_count": 1.0,
+    "event_fraction_kept_events": 9,
+    "events": 12,
+    "progress": 75
+  },
+  "feature_table_manifest_code_match": true,
+  "frozen_feature_code_sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+  "preregistration_feature_code_match": true,
+  "published_feature_table_logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+  "published_feature_table_sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+  "rule": "for N calls at progress p, keep ceil(p*N/100) calls and all events before the next call",
+  "schema": "prefix-boundary-verification/1.0",
+  "status": "deterministic verification of frozen feature boundary; no result changed"
+}

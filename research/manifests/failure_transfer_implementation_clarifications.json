@@ -1,0 +1,247 @@
+{
+  "decisions": [
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:pair_examples",
+        "src/trace_slicing/failure_transfer_model.py:run_weights"
+      ],
+      "decision": "Pairwise examples: every unit equal within family, every source family equal (family total U/F), unit weight shared equally by its pairs, each mirrored example half; no intercept. Run weights for pooled model, calibration and threshold: equal family, unit within family, run within unit; mean 1.",
+      "id": "pair_and_run_weights"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:outer_fold",
+        "src/trace_slicing/failure_transfer_model.py:select_threshold",
+        "src/trace_slicing/failure_transfer_model.py:operating_metrics"
+      ],
+      "decision": "Source calibration sigmoid and the <=10% false-alarm threshold use run weights on source calibration runs. Target false-alarm and detection rates are unweighted (deployment prevalence). Ranking metrics are equal-unit.",
+      "id": "calibration_and_operating_weights"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:cluster_bootstrap",
+        "src/trace_slicing/failure_transfer_model.py:holm",
+        "scripts/run_failure_transfer.py:execute"
+      ],
+      "decision": "Holm correction over the four held-out families, applied to one-sided paired task-cluster bootstrap p-values (2000 resamples, seed 31415) of primary minus call_count-only within-unit AUROC.",
+      "id": "holm_scope"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:classify_branch"
+      ],
+      "decision": "If more than one frozen branch holds, or none, the branch is 'mixed'. portable needs >=3 families meeting both ranking and false-alarm criteria; otherwise >=3 ranking families give ranking_only. Inclusive comparisons with 1e-12 tolerance.",
+      "id": "branch_overlap"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:within_family_reference"
+      ],
+      "decision": "'Five grouped folds': outer loop over the five manifest folds of the family; C chosen by leave-one-fold-out over the four training folds only, refit on all four; test fold never enters scaling, C selection or fitting; pooled out-of-fold unit credits give the AUROC.",
+      "id": "within_family_reference"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:fit_tree",
+        "src/trace_slicing/failure_transfer_model.py:shuffle_within_units",
+        "src/trace_slicing/failure_transfer_model.py:target_recalibration"
+      ],
+      "decision": "lbfgs logistic models are deterministic and fitted once (seed-invariant). Seeds 1729/2718/31415 drive the tree diagnostic, the within-source-unit outcome shuffle and the recalibration selection; the bootstrap uses seed 31415.",
+      "id": "seeds"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:_diagnostics",
+        "src/trace_slicing/failure_transfer_model.py:tree_grid",
+        "src/trace_slicing/failure_transfer_model.py:choose"
+      ],
+      "decision": "Pooled linear C and the tree configuration are selected by the primary criterion: mean equal-unit within-unit AUROC under leave-one-source-family-out validation on the fit partition; ties choose the smaller C or the simplest tree in grid order.",
+      "id": "diagnostic_selection"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:fit_calibration"
+      ],
+      "decision": "The calibration sigmoid must be nondecreasing. If the unconstrained slope is negative it is replaced by slope 0 and intercept logit(weighted failure prevalence) of the fitting runs; calibration_fallback is reported. Ranking always uses raw scores.",
+      "id": "nondecreasing_calibration"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:ABLATIONS",
+        "scripts/run_failure_transfer.py:execute"
+      ],
+      "decision": "Frozen feature-removal falsifications at 75%: without_call_count, without_count_length, without_repetition (groups in encoded_constants).",
+      "id": "ablation_groups"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:selection_order",
+        "src/trace_slicing/failure_transfer_model.py:target_recalibration"
+      ],
+      "decision": "20- and 100-label target recalibration per seed: complete target runs ordered by sha256(f'{seed}|{run_id}'), first n labelled; only the sigmoid is refitted (unweighted, nondecreasing rule); ranker and source threshold fixed; metrics on the remaining runs (all and mixed-unit); unit/cluster overlap counts reported; a one-class selection is reported unavailable. Not zero-target.",
+      "id": "target_recalibration"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:difficulty_oracle"
+      ],
+      "decision": "Task-difficulty oracle: the unit's failure rate among complete target runs, constant within the strict unit; within-unit AUROC is 0.5 by construction; pooled AUROC is a diagnostic of difficulty signal. Uses target labels.",
+      "id": "difficulty_oracle"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/target_assisted_baselines.py:task_key",
+        "src/trace_slicing/target_assisted_baselines.py:tool_names",
+        "src/trace_slicing/target_assisted_baselines.py:scores",
+        "src/trace_slicing/target_assisted_baselines.py:evaluate"
+      ],
+      "decision": "Target-assisted canonical-path adherence: per exact target task, consensus raw tool-name set = names in >50% of successful target traces (complete at 100%) from OTHER normalized model keys; >=3 references required; score 1 - Jaccard(75% prefix name set, consensus); within-unit AUROC on eligible runs plus eligibility counts. Raw names stay in memory. Not zero-target; never enters branches.",
+      "id": "canonical_path"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:lineage",
+        "src/trace_slicing/failure_transfer_model.py:lineage_holdout_keep",
+        "src/trace_slicing/failure_transfer_model.py:lineage_source_families",
+        "scripts/run_failure_transfer.py:secondary"
+      ],
+      "decision": "Shared model-lineage holdout: lineage identified only from the normalized model key by the encoded rules (unmatched keys such as gelato-30b and gta1-32b-baseline are unidentified and never dropped). For each target family, source runs whose lineage occurs in the target are dropped; target rows unchanged. Unavailable if the target has no identified lineage or fewer than two source families keep fit mixed units.",
+      "id": "lineage_holdout"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:breakdown",
+        "src/trace_slicing/failure_transfer_model.py:BREAKDOWNS"
+      ],
+      "decision": "MCP per-service (flags.mcp_service) and SWE per-dataset (flags.swe_source) equal-unit AUROC from the transfer, call_count-only and within-family unit credits.",
+      "id": "service_and_dataset_breakdowns"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:SENSITIVITIES",
+        "src/trace_slicing/failure_transfer_model.py:sensitivity_mask",
+        "src/trace_slicing/failure_transfer_model.py:check_sensitivity_counts",
+        "scripts/run_failure_transfer.py:secondary"
+      ],
+      "decision": "Predeclared restrictions apply to the named family only (other families unchanged) and rerun that family's hold-out transfer, call_count-only transfer and within-family reference at 75%. Frozen metadata mixed-unit counts (107, 76, 208) are enforced before execution; status-only and step-gap exclusions have no frozen count (computed: 150 and 140).",
+      "id": "family_restriction_sensitivities"
+    },
+    {
+      "code_paths": [
+        "scripts/run_failure_transfer.py:execute"
+      ],
+      "decision": "AgentDojo and Terminal-Bench 2 are not in the dataset manifest or feature table; they are outside the outer folds and never alter branches.",
+      "id": "extra_families"
+    },
+    {
+      "code_paths": [
+        "src/trace_slicing/failure_transfer_model.py:IsolationGuard",
+        "src/trace_slicing/failure_transfer_model.py:outer_fold"
+      ],
+      "decision": "IsolationGuard rejects target-family rows (or the within-family test fold) at scaler fitting, C selection, model fitting, calibration and threshold selection.",
+      "id": "target_isolation"
+    }
+  ],
+  "encoded_constants": {
+    "ablation_groups": {
+      "without_call_count": [
+        "call_count"
+      ],
+      "without_count_length": [
+        "call_count",
+        "unique_tool_count",
+        "longest_same_tool_run"
+      ],
+      "without_repetition": [
+        "repeated_tool_fraction",
+        "immediate_retry_rate",
+        "longest_same_tool_run",
+        "longest_same_tool_run_fraction",
+        "top_tool_share",
+        "first_tool_share",
+        "revisit_fraction",
+        "last_new_tool_position"
+      ]
+    },
+    "canonical_path": {
+      "min_references": 3,
+      "progress": 75,
+      "threshold": 0.5
+    },
+    "lineage_rules": [
+      [
+        "^claude",
+        "anthropic"
+      ],
+      [
+        "^(gpt|o\\d)",
+        "openai"
+      ],
+      [
+        "^(gemini|gemma)",
+        "google"
+      ],
+      [
+        "^qwen",
+        "qwen"
+      ],
+      [
+        "^deepseek",
+        "deepseek"
+      ],
+      [
+        "^glm",
+        "zhipu"
+      ],
+      [
+        "^grok",
+        "xai"
+      ],
+      [
+        "^kimi",
+        "moonshot"
+      ]
+    ],
+    "max_false_alarm_rate": 0.1,
+    "recalibration_sizes": [
+      20,
+      100
+    ],
+    "sensitivities": {
+      "computer_use_exclude_harness_bug": [
+        "computer_use",
+        "flags.harness_bug is false",
+        107
+      ],
+      "computer_use_exclude_status_only": [
+        "computer_use",
+        "flags.status_only is false",
+        null
+      ],
+      "computer_use_exclude_step_counter_gap": [
+        "computer_use",
+        "flags.step_counter_gap is false",
+        null
+      ],
+      "computer_use_gelato_30b_only": [
+        "computer_use",
+        "model_key == gelato-30b",
+        76
+      ],
+      "mcp_notion_postgres_only": [
+        "mcp",
+        "flags.mcp_service in {notion, postgres}",
+        208
+      ]
+    }
+  },
+  "model_results_included": false,
+  "preregistration": {
+    "canonical_sha256": "9b00c6dc37a584edd0239d6b89a092da2c91d81fb1ddb612ba2b20593be35e59",
+    "path": "manifests/failure_transfer_preregistration.json",
+    "raw_sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+  },
+  "recorded_at": "2026-11-11",
+  "schema": "failure-transfer-implementation-clarifications/0.1",
+  "status": "pre-result implementation clarification record; not the frozen preregistration"
+}

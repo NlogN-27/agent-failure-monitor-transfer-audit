@@ -1,0 +1,96 @@
+{
+  "schema": "failure-transfer-preregistration/0.1-draft",
+  "status": "SUPERSEDED by manifests/failure_transfer_preregistration.json; retained as the pre-freeze draft",
+  "paper_target": "major-venue main-track short paper",
+  "research_question": "Do content-free structural failure signals retain run-specific ranking and source-calibrated thresholds on an unseen agent-benchmark family?",
+  "agentpile": {
+    "version": "0.3.1",
+    "commit": "c8095e2d96e83271f9acd7701ad20cbdca6b399f",
+    "role": "normalization and provenance layer, not data boundary or research subject"
+  },
+  "families": [
+    {"id": "swe", "sources": ["swe_rebench_openhands", "swe_gym_openhands", "swe_smith_native"], "metadata_mixed_units": 2349},
+    {"id": "computer_use", "sources": ["gelato_osworld"], "metadata_mixed_units": 150, "status": "candidate pending adapter and independence audit"},
+    {"id": "mcp", "sources": ["mcpmark"], "metadata_mixed_units": 474},
+    {"id": "general_assistant", "sources": ["omnilingual_gaia2_eng"], "metadata_mixed_units": 1296}
+  ],
+  "eligibility": {
+    "sensitivity_families": [
+      "agentdojo: attack configuration changes within nominal units; zero strict mixed units",
+      "terminal_bench_2: predeclared structural-independence criterion fails against SWE"
+    ],
+    "gelato_osworld_sensitivity": [
+      "exclude every run containing exact harness bug output: Error: local variable 'resp' referenced before assignment; expected metadata mixed units 107",
+      "gelato-30b agent only; expected metadata mixed units 76",
+      "exclude 55 status-only runs with zero calls",
+      "exclude 193 runs with detected harness step-counter gaps"
+    ],
+    "primary_unit": ["family", "model_or_agent_configuration", "task"],
+    "unit_requires": ["at least one successful run", "at least one failed run", "identical benchmark version and harness/configuration"],
+    "minimum_mixed_units_per_family": 50,
+    "minimum_families": 4
+  },
+  "outer_folds": "leave one family out; target outcomes unavailable to preprocessing, feature selection, model selection, and threshold selection",
+  "primary_progress_fraction": 0.75,
+  "primary_metric": {
+    "name": "equal-unit within-unit AUROC",
+    "definition": "pair successful and failed runs only within identical model-task units; average pairwise ranking credit within unit, then units equally within family"
+  },
+  "primary_models": [
+    "L2 logistic regression on content-free structural features",
+    "gradient-boosted trees on the same features"
+  ],
+  "candidate_primary_features_after_coverage": [
+    "call_count",
+    "unique_tool_count",
+    "repeated_tool_fraction",
+    "immediate_retry_rate",
+    "longest_same_tool_run",
+    "longest_same_tool_run_fraction",
+    "top_tool_share",
+    "first_tool_share",
+    "tool_entropy",
+    "tool_transition_entropy",
+    "distinct_transition_ratio",
+    "revisit_fraction",
+    "last_new_tool_position"
+  ],
+  "feature_exclusions_before_freeze": {
+    "mean_reuse_distance": "zero conflates no repeated tool with a measured distance; convention frequency differs strongly by family",
+    "symbol_bigram_features": "ten correlated symbol-bigram features excluded from the independent-feature gate and primary set",
+    "pairing_actor_error_message_and_content_features": "source evidence is not equivalent across families"
+  },
+  "primary_training": "pairwise L2 linear ranker on source mixed units, with each success-failure difference included in both directions and equal unit/family weighting",
+  "source_only_calibration": "fit a monotonic sigmoid map on held-out source-family validation runs, then choose the 10% source false-alarm threshold; apply both unchanged to target",
+  "diagnostic_training": "pooled run-level ERM, which may learn stable task difficulty",
+  "comparators": [
+    "constant/prevalence",
+    "length only",
+    "event counts only",
+    "pooled ERM",
+    "task-difficulty oracle",
+    "dataset/model identity for pooled diagnostics",
+    "target-assisted canonical-path adherence (not zero-target)"
+  ],
+  "threshold": {
+    "selection": "source-family validation only",
+    "target_source_false_alarm_rate": 0.10,
+    "calibration_deviation_tolerance_points": 5
+  },
+  "result_branches": {
+    "portable": "zero-target within-unit AUROC >= 0.60 and >= 0.05 above length in at least 3/4 families, with false-alarm deviation <= 5 points",
+    "ranking_only": "ranking criterion holds but false-alarm deviation exceeds 5 points",
+    "benchmark_specific": "within-family AUROC >= 0.65 and transfer drop >= 0.10 or transfer AUROC <= 0.55 in at least 3 families",
+    "no_signal": "within-family AUROC < 0.65 in at least 3 families",
+    "mixed": "no branch dominates; report per-family without universal claim"
+  },
+  "gates_before_freeze": {
+    "adapter": ["all accepted metadata maps one-to-one to valid ATIF", "zero duplicate run IDs", "zero critical mismatches in 25 stratified runs per family", "mixed-unit counts reproduced"],
+    "independence": ["no exact cross-family task duplicates", "near-duplicate clusters grouped", "MCP primary subset retains >= 50 mixed units"],
+    "coverage": [">= 12 equivalent actor-agnostic content-free features", ">= 95% coverage in every family", "actor-specific counts excluded from primary features"]
+  },
+  "seeds": [1729, 2718, 31415],
+  "statistics": ["task-cluster bootstrap", "equal unit then equal family weighting", "Holm correction across four primary family contrasts"],
+  "excluded_claims": ["first cross-dataset detector", "causal mechanism", "universal signature", "deployment-ready stopping", "outcome-label equivalence"],
+  "freeze_rule": "freeze source/run/feature/split/code hashes before any target-family model result exists"
+}

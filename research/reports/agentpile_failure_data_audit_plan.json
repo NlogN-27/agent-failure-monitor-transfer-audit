@@ -1,0 +1,15 @@
+{
+  "agentpile_version": "0.3.1",
+  "datasets": [
+    "tau_bench",
+    "tau2_bench",
+    "swe_rebench_openhands",
+    "swe_gym_openhands",
+    "swe_smith",
+    "agentdojo"
+  ],
+  "execute": true,
+  "limit": null,
+  "schema": "agentpile-failure-data-audit-plan/0.1",
+  "spec_sha256": "5c3d5272f5d3c1294131ab6695982e6da211b05ef2751371e498a8def62fb9ce"
+}

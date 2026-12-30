@@ -1,0 +1,2959 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 31415,
+    "set": "source_eval",
+    "unit": "task cluster",
+    "within": "source family"
+  },
+  "code_sha256": {
+    "scripts/run_source_eval_operating_audit.py": "d2f53258df8e1d43ddabd50f77280bbe5c352ca668badd0514ded82a2dbea83b",
+    "src/trace_slicing/source_eval_operating_audit.py": "fd407a73f617aa7bf9f2317209991f0c929815cc51ea97e36e79471a35d71d57"
+  },
+  "descriptive_reading": {
+    "band": "|FPR - 0.10| <= 0.05, the frozen calibration criterion used as a descriptive reference only",
+    "by_fold": {
+      "computer_use": {
+        "deployment_run": {
+          "source_calibration_within_band": false,
+          "source_eval_ci95_contains_0_10": false,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": false,
+          "target_within_band": false
+        },
+        "equal_family_unit_run": {
+          "source_calibration_within_band": true,
+          "source_eval_ci95_contains_0_10": false,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": true,
+          "target_within_band": false
+        }
+      },
+      "general_assistant": {
+        "deployment_run": {
+          "source_calibration_within_band": false,
+          "source_eval_ci95_contains_0_10": false,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": false,
+          "target_within_band": false
+        },
+        "equal_family_unit_run": {
+          "source_calibration_within_band": true,
+          "source_eval_ci95_contains_0_10": true,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": true,
+          "target_within_band": false
+        }
+      },
+      "mcp": {
+        "deployment_run": {
+          "source_calibration_within_band": false,
+          "source_eval_ci95_contains_0_10": false,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": false,
+          "target_within_band": false
+        },
+        "equal_family_unit_run": {
+          "source_calibration_within_band": true,
+          "source_eval_ci95_contains_0_10": true,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": true,
+          "target_within_band": false
+        }
+      },
+      "swe": {
+        "deployment_run": {
+          "source_calibration_within_band": false,
+          "source_eval_ci95_contains_0_10": false,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": false,
+          "target_within_band": false
+        },
+        "equal_family_unit_run": {
+          "source_calibration_within_band": true,
+          "source_eval_ci95_contains_0_10": true,
+          "source_eval_ci95_contains_target_rate": false,
+          "source_eval_within_band": true,
+          "target_within_band": false
+        }
+      }
+    },
+    "status": "post-result descriptive"
+  },
+  "frozen_result_branch": "no_signal",
+  "inputs": {
+    "frozen_code_sha256": {
+      "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+      "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+      "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "frozen_input_sha256": {
+      "adapter_report": "60569580184db976b1f595f095d0f9bd3cc778c66c25851d61f900561ca876cb",
+      "coverage_report": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4",
+      "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
+      "external_source_manifest": "36bc4638c35ca0bb6e2c0e36c86a4770c38aa31328aaf9ff65c637dab54471eb",
+      "feature_code": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+      "feature_table": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+      "feature_table_logical": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+      "feature_table_manifest": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179",
+      "independence_report": "6ba2787a1dc3e4298c091fe1f8ea01215867a16d00c537a59ac8160917c8af5f",
+      "source_identity_report": "d99b1b3f09caaafdd8ba55415d8c5cf28efcbd801f66b13e9cc8010e8bbfa17f"
+    },
+    "implementation_clarifications_sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae",
+    "preregistration_raw_sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad",
+    "prior_audit_path": "reports/calibration_weighting_audit.json",
+    "prior_audit_sha256": "6afd897b1d5102cab72b80c89b0a0fba6e745eac9eaf7b8b034f9942edd5c52c",
+    "results_path": "reports/failure_transfer_results.json",
+    "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+    "reused_code_sha256": {
+      "src/trace_slicing/manuscript_analysis.py": "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47"
+    }
+  },
+  "method": [
+    "Every quantity in this report is post-result descriptive: computed after the frozen result, not preregistered, and it changes no frozen quantity or the no_signal branch.",
+    "The four outer folds are refitted with the unchanged ftm.outer_fold (primary pairwise linear model at 75% progress); tree, pooled, ablation and shuffle analyses are not run.",
+    "Before any rate is derived, all four folds are verified with the unchanged manuscript_analysis.verify_fold (C, C-selection table, coefficients, calibration, threshold, source row counts, isolation stages, target ranking, operating metrics, source-calibration metrics, source-eval ranking, primary_metrics and the frozen transfer AUROC bootstrap) and the rebuilt calibration, source-evaluation and target masks must reproduce the frozen source row counts, source-calibration and target operating metrics and source-eval ranking (rtol 1e-09, atol 1e-12).",
+    "After derivation the source-calibration and target confusion counts, threshold and weighted rates must equal reports/calibration_weighting_audit.json, which is read only.",
+    "Alarm = calibrated risk >= frozen threshold of the fold; the same map and threshold are applied to all three run sets.",
+    "Source calibration = complete source-family calibration-partition runs; source evaluation = complete source-family source_eval-partition runs, unused by any fitting, selection, calibration or threshold stage; target = all complete held-out-family runs.",
+    "deployment/run: every run counts once. equal-family/equal-unit/run: ftm.run_weights over the successful runs (false-alarm) or failed runs (detection) of the set; on source calibration this is the achieved weighted calibration rate, <= 0.10 by construction; with one target family it is equal unit, equal run within unit.",
+    "Source-evaluation bootstrap: task clusters resampled with replacement within each source family at its own cluster count; one numpy.random.default_rng(31415) per outer fold drawing families in sorted order; 2,000 resamples; drawn unit copies are separate units when weights are recomputed; equal-family aggregation retained in every resample; threshold and calibration held at their frozen values; percentile intervals; point estimates are the original-sample values.",
+    "The \u00b15 pp band around 0.10 is the frozen calibration criterion, used here as a descriptive reference, not a test."
+  ],
+  "per_fold": {
+    "computer_use": {
+      "C": 10.0,
+      "achieved_weighted_calibration_false_alarm_rate": 0.09422017804299504,
+      "achieved_weighted_calibration_minus_target": -0.005779821957004966,
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.5810600205347634,
+        "slope": 0.367320928334324
+      },
+      "differences": {
+        "deployment_run": {
+          "source_eval_minus_source_calibration_detection_rate": -0.0006858893882886186,
+          "source_eval_minus_source_calibration_false_alarm_rate": -0.0015719829535985504,
+          "target_minus_source_calibration_detection_rate": 0.09268182839602754,
+          "target_minus_source_calibration_false_alarm_rate": 0.5093031074885379,
+          "target_minus_source_eval_detection_rate": 0.09336771778431616,
+          "target_minus_source_eval_false_alarm_rate": 0.5108750904421365
+        },
+        "equal_family_unit_run": {
+          "source_eval_minus_source_calibration_detection_rate": -0.01335668449110236,
+          "source_eval_minus_source_calibration_false_alarm_rate": -0.03206730262066074,
+          "target_minus_source_calibration_detection_rate": -0.0067497676591279365,
+          "target_minus_source_calibration_false_alarm_rate": 0.40648904181516093,
+          "target_minus_source_eval_detection_rate": 0.006606916831974424,
+          "target_minus_source_eval_false_alarm_rate": 0.4385563444358217
+        }
+      },
+      "held_out_family": "computer_use",
+      "source_calibration": {
+        "by_family": {
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 784,
+              "fp": 71,
+              "tn": 750,
+              "tp": 78
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 862,
+              "detection_rate": 0.09048723897911833,
+              "false_alarm_denominator_runs": 821,
+              "false_alarm_rate": 0.08647990255785627,
+              "false_alarm_rate_minus_target": -0.013520097442143733
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 862,
+                "units": 375
+              },
+              "detection_rate": 0.10533333333333333,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 821,
+                "units": 359
+              },
+              "false_alarm_rate": 0.08124419684308264,
+              "false_alarm_rate_minus_target": -0.01875580315691737
+            },
+            "failures": 862,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1683,
+            "successes": 821,
+            "units": 574
+          },
+          "mcp": {
+            "clusters": 19,
+            "confusion": {
+              "fn": 693,
+              "fp": 63,
+              "tn": 292,
+              "tp": 389
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1082,
+              "detection_rate": 0.35951940850277264,
+              "false_alarm_denominator_runs": 355,
+              "false_alarm_rate": 0.17746478873239438,
+              "false_alarm_rate_minus_target": 0.07746478873239437
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1082,
+                "units": 344
+              },
+              "detection_rate": 0.3529554263565891,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 355,
+                "units": 138
+              },
+              "false_alarm_rate": 0.19384057971014496,
+              "false_alarm_rate_minus_target": 0.09384057971014495
+            },
+            "failures": 1082,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1437,
+            "successes": 355,
+            "units": 413
+          },
+          "swe": {
+            "clusters": 1944,
+            "confusion": {
+              "fn": 6645,
+              "fp": 10,
+              "tn": 5314,
+              "tp": 367
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7012,
+              "detection_rate": 0.052338847689674846,
+              "false_alarm_denominator_runs": 5324,
+              "false_alarm_rate": 0.0018782870022539444,
+              "false_alarm_rate_minus_target": -0.09812171299774607
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7012,
+                "units": 2052
+              },
+              "detection_rate": 0.1676819363222872,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5324,
+                "units": 1056
+              },
+              "false_alarm_rate": 0.007575757575757576,
+              "false_alarm_rate_minus_target": -0.09242424242424244
+            },
+            "failures": 7012,
+            "families": [
+              "swe"
+            ],
+            "runs": 12336,
+            "successes": 5324,
+            "units": 2777
+          }
+        },
+        "clusters": 2059,
+        "confusion": {
+          "fn": 8122,
+          "fp": 144,
+          "tn": 6356,
+          "tp": 834
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8956,
+          "detection_rate": 0.0931219294327825,
+          "false_alarm_denominator_runs": 6500,
+          "false_alarm_rate": 0.022153846153846152,
+          "false_alarm_rate_minus_target": -0.07784615384615386
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8956,
+            "units": 2771
+          },
+          "detection_rate": 0.20865689867073653,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 6500,
+            "units": 1553
+          },
+          "false_alarm_rate": 0.09422017804299504,
+          "false_alarm_rate_minus_target": -0.005779821957004966
+        },
+        "failures": 8956,
+        "families": [
+          "general_assistant",
+          "mcp",
+          "swe"
+        ],
+        "runs": 15456,
+        "successes": 6500,
+        "units": 3764
+      },
+      "source_eval": {
+        "by_family": {
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 756,
+              "fp": 93,
+              "tn": 725,
+              "tp": 112
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 868,
+              "detection_rate": 0.12903225806451613,
+              "false_alarm_denominator_runs": 818,
+              "false_alarm_rate": 0.1136919315403423,
+              "false_alarm_rate_minus_target": 0.01369193154034229
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 868,
+                "units": 393
+              },
+              "detection_rate": 0.12765055131467345,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 818,
+                "units": 364
+              },
+              "false_alarm_rate": 0.09752747252747251,
+              "false_alarm_rate_minus_target": -0.0024725274725274915
+            },
+            "failures": 868,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1686,
+            "successes": 818,
+            "units": 573
+          },
+          "mcp": {
+            "clusters": 18,
+            "confusion": {
+              "fn": 751,
+              "fp": 34,
+              "tn": 312,
+              "tp": 330
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1081,
+              "detection_rate": 0.30527289546716,
+              "false_alarm_denominator_runs": 346,
+              "false_alarm_rate": 0.09826589595375723,
+              "false_alarm_rate_minus_target": -0.0017341040462427737
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1081,
+                "units": 335
+              },
+              "detection_rate": 0.2833333333333333,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 346,
+                "units": 138
+              },
+              "false_alarm_rate": 0.08454106280193237,
+              "false_alarm_rate_minus_target": -0.015458937198067638
+            },
+            "failures": 1081,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1427,
+            "successes": 346,
+            "units": 400
+          },
+          "swe": {
+            "clusters": 2077,
+            "confusion": {
+              "fn": 6652,
+              "fp": 6,
+              "tn": 5292,
+              "tp": 389
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7041,
+              "detection_rate": 0.05524783411447238,
+              "false_alarm_denominator_runs": 5298,
+              "false_alarm_rate": 0.0011325028312570782,
+              "false_alarm_rate_minus_target": -0.09886749716874292
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7041,
+                "units": 2088
+              },
+              "detection_rate": 0.17491675789089578,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5298,
+                "units": 1063
+              },
+              "false_alarm_rate": 0.004390090937597993,
+              "false_alarm_rate_minus_target": -0.09560990906240201
+            },
+            "failures": 7041,
+            "families": [
+              "swe"
+            ],
+            "runs": 12339,
+            "successes": 5298,
+            "units": 2802
+          }
+        },
+        "clusters": 2191,
+        "confusion": {
+          "fn": 8159,
+          "fp": 133,
+          "tn": 6329,
+          "tp": 831
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8990,
+          "detection_rate": 0.09243604004449388,
+          "false_alarm_denominator_runs": 6462,
+          "false_alarm_rate": 0.020581863200247602,
+          "false_alarm_rate_minus_target": -0.0794181367997524
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8990,
+            "units": 2816
+          },
+          "detection_rate": 0.19530021417963417,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 6462,
+            "units": 1565
+          },
+          "false_alarm_rate": 0.0621528754223343,
+          "false_alarm_rate_minus_target": -0.0378471245776657
+        },
+        "failures": 8990,
+        "families": [
+          "general_assistant",
+          "mcp",
+          "swe"
+        ],
+        "runs": 15452,
+        "successes": 6462,
+        "units": 3775
+      },
+      "source_eval_bootstrap": {
+        "aggregation": "deployment_run pools runs; equal_family_unit_run averages families equally",
+        "by_family": {
+          "general_assistant": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.08119684074122793,
+                  0.18624419023806602
+                ],
+                "point": 0.12903225806451613,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.044338976200894595,
+                  0.19296967806981954
+                ],
+                "point": 0.1136919315403423,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.05566102379910541,
+                  0.09296967806981954
+                ],
+                "point": 0.01369193154034229,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.08573022959183674,
+                  0.17644661776691115
+                ],
+                "point": 0.12765055131467345,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.039999518304431596,
+                  0.16352211762324118
+                ],
+                "point": 0.09752747252747253,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.06000048169556841,
+                  0.06352211762324116
+                ],
+                "point": -0.0024725274725274776,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "mcp": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.2128966058545186,
+                  0.4157762226063681
+                ],
+                "point": 0.30527289546716,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.008848906819364915,
+                  0.22141747412160545
+                ],
+                "point": 0.09826589595375723,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09115109318063509,
+                  0.12141747412160545
+                ],
+                "point": -0.0017341040462427737,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.20053634171988402,
+                  0.383766760648053
+                ],
+                "point": 0.2833333333333333,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.009641211061665605,
+                  0.1851089213428251
+                ],
+                "point": 0.08454106280193237,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09035878893833439,
+                  0.08510892134282512
+                ],
+                "point": -0.015458937198067638,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "swe": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.04607223467743285,
+                  0.06475838018995751
+                ],
+                "point": 0.05524783411447238,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.00018354267384182755,
+                  0.0025087252487168625
+                ],
+                "point": 0.0011325028312570782,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09981645732615818,
+                  -0.09749127475128315
+                ],
+                "point": -0.09886749716874292,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.15279215506701196,
+                  0.19653921144463485
+                ],
+                "point": 0.17491675789089584,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0003089208686598245,
+                  0.010786938187253108
+                ],
+                "point": 0.004390090937597993,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09969107913134018,
+                  -0.0892130618127469
+                ],
+                "point": -0.09560990906240201,
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "conditional_on": "frozen threshold and calibration map",
+        "deployment_run": {
+          "detection_rate": {
+            "ci95": [
+              0.07815060040888845,
+              0.10790817501004078
+            ],
+            "point": 0.09243604004449388,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.009281915823195487,
+              0.03397325113188458
+            ],
+            "point": 0.020581863200247602,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.09071808417680452,
+              -0.06602674886811542
+            ],
+            "point": -0.0794181367997524,
+            "undefined_resamples": 0
+          }
+        },
+        "equal_family_unit_run": {
+          "detection_rate": {
+            "ci95": [
+              0.16242667015666856,
+              0.23325797900263437
+            ],
+            "point": 0.1953002141796342,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.02839136667347642,
+              0.09932194153481635
+            ],
+            "point": 0.062152875422334296,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.07160863332652358,
+              -0.0006780584651836527
+            ],
+            "point": -0.03784712457766571,
+            "undefined_resamples": 0
+          }
+        },
+        "families": {
+          "general_assistant": {
+            "clusters": 96,
+            "runs": 1686,
+            "units": 573
+          },
+          "mcp": {
+            "clusters": 18,
+            "runs": 1427,
+            "units": 400
+          },
+          "swe": {
+            "clusters": 2077,
+            "runs": 12339,
+            "units": 2802
+          }
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "resamples_missing_a_family": {
+          "detection_rate": 0,
+          "false_alarm_rate": 0
+        },
+        "rng": "one numpy.random.default_rng(seed) per outer fold; source families drawn in sorted order",
+        "seed": 31415,
+        "status": "post-result descriptive",
+        "unit": "task cluster",
+        "within": "source family"
+      },
+      "status": "post-result descriptive",
+      "target": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 361,
+            "confusion": {
+              "fn": 780,
+              "fp": 642,
+              "tn": 566,
+              "tp": 178
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 958,
+              "detection_rate": 0.18580375782881003,
+              "false_alarm_denominator_runs": 1208,
+              "false_alarm_rate": 0.5314569536423841,
+              "false_alarm_rate_minus_target": 0.4314569536423841
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 958,
+                "units": 402
+              },
+              "detection_rate": 0.2019071310116086,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 1208,
+                "units": 470
+              },
+              "false_alarm_rate": 0.500709219858156,
+              "false_alarm_rate_minus_target": 0.400709219858156
+            },
+            "failures": 958,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 2166,
+            "successes": 1208,
+            "units": 722
+          }
+        },
+        "clusters": 361,
+        "confusion": {
+          "fn": 780,
+          "fp": 642,
+          "tn": 566,
+          "tp": 178
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 958,
+          "detection_rate": 0.18580375782881003,
+          "false_alarm_denominator_runs": 1208,
+          "false_alarm_rate": 0.5314569536423841,
+          "false_alarm_rate_minus_target": 0.4314569536423841
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 1,
+            "runs": 958,
+            "units": 402
+          },
+          "detection_rate": 0.2019071310116086,
+          "false_alarm_denominator": {
+            "families": 1,
+            "runs": 1208,
+            "units": 470
+          },
+          "false_alarm_rate": 0.500709219858156,
+          "false_alarm_rate_minus_target": 0.400709219858156
+        },
+        "failures": 958,
+        "families": [
+          "computer_use"
+        ],
+        "runs": 2166,
+        "successes": 1208,
+        "units": 722
+      },
+      "threshold": 0.7092168582964621
+    },
+    "general_assistant": {
+      "C": 1.0,
+      "achieved_weighted_calibration_false_alarm_rate": 0.0998594762384602,
+      "achieved_weighted_calibration_minus_target": -0.00014052376153980695,
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.5312151832957259,
+        "slope": 0.0645672817774773
+      },
+      "differences": {
+        "deployment_run": {
+          "source_eval_minus_source_calibration_detection_rate": 0.020758787401052914,
+          "source_eval_minus_source_calibration_false_alarm_rate": 0.017970593064163376,
+          "target_minus_source_calibration_detection_rate": -0.3418677134595158,
+          "target_minus_source_calibration_false_alarm_rate": -0.2952249938183442,
+          "target_minus_source_eval_detection_rate": -0.3626265008605687,
+          "target_minus_source_eval_false_alarm_rate": -0.3131955868825076
+        },
+        "equal_family_unit_run": {
+          "source_eval_minus_source_calibration_detection_rate": 0.013365514297273465,
+          "source_eval_minus_source_calibration_false_alarm_rate": 0.0011723992338561195,
+          "target_minus_source_calibration_detection_rate": -0.07265411740959832,
+          "target_minus_source_calibration_false_alarm_rate": -0.0932893501993076,
+          "target_minus_source_eval_detection_rate": -0.08601963170687178,
+          "target_minus_source_eval_false_alarm_rate": -0.09446174943316372
+        }
+      },
+      "held_out_family": "general_assistant",
+      "source_calibration": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 55,
+            "confusion": {
+              "fn": 143,
+              "fp": 16,
+              "tn": 170,
+              "tp": 1
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 144,
+              "detection_rate": 0.006944444444444444,
+              "false_alarm_denominator_runs": 186,
+              "false_alarm_rate": 0.08602150537634409,
+              "false_alarm_rate_minus_target": -0.013978494623655913
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 144,
+                "units": 60
+              },
+              "detection_rate": 0.005555555555555556,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 186,
+                "units": 74
+              },
+              "false_alarm_rate": 0.07432432432432429,
+              "false_alarm_rate_minus_target": -0.02567567567567572
+            },
+            "failures": 144,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 330,
+            "successes": 186,
+            "units": 110
+          },
+          "mcp": {
+            "clusters": 19,
+            "confusion": {
+              "fn": 965,
+              "fp": 3,
+              "tn": 352,
+              "tp": 117
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1082,
+              "detection_rate": 0.10813308687615526,
+              "false_alarm_denominator_runs": 355,
+              "false_alarm_rate": 0.008450704225352112,
+              "false_alarm_rate_minus_target": -0.09154929577464789
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1082,
+                "units": 344
+              },
+              "detection_rate": 0.1019864341085271,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 355,
+                "units": 138
+              },
+              "false_alarm_rate": 0.00603864734299517,
+              "false_alarm_rate_minus_target": -0.09396135265700484
+            },
+            "failures": 1082,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1437,
+            "successes": 355,
+            "units": 413
+          },
+          "swe": {
+            "clusters": 1944,
+            "confusion": {
+              "fn": 4136,
+              "fp": 1740,
+              "tn": 3584,
+              "tp": 2876
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7012,
+              "detection_rate": 0.41015402167712495,
+              "false_alarm_denominator_runs": 5324,
+              "false_alarm_rate": 0.3268219383921863,
+              "false_alarm_rate_minus_target": 0.2268219383921863
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7012,
+                "units": 2052
+              },
+              "detection_rate": 0.18799302556549788,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5324,
+                "units": 1056
+              },
+              "false_alarm_rate": 0.21921545704806125,
+              "false_alarm_rate_minus_target": 0.11921545704806125
+            },
+            "failures": 7012,
+            "families": [
+              "swe"
+            ],
+            "runs": 12336,
+            "successes": 5324,
+            "units": 2777
+          }
+        },
+        "clusters": 2018,
+        "confusion": {
+          "fn": 5244,
+          "fp": 1759,
+          "tn": 4106,
+          "tp": 2994
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8238,
+          "detection_rate": 0.36343772760378734,
+          "false_alarm_denominator_runs": 5865,
+          "false_alarm_rate": 0.2999147485080989,
+          "false_alarm_rate_minus_target": 0.1999147485080989
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8238,
+            "units": 2456
+          },
+          "detection_rate": 0.0985116717431935,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 5865,
+            "units": 1268
+          },
+          "false_alarm_rate": 0.0998594762384602,
+          "false_alarm_rate_minus_target": -0.00014052376153980695
+        },
+        "failures": 8238,
+        "families": [
+          "computer_use",
+          "mcp",
+          "swe"
+        ],
+        "runs": 14103,
+        "successes": 5865,
+        "units": 3300
+      },
+      "source_eval": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 54,
+            "confusion": {
+              "fn": 137,
+              "fp": 10,
+              "tn": 172,
+              "tp": 5
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 142,
+              "detection_rate": 0.035211267605633804,
+              "false_alarm_denominator_runs": 182,
+              "false_alarm_rate": 0.054945054945054944,
+              "false_alarm_rate_minus_target": -0.04505494505494506
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 142,
+                "units": 61
+              },
+              "detection_rate": 0.07377049180327867,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 182,
+                "units": 71
+              },
+              "false_alarm_rate": 0.05633802816901407,
+              "false_alarm_rate_minus_target": -0.043661971830985934
+            },
+            "failures": 142,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 324,
+            "successes": 182,
+            "units": 108
+          },
+          "mcp": {
+            "clusters": 18,
+            "confusion": {
+              "fn": 1011,
+              "fp": 0,
+              "tn": 346,
+              "tp": 70
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1081,
+              "detection_rate": 0.06475485661424607,
+              "false_alarm_denominator_runs": 346,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1081,
+                "units": 335
+              },
+              "detection_rate": 0.06467661691542287,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 346,
+                "units": 138
+              },
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "failures": 1081,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1427,
+            "successes": 346,
+            "units": 400
+          },
+          "swe": {
+            "clusters": 2077,
+            "confusion": {
+              "fn": 3941,
+              "fp": 1842,
+              "tn": 3456,
+              "tp": 3100
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7041,
+              "detection_rate": 0.44027836954977984,
+              "false_alarm_denominator_runs": 5298,
+              "false_alarm_rate": 0.347678369195923,
+              "false_alarm_rate_minus_target": 0.24767836919592298
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7041,
+                "units": 2088
+              },
+              "detection_rate": 0.19718444940269927,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5298,
+                "units": 1063
+              },
+              "false_alarm_rate": 0.2467575982479349,
+              "false_alarm_rate_minus_target": 0.14675759824793488
+            },
+            "failures": 7041,
+            "families": [
+              "swe"
+            ],
+            "runs": 12339,
+            "successes": 5298,
+            "units": 2802
+          }
+        },
+        "clusters": 2149,
+        "confusion": {
+          "fn": 5089,
+          "fp": 1852,
+          "tn": 3974,
+          "tp": 3175
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8264,
+          "detection_rate": 0.38419651500484026,
+          "false_alarm_denominator_runs": 5826,
+          "false_alarm_rate": 0.3178853415722623,
+          "false_alarm_rate_minus_target": 0.21788534157226228
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8264,
+            "units": 2484
+          },
+          "detection_rate": 0.11187718604046697,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 5826,
+            "units": 1272
+          },
+          "false_alarm_rate": 0.10103187547231632,
+          "false_alarm_rate_minus_target": 0.0010318754723163126
+        },
+        "failures": 8264,
+        "families": [
+          "computer_use",
+          "mcp",
+          "swe"
+        ],
+        "runs": 14090,
+        "successes": 5826,
+        "units": 3310
+      },
+      "source_eval_bootstrap": {
+        "aggregation": "deployment_run pools runs; equal_family_unit_run averages families equally",
+        "by_family": {
+          "computer_use": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.006491425241425242,
+                  0.08197282730743316
+                ],
+                "point": 0.035211267605633804,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.12353106411103768
+                ],
+                "point": 0.054945054945054944,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  0.023531064111037663
+                ],
+                "point": -0.04505494505494506,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.0090829346092504,
+                  0.16071428571428573
+                ],
+                "point": 0.07377049180327869,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.132357370659107
+                ],
+                "point": 0.056338028169014086,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  0.03235737065910699
+                ],
+                "point": -0.04366197183098592,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "mcp": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.039594785966942665,
+                  0.10379842933624363
+                ],
+                "point": 0.06475485661424607,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "point": 0.0,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.1
+                ],
+                "point": -0.1,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.04261726729966911,
+                  0.09521060492905146
+                ],
+                "point": 0.06467661691542288,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "point": 0.0,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.1
+                ],
+                "point": -0.1,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "swe": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.41182113719784114,
+                  0.4677150286290174
+                ],
+                "point": 0.44027836954977984,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.32125108019362814,
+                  0.3753379560362221
+                ],
+                "point": 0.347678369195923,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  0.22125108019362813,
+                  0.2753379560362221
+                ],
+                "point": 0.24767836919592298,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.17848884686119626,
+                  0.21668651288006233
+                ],
+                "point": 0.1971844494026993,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.22495241500840787,
+                  0.26872211048078354
+                ],
+                "point": 0.2467575982479349,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  0.12495241500840787,
+                  0.16872211048078353
+                ],
+                "point": 0.14675759824793488,
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "conditional_on": "frozen threshold and calibration map",
+        "deployment_run": {
+          "detection_rate": {
+            "ci95": [
+              0.35803568133119174,
+              0.4097097575429812
+            ],
+            "point": 0.38419651500484026,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.29150139334552055,
+              0.34537455895105756
+            ],
+            "point": 0.3178853415722623,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              0.19150139334552055,
+              0.2453745589510576
+            ],
+            "point": 0.21788534157226228,
+            "undefined_resamples": 0
+          }
+        },
+        "equal_family_unit_run": {
+          "detection_rate": {
+            "ci95": [
+              0.08900313858066318,
+              0.14307345693247092
+            ],
+            "point": 0.11187718604046697,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.08128389949683511,
+              0.12648051086729928
+            ],
+            "point": 0.10103187547231633,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.0187161005031649,
+              0.02648051086729926
+            ],
+            "point": 0.0010318754723163265,
+            "undefined_resamples": 0
+          }
+        },
+        "families": {
+          "computer_use": {
+            "clusters": 54,
+            "runs": 324,
+            "units": 108
+          },
+          "mcp": {
+            "clusters": 18,
+            "runs": 1427,
+            "units": 400
+          },
+          "swe": {
+            "clusters": 2077,
+            "runs": 12339,
+            "units": 2802
+          }
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "resamples_missing_a_family": {
+          "detection_rate": 0,
+          "false_alarm_rate": 0
+        },
+        "rng": "one numpy.random.default_rng(seed) per outer fold; source families drawn in sorted order",
+        "seed": 31415,
+        "status": "post-result descriptive",
+        "unit": "task cluster",
+        "within": "source family"
+      },
+      "status": "post-result descriptive",
+      "target": {
+        "by_family": {
+          "general_assistant": {
+            "clusters": 640,
+            "confusion": {
+              "fn": 5534,
+              "fp": 26,
+              "tn": 5518,
+              "tp": 122
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 5656,
+              "detection_rate": 0.02157001414427157,
+              "false_alarm_denominator_runs": 5544,
+              "false_alarm_rate": 0.00468975468975469,
+              "false_alarm_rate_minus_target": -0.09531024531024532
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 5656,
+                "units": 2546
+              },
+              "detection_rate": 0.025857554333595184,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5544,
+                "units": 2486
+              },
+              "false_alarm_rate": 0.006570126039152587,
+              "false_alarm_rate_minus_target": -0.09342987396084741
+            },
+            "failures": 5656,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 11200,
+            "successes": 5544,
+            "units": 3813
+          }
+        },
+        "clusters": 640,
+        "confusion": {
+          "fn": 5534,
+          "fp": 26,
+          "tn": 5518,
+          "tp": 122
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 5656,
+          "detection_rate": 0.02157001414427157,
+          "false_alarm_denominator_runs": 5544,
+          "false_alarm_rate": 0.00468975468975469,
+          "false_alarm_rate_minus_target": -0.09531024531024532
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 1,
+            "runs": 5656,
+            "units": 2546
+          },
+          "detection_rate": 0.025857554333595184,
+          "false_alarm_denominator": {
+            "families": 1,
+            "runs": 5544,
+            "units": 2486
+          },
+          "false_alarm_rate": 0.006570126039152587,
+          "false_alarm_rate_minus_target": -0.09342987396084741
+        },
+        "failures": 5656,
+        "families": [
+          "general_assistant"
+        ],
+        "runs": 11200,
+        "successes": 5544,
+        "units": 3813
+      },
+      "threshold": 0.6340239607201381
+    },
+    "mcp": {
+      "C": 1.0,
+      "achieved_weighted_calibration_false_alarm_rate": 0.09988929110129484,
+      "achieved_weighted_calibration_minus_target": -0.00011070889870516687,
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.2184532651051278,
+        "slope": 0.05373723887440029
+      },
+      "differences": {
+        "deployment_run": {
+          "source_eval_minus_source_calibration_detection_rate": 0.020684843402431485,
+          "source_eval_minus_source_calibration_false_alarm_rate": 0.022721521460406013,
+          "target_minus_source_calibration_detection_rate": -0.25355041684397,
+          "target_minus_source_calibration_false_alarm_rate": -0.24263079896308548,
+          "target_minus_source_eval_detection_rate": -0.2742352602464015,
+          "target_minus_source_eval_false_alarm_rate": -0.2653523204234915
+        },
+        "equal_family_unit_run": {
+          "source_eval_minus_source_calibration_detection_rate": 0.0195192928711381,
+          "source_eval_minus_source_calibration_false_alarm_rate": 0.003346537901695118,
+          "target_minus_source_calibration_detection_rate": -0.016054959885247216,
+          "target_minus_source_calibration_false_alarm_rate": -0.09771064186382207,
+          "target_minus_source_eval_detection_rate": -0.035574252756385316,
+          "target_minus_source_eval_false_alarm_rate": -0.10105717976551719
+        }
+      },
+      "held_out_family": "mcp",
+      "source_calibration": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 55,
+            "confusion": {
+              "fn": 141,
+              "fp": 16,
+              "tn": 170,
+              "tp": 3
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 144,
+              "detection_rate": 0.020833333333333332,
+              "false_alarm_denominator_runs": 186,
+              "false_alarm_rate": 0.08602150537634409,
+              "false_alarm_rate_minus_target": -0.013978494623655913
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 144,
+                "units": 60
+              },
+              "detection_rate": 0.01666666666666667,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 186,
+                "units": 74
+              },
+              "false_alarm_rate": 0.07432432432432429,
+              "false_alarm_rate_minus_target": -0.02567567567567572
+            },
+            "failures": 144,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 330,
+            "successes": 186,
+            "units": 110
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 854,
+              "fp": 0,
+              "tn": 821,
+              "tp": 8
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 862,
+              "detection_rate": 0.009280742459396751,
+              "false_alarm_denominator_runs": 821,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 862,
+                "units": 375
+              },
+              "detection_rate": 0.015111111111111113,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 821,
+                "units": 359
+              },
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "failures": 862,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1683,
+            "successes": 821,
+            "units": 574
+          },
+          "swe": {
+            "clusters": 1944,
+            "confusion": {
+              "fn": 4480,
+              "fp": 1538,
+              "tn": 3786,
+              "tp": 2532
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7012,
+              "detection_rate": 0.36109526525955504,
+              "false_alarm_denominator_runs": 5324,
+              "false_alarm_rate": 0.28888054094665666,
+              "false_alarm_rate_minus_target": 0.18888054094665666
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7012,
+                "units": 2052
+              },
+              "detection_rate": 0.2036077438934048,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5324,
+                "units": 1056
+              },
+              "false_alarm_rate": 0.2253435489795602,
+              "false_alarm_rate_minus_target": 0.12534354897956018
+            },
+            "failures": 7012,
+            "families": [
+              "swe"
+            ],
+            "runs": 12336,
+            "successes": 5324,
+            "units": 2777
+          }
+        },
+        "clusters": 2095,
+        "confusion": {
+          "fn": 5475,
+          "fp": 1554,
+          "tn": 4777,
+          "tp": 2543
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8018,
+          "detection_rate": 0.31716138687952106,
+          "false_alarm_denominator_runs": 6331,
+          "false_alarm_rate": 0.245458853261728,
+          "false_alarm_rate_minus_target": 0.145458853261728
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8018,
+            "units": 2487
+          },
+          "detection_rate": 0.07846184055706085,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 6331,
+            "units": 1489
+          },
+          "false_alarm_rate": 0.09988929110129484,
+          "false_alarm_rate_minus_target": -0.00011070889870516687
+        },
+        "failures": 8018,
+        "families": [
+          "computer_use",
+          "general_assistant",
+          "swe"
+        ],
+        "runs": 14349,
+        "successes": 6331,
+        "units": 3461
+      },
+      "source_eval": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 54,
+            "confusion": {
+              "fn": 137,
+              "fp": 10,
+              "tn": 172,
+              "tp": 5
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 142,
+              "detection_rate": 0.035211267605633804,
+              "false_alarm_denominator_runs": 182,
+              "false_alarm_rate": 0.054945054945054944,
+              "false_alarm_rate_minus_target": -0.04505494505494506
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 142,
+                "units": 61
+              },
+              "detection_rate": 0.07377049180327867,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 182,
+                "units": 71
+              },
+              "false_alarm_rate": 0.05633802816901407,
+              "false_alarm_rate_minus_target": -0.043661971830985934
+            },
+            "failures": 142,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 324,
+            "successes": 182,
+            "units": 108
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 859,
+              "fp": 0,
+              "tn": 818,
+              "tp": 9
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 868,
+              "detection_rate": 0.010368663594470046,
+              "false_alarm_denominator_runs": 818,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 868,
+                "units": 393
+              },
+              "detection_rate": 0.012722646310432567,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 818,
+                "units": 364
+              },
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_minus_target": -0.1
+            },
+            "failures": 868,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1686,
+            "successes": 818,
+            "units": 573
+          },
+          "swe": {
+            "clusters": 2077,
+            "confusion": {
+              "fn": 4335,
+              "fp": 1679,
+              "tn": 3619,
+              "tp": 2706
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7041,
+              "detection_rate": 0.38432040903280784,
+              "false_alarm_denominator_runs": 5298,
+              "false_alarm_rate": 0.3169120422801057,
+              "false_alarm_rate_minus_target": 0.21691204228010572
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7041,
+                "units": 2088
+              },
+              "detection_rate": 0.2074502621708856,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 5298,
+                "units": 1063
+              },
+              "false_alarm_rate": 0.2533694588399558,
+              "false_alarm_rate_minus_target": 0.1533694588399558
+            },
+            "failures": 7041,
+            "families": [
+              "swe"
+            ],
+            "runs": 12339,
+            "successes": 5298,
+            "units": 2802
+          }
+        },
+        "clusters": 2227,
+        "confusion": {
+          "fn": 5331,
+          "fp": 1689,
+          "tn": 4609,
+          "tp": 2720
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 8051,
+          "detection_rate": 0.33784623028195254,
+          "false_alarm_denominator_runs": 6298,
+          "false_alarm_rate": 0.268180374722134,
+          "false_alarm_rate_minus_target": 0.168180374722134
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 8051,
+            "units": 2542
+          },
+          "detection_rate": 0.09798113342819895,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 6298,
+            "units": 1498
+          },
+          "false_alarm_rate": 0.10323582900298996,
+          "false_alarm_rate_minus_target": 0.003235829002989951
+        },
+        "failures": 8051,
+        "families": [
+          "computer_use",
+          "general_assistant",
+          "swe"
+        ],
+        "runs": 14349,
+        "successes": 6298,
+        "units": 3483
+      },
+      "source_eval_bootstrap": {
+        "aggregation": "deployment_run pools runs; equal_family_unit_run averages families equally",
+        "by_family": {
+          "computer_use": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.006491425241425242,
+                  0.08197282730743316
+                ],
+                "point": 0.035211267605633804,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.12353106411103768
+                ],
+                "point": 0.054945054945054944,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  0.023531064111037663
+                ],
+                "point": -0.04505494505494506,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.0090829346092504,
+                  0.16071428571428573
+                ],
+                "point": 0.07377049180327869,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.132357370659107
+                ],
+                "point": 0.056338028169014086,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  0.03235737065910699
+                ],
+                "point": -0.04366197183098592,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "general_assistant": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.0033295414555396686,
+                  0.020230853085232803
+                ],
+                "point": 0.010368663594470046,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "point": 0.0,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.1
+                ],
+                "point": -0.1,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.003603119248280538,
+                  0.02452344891815009
+                ],
+                "point": 0.01272264631043257,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "point": 0.0,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.1
+                ],
+                "point": -0.1,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "swe": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.35891327975446624,
+                  0.41046827175109274
+                ],
+                "point": 0.38432040903280784,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.2921562970543779,
+                  0.3411164670812167
+                ],
+                "point": 0.3169120422801057,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  0.1921562970543779,
+                  0.24111646708121667
+                ],
+                "point": 0.21691204228010572,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.1902585460091105,
+                  0.22540195266509813
+                ],
+                "point": 0.20745026217088558,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.2312762190353459,
+                  0.27538636481868306
+                ],
+                "point": 0.25336945883995576,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  0.1312762190353459,
+                  0.17538636481868305
+                ],
+                "point": 0.15336945883995576,
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "conditional_on": "frozen threshold and calibration map",
+        "deployment_run": {
+          "detection_rate": {
+            "ci95": [
+              0.31426708377346224,
+              0.36118887521691756
+            ],
+            "point": 0.33784623028195254,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.24668177190022045,
+              0.2897831372122004
+            ],
+            "point": 0.268180374722134,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              0.14668177190022044,
+              0.1897831372122004
+            ],
+            "point": 0.168180374722134,
+            "undefined_resamples": 0
+          }
+        },
+        "equal_family_unit_run": {
+          "detection_rate": {
+            "ci95": [
+              0.07514791433998814,
+              0.12755377943540452
+            ],
+            "point": 0.09798113342819896,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.08361772876874747,
+              0.12937880854373784
+            ],
+            "point": 0.10323582900298994,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.01638227123125254,
+              0.029378808543737832
+            ],
+            "point": 0.0032358290029899373,
+            "undefined_resamples": 0
+          }
+        },
+        "families": {
+          "computer_use": {
+            "clusters": 54,
+            "runs": 324,
+            "units": 108
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "runs": 1686,
+            "units": 573
+          },
+          "swe": {
+            "clusters": 2077,
+            "runs": 12339,
+            "units": 2802
+          }
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "resamples_missing_a_family": {
+          "detection_rate": 0,
+          "false_alarm_rate": 0
+        },
+        "rng": "one numpy.random.default_rng(seed) per outer fold; source families drawn in sorted order",
+        "seed": 31415,
+        "status": "post-result descriptive",
+        "unit": "task cluster",
+        "within": "source family"
+      },
+      "status": "post-result descriptive",
+      "target": {
+        "by_family": {
+          "mcp": {
+            "clusters": 127,
+            "confusion": {
+              "fn": 7375,
+              "fp": 5,
+              "tn": 1763,
+              "tp": 501
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 7876,
+              "detection_rate": 0.06361097003555104,
+              "false_alarm_denominator_runs": 1768,
+              "false_alarm_rate": 0.002828054298642534,
+              "false_alarm_rate_minus_target": -0.09717194570135747
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 7876,
+                "units": 2461
+              },
+              "detection_rate": 0.06240688067181363,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 1768,
+                "units": 765
+              },
+              "false_alarm_rate": 0.002178649237472767,
+              "false_alarm_rate_minus_target": -0.09782135076252724
+            },
+            "failures": 7876,
+            "families": [
+              "mcp"
+            ],
+            "runs": 9644,
+            "successes": 1768,
+            "units": 2765
+          }
+        },
+        "clusters": 127,
+        "confusion": {
+          "fn": 7375,
+          "fp": 5,
+          "tn": 1763,
+          "tp": 501
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 7876,
+          "detection_rate": 0.06361097003555104,
+          "false_alarm_denominator_runs": 1768,
+          "false_alarm_rate": 0.002828054298642534,
+          "false_alarm_rate_minus_target": -0.09717194570135747
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 1,
+            "runs": 7876,
+            "units": 2461
+          },
+          "detection_rate": 0.06240688067181363,
+          "false_alarm_denominator": {
+            "families": 1,
+            "runs": 1768,
+            "units": 765
+          },
+          "false_alarm_rate": 0.002178649237472767,
+          "false_alarm_rate_minus_target": -0.09782135076252724
+        },
+        "failures": 7876,
+        "families": [
+          "mcp"
+        ],
+        "runs": 9644,
+        "successes": 1768,
+        "units": 2765
+      },
+      "threshold": 0.5612298133152618
+    },
+    "swe": {
+      "C": 10.0,
+      "achieved_weighted_calibration_false_alarm_rate": 0.08845938708479582,
+      "achieved_weighted_calibration_minus_target": -0.011540612915204182,
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.24448637666640452,
+        "slope": 0.104768139910392
+      },
+      "differences": {
+        "deployment_run": {
+          "source_eval_minus_source_calibration_detection_rate": -0.03507231319777701,
+          "source_eval_minus_source_calibration_false_alarm_rate": -0.010646654142474683,
+          "target_minus_source_calibration_detection_rate": 0.7609290189217608,
+          "target_minus_source_calibration_false_alarm_rate": 0.9242477190221885,
+          "target_minus_source_eval_detection_rate": 0.7960013321195378,
+          "target_minus_source_eval_false_alarm_rate": 0.9348943731646632
+        },
+        "equal_family_unit_run": {
+          "source_eval_minus_source_calibration_detection_rate": -0.03437060041571993,
+          "source_eval_minus_source_calibration_false_alarm_rate": -0.018423290410609736,
+          "target_minus_source_calibration_detection_rate": 0.471504360278514,
+          "target_minus_source_calibration_false_alarm_rate": 0.8146413187906356,
+          "target_minus_source_eval_detection_rate": 0.5058749606942339,
+          "target_minus_source_eval_false_alarm_rate": 0.8330646092012454
+        }
+      },
+      "held_out_family": "swe",
+      "source_calibration": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 55,
+            "confusion": {
+              "fn": 101,
+              "fp": 39,
+              "tn": 147,
+              "tp": 43
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 144,
+              "detection_rate": 0.2986111111111111,
+              "false_alarm_denominator_runs": 186,
+              "false_alarm_rate": 0.20967741935483872,
+              "false_alarm_rate_minus_target": 0.10967741935483871
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 144,
+                "units": 60
+              },
+              "detection_rate": 0.33055555555555555,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 186,
+                "units": 74
+              },
+              "false_alarm_rate": 0.2184684684684684,
+              "false_alarm_rate_minus_target": 0.1184684684684684
+            },
+            "failures": 144,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 330,
+            "successes": 186,
+            "units": 110
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 845,
+              "fp": 6,
+              "tn": 815,
+              "tp": 17
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 862,
+              "detection_rate": 0.019721577726218097,
+              "false_alarm_denominator_runs": 821,
+              "false_alarm_rate": 0.007308160779537149,
+              "false_alarm_rate_minus_target": -0.09269183922046285
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 862,
+                "units": 375
+              },
+              "detection_rate": 0.02355555555555556,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 821,
+                "units": 359
+              },
+              "false_alarm_rate": 0.010677808727948004,
+              "false_alarm_rate_minus_target": -0.089322191272052
+            },
+            "failures": 862,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1683,
+            "successes": 821,
+            "units": 574
+          },
+          "mcp": {
+            "clusters": 19,
+            "confusion": {
+              "fn": 908,
+              "fp": 12,
+              "tn": 343,
+              "tp": 174
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1082,
+              "detection_rate": 0.16081330868761554,
+              "false_alarm_denominator_runs": 355,
+              "false_alarm_rate": 0.03380281690140845,
+              "false_alarm_rate_minus_target": -0.06619718309859156
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1082,
+                "units": 344
+              },
+              "detection_rate": 0.1460755813953488,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 355,
+                "units": 138
+              },
+              "false_alarm_rate": 0.036231884057971016,
+              "false_alarm_rate_minus_target": -0.063768115942029
+            },
+            "failures": 1082,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1437,
+            "successes": 355,
+            "units": 413
+          }
+        },
+        "clusters": 170,
+        "confusion": {
+          "fn": 1854,
+          "fp": 57,
+          "tn": 1305,
+          "tp": 234
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 2088,
+          "detection_rate": 0.11206896551724138,
+          "false_alarm_denominator_runs": 1362,
+          "false_alarm_rate": 0.04185022026431718,
+          "false_alarm_rate_minus_target": -0.058149779735682826
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 2088,
+            "units": 779
+          },
+          "detection_rate": 0.1667288975021533,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 1362,
+            "units": 571
+          },
+          "false_alarm_rate": 0.08845938708479582,
+          "false_alarm_rate_minus_target": -0.011540612915204182
+        },
+        "failures": 2088,
+        "families": [
+          "computer_use",
+          "general_assistant",
+          "mcp"
+        ],
+        "runs": 3450,
+        "successes": 1362,
+        "units": 1097
+      },
+      "source_eval": {
+        "by_family": {
+          "computer_use": {
+            "clusters": 54,
+            "confusion": {
+              "fn": 107,
+              "fp": 31,
+              "tn": 151,
+              "tp": 35
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 142,
+              "detection_rate": 0.24647887323943662,
+              "false_alarm_denominator_runs": 182,
+              "false_alarm_rate": 0.17032967032967034,
+              "false_alarm_rate_minus_target": 0.07032967032967033
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 142,
+                "units": 61
+              },
+              "detection_rate": 0.2732240437158469,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 182,
+                "units": 71
+              },
+              "false_alarm_rate": 0.18075117370892016,
+              "false_alarm_rate_minus_target": 0.08075117370892015
+            },
+            "failures": 142,
+            "families": [
+              "computer_use"
+            ],
+            "runs": 324,
+            "successes": 182,
+            "units": 108
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "confusion": {
+              "fn": 852,
+              "fp": 5,
+              "tn": 813,
+              "tp": 16
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 868,
+              "detection_rate": 0.018433179723502304,
+              "false_alarm_denominator_runs": 818,
+              "false_alarm_rate": 0.006112469437652812,
+              "false_alarm_rate_minus_target": -0.0938875305623472
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 868,
+                "units": 393
+              },
+              "detection_rate": 0.02459711620016963,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 818,
+                "units": 364
+              },
+              "false_alarm_rate": 0.006410256410256408,
+              "false_alarm_rate_minus_target": -0.09358974358974359
+            },
+            "failures": 868,
+            "families": [
+              "general_assistant"
+            ],
+            "runs": 1686,
+            "successes": 818,
+            "units": 573
+          },
+          "mcp": {
+            "clusters": 18,
+            "confusion": {
+              "fn": 971,
+              "fp": 6,
+              "tn": 340,
+              "tp": 110
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 1081,
+              "detection_rate": 0.10175763182238667,
+              "false_alarm_denominator_runs": 346,
+              "false_alarm_rate": 0.017341040462427744,
+              "false_alarm_rate_minus_target": -0.08265895953757227
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 1081,
+                "units": 335
+              },
+              "detection_rate": 0.09925373134328358,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 346,
+                "units": 138
+              },
+              "false_alarm_rate": 0.022946859903381644,
+              "false_alarm_rate_minus_target": -0.07705314009661836
+            },
+            "failures": 1081,
+            "families": [
+              "mcp"
+            ],
+            "runs": 1427,
+            "successes": 346,
+            "units": 400
+          }
+        },
+        "clusters": 168,
+        "confusion": {
+          "fn": 1930,
+          "fp": 42,
+          "tn": 1304,
+          "tp": 161
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 2091,
+          "detection_rate": 0.07699665231946437,
+          "false_alarm_denominator_runs": 1346,
+          "false_alarm_rate": 0.031203566121842496,
+          "false_alarm_rate_minus_target": -0.06879643387815751
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 3,
+            "runs": 2091,
+            "units": 789
+          },
+          "detection_rate": 0.13235829708643337,
+          "false_alarm_denominator": {
+            "families": 3,
+            "runs": 1346,
+            "units": 573
+          },
+          "false_alarm_rate": 0.07003609667418609,
+          "false_alarm_rate_minus_target": -0.029963903325813918
+        },
+        "failures": 2091,
+        "families": [
+          "computer_use",
+          "general_assistant",
+          "mcp"
+        ],
+        "runs": 3437,
+        "successes": 1346,
+        "units": 1081
+      },
+      "source_eval_bootstrap": {
+        "aggregation": "deployment_run pools runs; equal_family_unit_run averages families equally",
+        "by_family": {
+          "computer_use": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.15093965259059597,
+                  0.3541761363636363
+                ],
+                "point": 0.24647887323943662,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.09882529546321006,
+                  0.2564144736842105
+                ],
+                "point": 0.17032967032967034,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.001174704536789945,
+                  0.15641447368421046
+                ],
+                "point": 0.07032967032967033,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.17513771186440674,
+                  0.37692622950819665
+                ],
+                "point": 0.273224043715847,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0969648093841642,
+                  0.2807047584715212
+                ],
+                "point": 0.18075117370892016,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.0030351906158358095,
+                  0.18070475847152118
+                ],
+                "point": 0.08075117370892015,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "general_assistant": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.008828783718300759,
+                  0.030525263540530714
+                ],
+                "point": 0.018433179723502304,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0011792105584816765,
+                  0.012987781449319908
+                ],
+                "point": 0.006112469437652812,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09882078944151833,
+                  -0.0870122185506801
+                ],
+                "point": -0.0938875305623472,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.011784016636957812,
+                  0.03943867673394317
+                ],
+                "point": 0.024597116200169633,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0008959375539071934,
+                  0.014228076575637547
+                ],
+                "point": 0.006410256410256409,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.09910406244609282,
+                  -0.08577192342436246
+                ],
+                "point": -0.09358974358974359,
+                "undefined_resamples": 0
+              }
+            }
+          },
+          "mcp": {
+            "deployment_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.06237482814606156,
+                  0.1522177361961662
+                ],
+                "point": 0.10175763182238667,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.052649122807017446
+                ],
+                "point": 0.017341040462427744,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.04735087719298256
+                ],
+                "point": -0.08265895953757227,
+                "undefined_resamples": 0
+              }
+            },
+            "equal_family_unit_run": {
+              "detection_rate": {
+                "ci95": [
+                  0.0648305433996276,
+                  0.13998757223162991
+                ],
+                "point": 0.09925373134328358,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate": {
+                "ci95": [
+                  0.0,
+                  0.05952876984126981
+                ],
+                "point": 0.02294685990338164,
+                "undefined_resamples": 0
+              },
+              "false_alarm_rate_minus_target": {
+                "ci95": [
+                  -0.1,
+                  -0.04047123015873019
+                ],
+                "point": -0.07705314009661837,
+                "undefined_resamples": 0
+              }
+            }
+          }
+        },
+        "conditional_on": "frozen threshold and calibration map",
+        "deployment_run": {
+          "detection_rate": {
+            "ci95": [
+              0.05515298668448507,
+              0.10421852955900417
+            ],
+            "point": 0.07699665231946437,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.018880459624174707,
+              0.046729160234059056
+            ],
+            "point": 0.031203566121842496,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.0811195403758253,
+              -0.05327083976594095
+            ],
+            "point": -0.06879643387815751,
+            "undefined_resamples": 0
+          }
+        },
+        "equal_family_unit_run": {
+          "detection_rate": {
+            "ci95": [
+              0.09657215921532894,
+              0.1708446014228652
+            ],
+            "point": 0.1323582970864334,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate": {
+            "ci95": [
+              0.04109777430512993,
+              0.10497109098755597
+            ],
+            "point": 0.07003609667418607,
+            "undefined_resamples": 0
+          },
+          "false_alarm_rate_minus_target": {
+            "ci95": [
+              -0.058902225694870074,
+              0.004971090987555964
+            ],
+            "point": -0.02996390332581393,
+            "undefined_resamples": 0
+          }
+        },
+        "families": {
+          "computer_use": {
+            "clusters": 54,
+            "runs": 324,
+            "units": 108
+          },
+          "general_assistant": {
+            "clusters": 96,
+            "runs": 1686,
+            "units": 573
+          },
+          "mcp": {
+            "clusters": 18,
+            "runs": 1427,
+            "units": 400
+          }
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "resamples_missing_a_family": {
+          "detection_rate": 0,
+          "false_alarm_rate": 0
+        },
+        "rng": "one numpy.random.default_rng(seed) per outer fold; source families drawn in sorted order",
+        "seed": 31415,
+        "status": "post-result descriptive",
+        "unit": "task cluster",
+        "within": "source family"
+      },
+      "status": "post-result descriptive",
+      "target": {
+        "by_family": {
+          "swe": {
+            "clusters": 13377,
+            "confusion": {
+              "fn": 5860,
+              "fp": 34880,
+              "tn": 1224,
+              "tp": 40281
+            },
+            "deployment_run": {
+              "detection_denominator_runs": 46141,
+              "detection_rate": 0.8729979844390022,
+              "false_alarm_denominator_runs": 36104,
+              "false_alarm_rate": 0.9660979392865057,
+              "false_alarm_rate_minus_target": 0.8660979392865057
+            },
+            "equal_family_unit_run": {
+              "detection_denominator": {
+                "families": 1,
+                "runs": 46141,
+                "units": 13197
+              },
+              "detection_rate": 0.6382332577806673,
+              "false_alarm_denominator": {
+                "families": 1,
+                "runs": 36104,
+                "units": 7069
+              },
+              "false_alarm_rate": 0.9031007058754315,
+              "false_alarm_rate_minus_target": 0.8031007058754315
+            },
+            "failures": 46141,
+            "families": [
+              "swe"
+            ],
+            "runs": 82245,
+            "successes": 36104,
+            "units": 18061
+          }
+        },
+        "clusters": 13377,
+        "confusion": {
+          "fn": 5860,
+          "fp": 34880,
+          "tn": 1224,
+          "tp": 40281
+        },
+        "deployment_run": {
+          "detection_denominator_runs": 46141,
+          "detection_rate": 0.8729979844390022,
+          "false_alarm_denominator_runs": 36104,
+          "false_alarm_rate": 0.9660979392865057,
+          "false_alarm_rate_minus_target": 0.8660979392865057
+        },
+        "equal_family_unit_run": {
+          "detection_denominator": {
+            "families": 1,
+            "runs": 46141,
+            "units": 13197
+          },
+          "detection_rate": 0.6382332577806673,
+          "false_alarm_denominator": {
+            "families": 1,
+            "runs": 36104,
+            "units": 7069
+          },
+          "false_alarm_rate": 0.9031007058754315,
+          "false_alarm_rate_minus_target": 0.8031007058754315
+        },
+        "failures": 46141,
+        "families": [
+          "swe"
+        ],
+        "runs": 82245,
+        "successes": 36104,
+        "units": 18061
+      },
+      "threshold": 0.5823227899107949
+    }
+  },
+  "prior_audit_cross_check": {
+    "mismatches": 0
+  },
+  "reading_text": "SWE held out: achieved weighted calibration FPR 8.85%; source-evaluation FPR 7.00% equal-family [4.11%, 10.50%] / 3.12% deployment; target FPR 90.31% equal-unit / 96.61% deployment; MCP held out: achieved weighted calibration FPR 9.99%; source-evaluation FPR 10.32% equal-family [8.36%, 12.94%] / 26.82% deployment; target FPR 0.22% equal-unit / 0.28% deployment; General assistant held out: achieved weighted calibration FPR 9.99%; source-evaluation FPR 10.10% equal-family [8.13%, 12.65%] / 31.79% deployment; target FPR 0.66% equal-unit / 0.47% deployment; Computer use held out: achieved weighted calibration FPR 9.42%; source-evaluation FPR 6.22% equal-family [2.84%, 9.93%] / 2.06% deployment; target FPR 50.07% equal-unit / 53.15% deployment. Under the threshold's own equal-family/equal-unit/run weighting, the source-evaluation 95% interval contains 0.10 in 3 of 4 folds (SWE, MCP, General assistant), the source-evaluation point lies within \u00b15 pp of 0.10 in 4 of 4 (SWE, MCP, General assistant, Computer use), and the held-out target rate lies within \u00b15 pp in 0 of 4 (none); the target rate falls inside the source-evaluation interval in 0 of 4 (none). These are post-result descriptive quantities, not preregistered tests.",
+  "reference_band_half_width": 0.05,
+  "schema": "source-eval-operating-audit/0.1",
+  "scope": "post-result descriptive comparison of source-calibration, unused source-evaluation and held-out-target operating rates at the frozen 75% primary pairwise thresholds; not preregistered; not a new prediction experiment; frozen branch unchanged",
+  "software": {
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scipy": "1.15.1",
+    "sklearn": "1.6.1"
+  },
+  "status": "post-result descriptive",
+  "target_false_alarm_rate": 0.1,
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-09
+  },
+  "verification": {
+    "computer_use": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "rebuilt_masks_reproduce": [
+        "source_calibration",
+        "source_eval_ranking",
+        "target_all_runs",
+        "source_rows",
+        "threshold"
+      ]
+    },
+    "general_assistant": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "rebuilt_masks_reproduce": [
+        "source_calibration",
+        "source_eval_ranking",
+        "target_all_runs",
+        "source_rows",
+        "threshold"
+      ]
+    },
+    "mcp": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "rebuilt_masks_reproduce": [
+        "source_calibration",
+        "source_eval_ranking",
+        "target_all_runs",
+        "source_rows",
+        "threshold"
+      ]
+    },
+    "swe": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "rebuilt_masks_reproduce": [
+        "source_calibration",
+        "source_eval_ranking",
+        "target_all_runs",
+        "source_rows",
+        "threshold"
+      ]
+    }
+  },
+  "weighting_schemes": {
+    "deployment_run": "every run counts once",
+    "equal_family_unit_run": "ftm.run_weights over the successful (FPR) or failed (TPR) runs of the set"
+  }
+}

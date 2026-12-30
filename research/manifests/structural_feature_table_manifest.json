@@ -1,0 +1,181 @@
+{
+  "builder_code_sha256": {
+    "scripts/audit_structural_feature_coverage.py": "455eaeb83ef88b472056ce62d98257b7c0b9c44c053befae34fb15089890918b",
+    "scripts/build_structural_feature_table.py": "ab532e23cf45d493ac5399f7fa9eff47fafb7da895d7844ddb88a99d29db1e39",
+    "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "src/trace_slicing/source_identity_probe.py": "14bc4b9a5b9b51656a4dca97623f1f0d7956f23f178fbea228441429f6639b12"
+  },
+  "columns": [
+    "run_id",
+    "progress",
+    "call_count",
+    "unique_tool_count",
+    "repeated_tool_fraction",
+    "immediate_retry_rate",
+    "longest_same_tool_run",
+    "longest_same_tool_run_fraction",
+    "top_tool_share",
+    "first_tool_share",
+    "tool_entropy",
+    "tool_transition_entropy",
+    "distinct_transition_ratio",
+    "revisit_fraction",
+    "last_new_tool_position",
+    "unavailable_reason"
+  ],
+  "counts": {
+    "rows": 422304,
+    "rows_by_progress": {
+      "100": 105576,
+      "25": 105576,
+      "50": 105576,
+      "75": 105576
+    },
+    "runs": 105576
+  },
+  "coverage_report_sha256": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4",
+  "feature_code": {
+    "file": "src/trace_slicing/structural_features.py",
+    "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+  },
+  "features": [
+    "call_count",
+    "unique_tool_count",
+    "repeated_tool_fraction",
+    "immediate_retry_rate",
+    "longest_same_tool_run",
+    "longest_same_tool_run_fraction",
+    "top_tool_share",
+    "first_tool_share",
+    "tool_entropy",
+    "tool_transition_entropy",
+    "distinct_transition_ratio",
+    "revisit_fraction",
+    "last_new_tool_position"
+  ],
+  "input_manifest": {
+    "columns_read": [
+      "run_id"
+    ],
+    "file": "failure_transfer_dataset_manifest.json",
+    "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+  },
+  "logical_hash_rule": "sha256 of JSON lines [[column, value], ...] in column order; floats as repr, nulls as null",
+  "logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+  "null_counts_by_progress": {
+    "100": {
+      "call_count": 313,
+      "distinct_transition_ratio": 326,
+      "first_tool_share": 326,
+      "immediate_retry_rate": 326,
+      "last_new_tool_position": 326,
+      "longest_same_tool_run": 326,
+      "longest_same_tool_run_fraction": 326,
+      "repeated_tool_fraction": 326,
+      "revisit_fraction": 326,
+      "tool_entropy": 326,
+      "tool_transition_entropy": 326,
+      "top_tool_share": 326,
+      "unique_tool_count": 326
+    },
+    "25": {
+      "call_count": 313,
+      "distinct_transition_ratio": 314,
+      "first_tool_share": 314,
+      "immediate_retry_rate": 314,
+      "last_new_tool_position": 314,
+      "longest_same_tool_run": 314,
+      "longest_same_tool_run_fraction": 314,
+      "repeated_tool_fraction": 314,
+      "revisit_fraction": 314,
+      "tool_entropy": 314,
+      "tool_transition_entropy": 314,
+      "top_tool_share": 314,
+      "unique_tool_count": 314
+    },
+    "50": {
+      "call_count": 313,
+      "distinct_transition_ratio": 320,
+      "first_tool_share": 320,
+      "immediate_retry_rate": 320,
+      "last_new_tool_position": 320,
+      "longest_same_tool_run": 320,
+      "longest_same_tool_run_fraction": 320,
+      "repeated_tool_fraction": 320,
+      "revisit_fraction": 320,
+      "tool_entropy": 320,
+      "tool_transition_entropy": 320,
+      "top_tool_share": 320,
+      "unique_tool_count": 320
+    },
+    "75": {
+      "call_count": 313,
+      "distinct_transition_ratio": 321,
+      "first_tool_share": 321,
+      "immediate_retry_rate": 321,
+      "last_new_tool_position": 321,
+      "longest_same_tool_run": 321,
+      "longest_same_tool_run_fraction": 321,
+      "repeated_tool_fraction": 321,
+      "revisit_fraction": 321,
+      "tool_entropy": 321,
+      "tool_transition_entropy": 321,
+      "top_tool_share": 321,
+      "unique_tool_count": 321
+    }
+  },
+  "null_counts_match_coverage_report": true,
+  "parquet": {
+    "bytes": 8624988,
+    "rebuilds_identical": true,
+    "settings": {
+      "compression": "zstd",
+      "compression_level": 9,
+      "data_page_version": "2.0",
+      "row_group_size": 65536,
+      "use_dictionary": false,
+      "version": "2.6",
+      "write_statistics": true
+    },
+    "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+  },
+  "progress_levels": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "row_order": [
+    "run_id",
+    "progress"
+  ],
+  "schema": "structural-feature-table-manifest/0.1",
+  "status": "label-free structural feature table; not the frozen preregistration",
+  "table": "structural_feature_table.parquet",
+  "unavailable_reason_counts_by_progress": {
+    "100": {
+      "none": 105250,
+      "tool_name_missing": 13,
+      "trace_truncated": 313
+    },
+    "25": {
+      "none": 105262,
+      "tool_name_missing": 1,
+      "trace_truncated": 313
+    },
+    "50": {
+      "none": 105256,
+      "tool_name_missing": 7,
+      "trace_truncated": 313
+    },
+    "75": {
+      "none": 105255,
+      "tool_name_missing": 8,
+      "trace_truncated": 313
+    }
+  },
+  "unavailable_reasons": [
+    "trace_truncated",
+    "tool_name_missing"
+  ]
+}

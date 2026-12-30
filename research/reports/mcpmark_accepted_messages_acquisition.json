@@ -1,0 +1,10 @@
+{
+  "accepted_message_files": 9652,
+  "bytes": 1686057171,
+  "messages_tree_sha256": "7efd0be8063f66158ff7011a7f7a105f335af5bcdfd3a1156ec0c2bfc63b3d4d",
+  "missing": 0,
+  "path_list_sha256": "ff02e47a0a1cadca444c5f7fb044d200cc5df969224b881a9f39b386d9307803",
+  "repository": "Jakumetsu/mcpmark-trajectory-log",
+  "revision": "e50578f0ab904d8e6a7c576c387c1e76ae482c89",
+  "schema": "mcpmark-accepted-messages-acquisition/0.1"
+}

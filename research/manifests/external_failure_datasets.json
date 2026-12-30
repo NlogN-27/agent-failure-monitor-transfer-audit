@@ -1,0 +1,82 @@
+{
+  "schema": "external-failure-datasets/0.1",
+  "reviewed_at": "2026-11-10",
+  "policy": "AgentPile is the normalization layer, not the data boundary. Download metadata first; bulk trajectories only after revision, license, repetition, label, and infrastructure-failure checks pass.",
+  "sources": [
+    {
+      "id": "mcpmark",
+      "family": "mcp",
+      "repository": "Jakumetsu/mcpmark-trajectory-log",
+      "revision": "e50578f0ab904d8e6a7c576c387c1e76ae482c89",
+      "license": "MIT (dataset card; verify LICENSE file at acquisition)",
+      "size_gb": 2.81,
+      "raw_runs": 11314,
+      "clean_mixed_model_task_units": 474,
+      "outcome": "meta.json.execution_result.success",
+      "trajectory": ["messages.json", "execution.log"],
+      "filters": ["drop k2 aliases", "drop single-run models", "drop API errors", "drop timeouts"],
+      "decision": "primary ingestion"
+    },
+    {
+      "id": "omnilingual_gaia2",
+      "family": "general_assistant",
+      "repository": "facebook/omnilingual-gaia2-results",
+      "revision": "a40f8b318cc2267b8916c8cdc7d2b4f778e4e382",
+      "license": "CC-BY-NC-4.0",
+      "size_gb": 0.29,
+      "raw_rows": 147840,
+      "clean_mixed_model_task_units": 1296,
+      "outcome": "success",
+      "trajectory": ["events", "reasoning", "agent_response"],
+      "filters": ["English only", "trace_published=true", "exclude Kimi/opencode without traces"],
+      "decision": "primary ingestion"
+    },
+    {
+      "id": "terminalbench2",
+      "family": "terminal",
+      "repository": "yoonholee/terminalbench-trajectories",
+      "revision": "04e8940f5b6736a7ce8d22224fe2f2af74163ed2",
+      "license": "Apache-2.0",
+      "size_gb": 0.221,
+      "raw_rows": 52104,
+      "clean_mixed_model_task_units": 1968,
+      "outcome": "reward == 1",
+      "trajectory": ["steps"],
+      "filters": ["dedupe agent/model/task/trial_name", "require tool call", "exclude missing reward and infrastructure error"],
+      "decision": "primary replacement for AgentDojo, pending independence and coverage gates"
+    },
+    {
+      "id": "gelato_osworld",
+      "family": "computer_use",
+      "repository": "mlfoundations/gelato-osworld-agent-trajectories",
+      "revision": "b9495a8eca361b16d564e62cc0041ed3aecef618",
+      "license": "MIT",
+      "size_gb": 13.2,
+      "acquisition": "result.txt and traj.jsonl only; exclude screenshots",
+      "raw_runs": 2166,
+      "clean_mixed_model_task_units": 150,
+      "outcome": "float(result.txt) == 1.0",
+      "trajectory": ["traj.jsonl"],
+      "filters": ["require result and trajectory", "exact score 1.0 is success", "three exact runs per agent-task"],
+      "decision": "primary computer-use candidate pending adapter and independence gates"
+    },
+    {
+      "id": "tau_leaderboard",
+      "family": "tau",
+      "repository": "s3://sierra-tau-bench-public/submissions/",
+      "revision": "select submissions and benchmark version before acquisition",
+      "license": "trajectory-data terms unresolved",
+      "size_gb": null,
+      "clean_mixed_model_task_units": null,
+      "outcome": "results simulation_index reward",
+      "trajectory": ["simulations/*.json"],
+      "filters": ["text only", "exclude infrastructure failures", "one grading version", "dedupe AgentPile single trials"],
+      "decision": "metadata audit, then ingestion if terms permit"
+    }
+  ],
+  "training_gate": {
+    "minimum_families": 4,
+    "minimum_mixed_model_task_units_per_family": 50,
+    "required_checks": ["local count reproduction", "license verified", "task deduplication", "infrastructure failures excluded", "dataset identity baseline specified"]
+  }
+}

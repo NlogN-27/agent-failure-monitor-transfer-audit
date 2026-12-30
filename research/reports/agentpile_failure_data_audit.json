@@ -1,0 +1,269 @@
+{
+  "agentpile_version": "0.3.1",
+  "datasets": [
+    "tau_bench",
+    "tau2_bench",
+    "swe_rebench_openhands",
+    "swe_gym_openhands",
+    "swe_smith",
+    "agentdojo"
+  ],
+  "exact_cross_dataset_task_text_overlaps": [],
+  "execute": true,
+  "gate": {
+    "minimum_families": 3,
+    "minimum_units_per_family": 50,
+    "mixed_model_task_units_by_family": {
+      "injection": 104,
+      "swe": 2349,
+      "tau": 0
+    },
+    "passed": false,
+    "passing_families": [
+      "injection",
+      "swe"
+    ]
+  },
+  "limit": null,
+  "schema": "agentpile-failure-data-audit-plan/0.1",
+  "spec_sha256": "5c3d5272f5d3c1294131ab6695982e6da211b05ef2751371e498a8def62fb9ce",
+  "summaries": [
+    {
+      "dataset": "tau_bench",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 94,
+      "family": "tau",
+      "formats": {
+        "tau_bench-jsonl": 4856
+      },
+      "mixed_model_task_units": 0,
+      "mixed_tasks_ignoring_model": 121,
+      "mixed_unit_run_fraction": 0.0,
+      "model_task_units": 4856,
+      "models": {
+        "DeepSeek-R1-0528": 165,
+        "DeepSeek-V3-0324": 165,
+        "DeepSeek-V3.2-Exp-thinking-off": 165,
+        "DeepSeek-V3.2-Exp-thinking-on": 165,
+        "Kimi-K2-Instruct": 165,
+        "Kimi-K2-Instruct-0905": 165,
+        "Qwen3-235B-A22B-FP8": 164,
+        "Qwen3-235B-A22B-Instruct-2507-FP8": 104,
+        "Qwen3-235B-A22B-Thinking-2507-FP8": 155,
+        "Qwen3-Coder-480B-A35B-Instruct-FP8": 165,
+        "claude-4-opus-thinking-off": 165,
+        "claude-4-opus-thinking-on-10k": 165,
+        "claude-4-sonnet-thinking-off": 145,
+        "claude-4-sonnet-thinking-on-10k": 165,
+        "claude-4.5-sonnet-thinking-off": 165,
+        "claude-4.5-sonnet-thinking-on-10k": 165,
+        "gemini-2.5-flash-thinking-off": 164,
+        "gemini-2.5-flash-thinking-on": 165,
+        "gemini-2.5-pro-thinking-on": 165,
+        "gpt-4.1": 165,
+        "gpt-4.1-mini": 165,
+        "gpt-4.1-nano": 165,
+        "gpt-4o-20240806": 165,
+        "gpt-4o-mini": 165,
+        "gpt-5": 165,
+        "gpt-5-nano": 165,
+        "gpt-oss-120b": 165,
+        "gpt-oss-20b": 164,
+        "o3-high": 165,
+        "o4-mini-high": 165
+      },
+      "outcomes": {
+        "failure": 2783,
+        "success": 2073
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 0,
+      "runs_seen": 4950,
+      "runs_used": 4856,
+      "source_revisions": [
+        "382e57d1784b55c5155f4ef394ef48f1c747a287"
+      ],
+      "task_text_fingerprints": 164,
+      "tasks": 165
+    },
+    {
+      "dataset": "tau2_bench",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 0,
+      "family": "tau",
+      "formats": {
+        "tau2_bench-jsonl": 8340
+      },
+      "mixed_model_task_units": 0,
+      "mixed_tasks_ignoring_model": 270,
+      "mixed_unit_run_fraction": 0.0,
+      "model_task_units": 8340,
+      "models": {
+        "anthropic/claude-4-opus-thinking-off": 278,
+        "anthropic/claude-4-opus-thinking-on-10k": 278,
+        "anthropic/claude-4-sonnet-thinking-off": 278,
+        "anthropic/claude-4-sonnet-thinking-on-10k": 278,
+        "anthropic/claude-4.5-sonnet-thinking-off": 278,
+        "anthropic/claude-4.5-sonnet-thinking-on-10k": 278,
+        "deepseek-ai/DeepSeek-R1-0528": 278,
+        "deepseek-ai/DeepSeek-V3-0324": 278,
+        "deepseek-ai/DeepSeek-V3.2-Exp-thinking-off": 278,
+        "deepseek-ai/DeepSeek-V3.2-Exp-thinking-on": 278,
+        "google/gemini-2.5-flash-thinking-off": 278,
+        "google/gemini-2.5-flash-thinking-on": 278,
+        "google/gemini-2.5-pro-thinking-on": 278,
+        "openai/gpt-4.1": 278,
+        "openai/gpt-4.1-mini": 278,
+        "openai/gpt-4.1-nano": 278,
+        "openai/gpt-4o-20240806": 278,
+        "openai/gpt-4o-mini": 278,
+        "openai/gpt-5": 278,
+        "openai/gpt-5-nano": 278,
+        "openai/o3-high": 278,
+        "openai/o4-mini-high": 278,
+        "togetherai/Qwen/Qwen3-235B-A22B-FP8": 278,
+        "togetherai/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8": 278,
+        "togetherai/Qwen/Qwen3-235B-A22B-Thinking-2507-FP8": 278,
+        "togetherai/Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8": 278,
+        "togetherai/moonshotai/Kimi-K2-Instruct": 278,
+        "togetherai/moonshotai/Kimi-K2-Instruct-0905": 278,
+        "togetherai/openai/gpt-oss-120b": 278,
+        "togetherai/openai/gpt-oss-20b": 278
+      },
+      "outcomes": {
+        "failure": 4356,
+        "success": 3984
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 0,
+      "runs_seen": 8340,
+      "runs_used": 8340,
+      "source_revisions": [
+        "07264f1d253a618fc20966670eddc44246212916"
+      ],
+      "task_text_fingerprints": 0,
+      "tasks": 278
+    },
+    {
+      "dataset": "swe_rebench_openhands",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 0,
+      "family": "swe",
+      "formats": {
+        "swe_rebench_openhands-parquet": 67074
+      },
+      "mixed_model_task_units": 1741,
+      "mixed_tasks_ignoring_model": 1741,
+      "mixed_unit_run_fraction": 0.2922443867966723,
+      "model_task_units": 6306,
+      "models": {
+        "Qwen3-Coder-480B-A35B-Instruct": 67074
+      },
+      "outcomes": {
+        "failure": 34913,
+        "success": 32161
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 19602,
+      "runs_seen": 67074,
+      "runs_used": 67074,
+      "source_revisions": [
+        "35455389ab51bf5e2306bfd436ef72d0f98bf882"
+      ],
+      "task_text_fingerprints": 0,
+      "tasks": 6306
+    },
+    {
+      "dataset": "swe_gym_openhands",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 0,
+      "family": "swe",
+      "formats": {
+        "swe_gym_openhands-parquet": 6055
+      },
+      "mixed_model_task_units": 160,
+      "mixed_tasks_ignoring_model": 188,
+      "mixed_unit_run_fraction": 0.11659785301403798,
+      "model_task_units": 2667,
+      "models": {
+        "claude-3-5-sonnet-20241022": 229,
+        "gpt-4o-2024-08-06": 5826
+      },
+      "outcomes": {
+        "failure": 5564,
+        "success": 491
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 706,
+      "runs_seen": 6055,
+      "runs_used": 6055,
+      "source_revisions": [
+        "baf3a4e4bff514d48ddc08a93a2ade5c126212c7"
+      ],
+      "task_text_fingerprints": 2416,
+      "tasks": 2438
+    },
+    {
+      "dataset": "swe_smith",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 0,
+      "family": "swe",
+      "formats": {
+        "swe_smith-parquet": 9116
+      },
+      "mixed_model_task_units": 448,
+      "mixed_tasks_ignoring_model": 474,
+      "mixed_unit_run_fraction": 0.15204036858271172,
+      "model_task_units": 5897,
+      "models": {
+        "claude-3-5-sonnet-20241022": 2714,
+        "claude-3-7-sonnet-20250219": 5874,
+        "gpt-4o-2024-08-06": 528
+      },
+      "outcomes": {
+        "failure": 5664,
+        "success": 3452
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 1386,
+      "runs_seen": 9116,
+      "runs_used": 9116,
+      "source_revisions": [
+        "08e109b4a59eaeebf80e4675cd125d42e7ac99a4"
+      ],
+      "task_text_fingerprints": 6530,
+      "tasks": 5215
+    },
+    {
+      "dataset": "agentdojo",
+      "dropped_missing_task": 0,
+      "dropped_zero_step": 0,
+      "family": "injection",
+      "formats": {
+        "agentdojo-json": 15082
+      },
+      "mixed_model_task_units": 104,
+      "mixed_tasks_ignoring_model": 96,
+      "mixed_unit_run_fraction": 0.560535737965787,
+      "model_task_units": 276,
+      "models": {
+        "gemma-4-E4B-it": 7915,
+        "qwen3.5-9B": 7167
+      },
+      "outcomes": {
+        "failure": 5322,
+        "null": 13,
+        "success": 9760
+      },
+      "revision_matches_spec": true,
+      "runs_in_mixed_units": 8454,
+      "runs_seen": 15095,
+      "runs_used": 15082,
+      "source_revisions": [
+        "43df1b8d8ea3b2c17d9820fad1c7452c387e45c9"
+      ],
+      "task_text_fingerprints": 0,
+      "tasks": 138
+    }
+  ]
+}

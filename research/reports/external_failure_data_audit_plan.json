@@ -1,0 +1,10 @@
+{
+  "download": false,
+  "execute": true,
+  "schema": "external-failure-data-audit-plan/0.1",
+  "sources": [
+    "mcpmark",
+    "omnilingual_gaia2"
+  ],
+  "spec_sha256": "4bec0875981ef332c34f32d362ab8797ddc76fae05323f4db6756724462a9ea2"
+}

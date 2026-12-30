@@ -1,0 +1,183 @@
+{
+  "schema": "failure-transfer-preregistration/1.0",
+  "status": "FROZEN before any failure-prediction model result",
+  "paper_target": "major-venue main-track short paper",
+  "working_title": "Do Agent Failure Monitors Travel? Structural Prediction Under Benchmark Shift",
+  "research_question": "Do content-free structural failure signals retain run-specific ranking and source-calibrated thresholds on an unseen agent-benchmark family?",
+  "scope": {
+    "agentpile_role": "normalization and provenance layer, not data boundary or research subject",
+    "claims_excluded": [
+      "first cross-dataset failure detector",
+      "causal failure mechanism",
+      "universal failure signature",
+      "deployment-ready early stopping",
+      "equivalence of source-specific outcome labels"
+    ]
+  },
+  "frozen_inputs": {
+    "agentpile": {"version": "0.3.1", "commit": "c8095e2d96e83271f9acd7701ad20cbdca6b399f"},
+    "dataset_manifest": {"path": "manifests/failure_transfer_dataset_manifest.json", "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"},
+    "feature_table": {"path": "manifests/structural_feature_table.parquet", "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446", "logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113"},
+    "feature_table_manifest": {"path": "manifests/structural_feature_table_manifest.json", "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"},
+    "feature_code": {"path": "src/trace_slicing/structural_features.py", "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"},
+    "independence_report": {"path": "reports/family_independence_audit.json", "sha256": "6ba2787a1dc3e4298c091fe1f8ea01215867a16d00c537a59ac8160917c8af5f", "passed": true},
+    "coverage_report": {"path": "reports/structural_feature_coverage.json", "sha256": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4", "passed": true},
+    "source_identity_report": {"path": "reports/source_identity_probe.json", "sha256": "d99b1b3f09caaafdd8ba55415d8c5cf28efcbd801f66b13e9cc8010e8bbfa17f", "balanced_accuracy": 0.6624, "warning_threshold": 0.8, "warning_triggered": false},
+    "adapter_report": {"path": "reports/external_adapter_full_validation.json", "sha256": "60569580184db976b1f595f095d0f9bd3cc778c66c25851d61f900561ca876cb", "passed": true},
+    "external_source_manifest": {"path": "manifests/external_failure_datasets.json", "sha256": "36bc4638c35ca0bb6e2c0e36c86a4770c38aa31328aaf9ff65c637dab54471eb"}
+  },
+  "primary_families": [
+    {"id": "swe", "datasets": ["swe_rebench_openhands", "swe_gym_openhands", "swe_smith"], "accepted_runs": 82245, "strict_mixed_units": 2205, "complete_75_runs": 82245, "complete_75_mixed_units": 2205},
+    {"id": "mcp", "datasets": ["mcpmark"], "accepted_runs": 9652, "strict_mixed_units": 462, "complete_75_runs": 9644, "complete_75_mixed_units": 461},
+    {"id": "general_assistant", "datasets": ["omnilingual_gaia2"], "accepted_runs": 11513, "strict_mixed_units": 1296, "complete_75_runs": 11200, "complete_75_mixed_units": 1219},
+    {"id": "computer_use", "datasets": ["gelato_osworld"], "accepted_runs": 2166, "strict_mixed_units": 150, "complete_75_runs": 2166, "complete_75_mixed_units": 150}
+  ],
+  "sensitivity_families": {
+    "injection": "AgentDojo has zero strict same-configuration mixed units",
+    "terminal": "Terminal-Bench 2 fails the predeclared structural-independence criterion against SWE"
+  },
+  "outcome_mappings": {
+    "swe": "source resolved boolean",
+    "mcp": "execution_result.success after alias and explicit API/timeout exclusions",
+    "general_assistant": "English trace_published rows with boolean success",
+    "computer_use": "float(result.txt) == 1.0; partial scores are failures"
+  },
+  "primary_progress": 75,
+  "secondary_progress": [25, 50, 100],
+  "complete_case_policy": "No imputation. A run is excluded at a progress point if any intended primary feature is null. Eligibility as a mixed unit is recomputed after complete-case exclusion.",
+  "intended_primary_features": [
+    "call_count",
+    "unique_tool_count",
+    "repeated_tool_fraction",
+    "immediate_retry_rate",
+    "longest_same_tool_run",
+    "longest_same_tool_run_fraction",
+    "top_tool_share",
+    "first_tool_share",
+    "tool_entropy",
+    "tool_transition_entropy",
+    "distinct_transition_ratio",
+    "revisit_fraction",
+    "last_new_tool_position"
+  ],
+  "excluded_features": {
+    "mean_reuse_distance": "zero conflates no repeated tool with a measured distance and convention frequency differs by family",
+    "symbol_bigram_features": "ten correlated variants excluded from primary set",
+    "pairing_actor_error_message_content": "source evidence is not equivalent across families"
+  },
+  "evaluation_unit": {
+    "id": "strict model-or-agent configuration plus task",
+    "requires": ["at least one complete successful run", "at least one complete failed run"],
+    "pair_credit": {"failure_score_greater": 1.0, "tie": 0.5, "failure_score_lower": 0.0},
+    "aggregation": "average all success-failure pairs within unit, units equally within family, families equally for aggregate summaries"
+  },
+  "splits": {
+    "outer": "four leave-one-family-out folds from dataset manifest",
+    "partitions": {"fit": 0.7, "calibration": 0.15, "source_eval": 0.15},
+    "within_family_reference": "five grouped folds from dataset manifest",
+    "group_atom": "duplicate task cluster containing every run of its strict units",
+    "target_isolation": "target-family outcomes unavailable to preprocessing, feature/model selection, calibration, and threshold selection"
+  },
+  "preprocessing": {
+    "primary": "StandardScaler fit on source fit runs only",
+    "nulls": "complete cases only; no indicators and no imputation",
+    "optional_sensitivity": "within-family rank normalization is not mandated because source-identity balanced accuracy 0.6624 is below 0.80"
+  },
+  "models": {
+    "primary_pairwise_linear": {
+      "estimator": "sklearn LogisticRegression",
+      "training_examples": "for every source-fit success-failure pair, include x_failure-x_success with label 1 and its negation with label 0",
+      "weights": "each strict unit equal within family; each source family equal",
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "max_iter": 2000,
+      "C_grid": [0.01, 0.1, 1.0, 10.0],
+      "selection": "maximize mean equal-unit within-unit AUROC over leave-one-source-family-out validation using fit partition only; ties choose smaller C"
+    },
+    "secondary_pooled_linear": {
+      "estimator": "sklearn LogisticRegression",
+      "solver": "lbfgs",
+      "penalty": "l2",
+      "max_iter": 2000,
+      "C_grid": [0.01, 0.1, 1.0, 10.0],
+      "weights": "equal family and strict-unit weight",
+      "purpose": "diagnose stable task/difficulty signal; not primary"
+    },
+    "secondary_tree": {
+      "estimator": "sklearn HistGradientBoostingClassifier on run-level source-fit rows",
+      "learning_rate": [0.05, 0.1],
+      "max_leaf_nodes": [7, 15],
+      "max_iter": [200, 400],
+      "l2_regularization": [0.0, 1.0],
+      "selection": "source-family validation only; equal family and unit weighting",
+      "purpose": "bounded nonlinear diagnostic; not used to replace a failed primary result"
+    }
+  },
+  "calibration": {
+    "method": "unregularized one-dimensional logistic sigmoid on primary rank scores",
+    "fit_data": "complete source calibration runs only; equal family and strict-unit weighting",
+    "threshold": "smallest calibrated risk threshold with false-alarm rate <= 0.10 on successful source calibration runs; deterministic high threshold on ties",
+    "application": "calibration map and threshold applied unchanged to target family",
+    "target_reports": ["all complete accepted target runs", "complete target mixed-unit runs"]
+  },
+  "comparators": [
+    "chance 0.5 under within-unit metric",
+    "call_count-only pairwise linear ranker",
+    "pooled run-level linear model",
+    "task-difficulty oracle, expected 0.5 within unit",
+    "source-identity probe, already frozen",
+    "target-assisted canonical-path adherence, explicitly not zero-target"
+  ],
+  "primary_metrics": [
+    "equal-unit within-unit AUROC at 75% per held-out family",
+    "transfer AUROC minus within-family grouped-reference AUROC",
+    "primary AUROC minus call_count-only AUROC",
+    "target false-alarm deviation from 0.10 at source-selected threshold"
+  ],
+  "secondary_metrics": [
+    "within-unit AUROC at 25%, 50%, and 100%",
+    "pooled AUROC and share of pooled pairs crossing units",
+    "AUPRC, Brier score, debiased ECE",
+    "target detection and false-alarm rates on all runs and mixed-unit runs",
+    "20-label and 100-label target recalibration, separate from zero-target"
+  ],
+  "falsifications": [
+    "shuffle outcomes within source strict units: expected AUROC 0.5",
+    "remove call_count",
+    "remove all count/length features",
+    "remove tool-repetition features",
+    "hold out shared model lineages where identifiable",
+    "report MCP services separately"
+  ],
+  "predeclared_sensitivities": {
+    "computer_use": [
+      "exclude 444 runs containing exact harness bug output; metadata mixed units expected 107",
+      "gelato-30b agent only; metadata mixed units expected 76",
+      "exclude 55 status-only runs",
+      "exclude 193 runs with step-counter gaps"
+    ],
+    "mcp": ["Notion and PostgreSQL only; strict mixed units expected 208"],
+    "swe": ["report each SWE dataset separately; SWE-Gym has only 16 strict mixed units"],
+    "extra_families": ["AgentDojo and Terminal-Bench 2 are sensitivity-only and never alter primary result branches"]
+  },
+  "seeds": [1729, 2718, 31415],
+  "statistics": {
+    "bootstrap": "2000 task-cluster resamples within family, seed 31415",
+    "multiplicity": "Holm correction across four held-out-family primary comparisons",
+    "reporting": "all family and seed estimates; no pooled p-value claiming universality"
+  },
+  "result_branches": {
+    "portable": "zero-target within-unit AUROC >= 0.60 and >= 0.05 above call_count-only in at least 3 of 4 held-out families, and target false-alarm deviation <= 0.05 in those families",
+    "ranking_only": "portable ranking criterion holds but false-alarm deviation exceeds 0.05",
+    "benchmark_specific": "within-family AUROC >= 0.65 and transfer drop >= 0.10 or transfer AUROC <= 0.55 in at least 3 families",
+    "no_signal": "within-family AUROC < 0.65 in at least 3 families",
+    "mixed": "no branch dominates; report family-specific findings without a universal claim"
+  },
+  "stop_rules": [
+    "do not change families, features, unit definitions, exclusions, partitions, thresholds, models, or branches after any primary result",
+    "do not replace a failed within-unit result with pooled AUROC",
+    "do not add a deep model after seeing primary results",
+    "if no_signal branch holds, stop model development",
+    "if implementation cannot reproduce every frozen hash and complete-case count, stop before training"
+  ]
+}

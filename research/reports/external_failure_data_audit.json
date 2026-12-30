@@ -1,0 +1,98 @@
+{
+  "acquired_subset_hashes": {
+    "mcpmark_meta_tree_sha256": "8b699cad12abce05d124457c798499ec9c4b647742352c2a2246a8a12ec4b999",
+    "omnilingual_english_parquet_tree_sha256": "7d09731f12eb445888952ed37471d3472ce4f943709f5ba1f6cdbcb11bb4e37a"
+  },
+  "download": false,
+  "execute": true,
+  "four_family_gate": {
+    "existing_families": {
+      "injection": 104,
+      "swe": 2349
+    },
+    "external_families": {
+      "general_assistant": 1296,
+      "mcp": 474
+    },
+    "passed": true
+  },
+  "note": "MCPMark task directories define unit identity; 74 metadata rows use hyphens where directory names use underscores, and both spellings are retained by the adapter.",
+  "schema": "external-failure-data-audit-plan/0.1",
+  "source_snapshots": {
+    "mcpmark": "e50578f0ab904d8e6a7c576c387c1e76ae482c89",
+    "omnilingual_gaia2": "a40f8b318cc2267b8916c8cdc7d2b4f778e4e382"
+  },
+  "sources": [
+    "mcpmark",
+    "omnilingual_gaia2"
+  ],
+  "spec_sha256": "4bec0875981ef332c34f32d362ab8797ddc76fae05323f4db6756724462a9ea2",
+  "summaries": [
+    {
+      "dataset": "mcpmark",
+      "dropped_alias_rows": 1016,
+      "dropped_api_timeout_rows": 646,
+      "infrastructure_filter": [
+        "api",
+        "error code",
+        "litellm",
+        "timed out",
+        "timeout"
+      ],
+      "mixed_model_task_units": 474,
+      "model_task_units": 2571,
+      "models": 22,
+      "outcomes": {
+        "failure": 7884,
+        "success": 1768
+      },
+      "raw_meta_files": 11314,
+      "rows_used": 9652,
+      "run_names": {
+        "run-1": 2496,
+        "run-2": 2387,
+        "run-3": 2375,
+        "run-4": 2394
+      },
+      "services": {
+        "filesystem": 2370,
+        "github": 1685,
+        "notion": 2239,
+        "playwright": 1663,
+        "postgres": 1695
+      },
+      "task_identity": "directory name; meta task_name retained separately by adapter",
+      "unit_run_counts": {
+        "1": 147,
+        "2": 48,
+        "3": 95,
+        "4": 2281
+      }
+    },
+    {
+      "dataset": "omnilingual_gaia2",
+      "files": 7,
+      "language": "eng_Latn",
+      "mixed_model_task_units": 1296,
+      "model_task_units": 3840,
+      "outcomes": {
+        "failure": 5841,
+        "success": 5672
+      },
+      "rows_seen": 13440,
+      "rows_with_published_traces": 11513,
+      "submissions": {
+        "anthropic__claude-4.7-opus__openclaw": 1919,
+        "google__gemini-3.1-pro__openclaw": 1920,
+        "google__gemma-4-31b-it__openclaw": 1917,
+        "openai__gpt-5.4__openclaw": 1919,
+        "qwen__qwen-3.6-27b-dense__openclaw": 1918,
+        "qwen__qwen-3.6-35b-a3b__openclaw": 1920
+      },
+      "unit_run_counts": {
+        "2": 7,
+        "3": 3833
+      }
+    }
+  ]
+}

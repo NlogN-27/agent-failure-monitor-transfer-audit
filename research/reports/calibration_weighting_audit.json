@@ -1,0 +1,745 @@
+{
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 31415,
+    "unit": "task cluster",
+    "within": "held-out family"
+  },
+  "code_sha256": {
+    "scripts/run_manuscript_analysis.py": "a0a34797da402725876efd7e18723ca84cf2bbfac096bb6f1eb49d01becae681",
+    "src/trace_slicing/manuscript_analysis.py": "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47"
+  },
+  "frozen_result_branch": "no_signal",
+  "inputs": {
+    "execution_attempts_sha256": "9e57561e140ff6444c6dde3de3d3d7e2b837916fc3a4571226d3862a416984ae",
+    "frozen_code_sha256": {
+      "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+      "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+      "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "frozen_input_sha256": {
+      "adapter_report": "60569580184db976b1f595f095d0f9bd3cc778c66c25851d61f900561ca876cb",
+      "coverage_report": "361b06e7c3011fa9cedffc0d08808e00d0e18029aba997c160d58268cc8a56a4",
+      "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
+      "external_source_manifest": "36bc4638c35ca0bb6e2c0e36c86a4770c38aa31328aaf9ff65c637dab54471eb",
+      "feature_code": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+      "feature_table": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+      "feature_table_logical": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+      "feature_table_manifest": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179",
+      "independence_report": "6ba2787a1dc3e4298c091fe1f8ea01215867a16d00c537a59ac8160917c8af5f",
+      "source_identity_report": "d99b1b3f09caaafdd8ba55415d8c5cf28efcbd801f66b13e9cc8010e8bbfa17f"
+    },
+    "implementation_clarifications_sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae",
+    "preregistration_raw_sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad",
+    "results_path": "reports/failure_transfer_results.json",
+    "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+  },
+  "interpretation": {
+    "by_family": {
+      "computer_use": {
+        "source_unweighted_within_tolerance": false,
+        "unweighted_within_tolerance": false,
+        "verdict_changes": false,
+        "weighted_ci95_overlaps_tolerance_band": false,
+        "weighted_within_tolerance": false
+      },
+      "general_assistant": {
+        "source_unweighted_within_tolerance": false,
+        "unweighted_within_tolerance": false,
+        "verdict_changes": false,
+        "weighted_ci95_overlaps_tolerance_band": false,
+        "weighted_within_tolerance": false
+      },
+      "mcp": {
+        "source_unweighted_within_tolerance": false,
+        "unweighted_within_tolerance": false,
+        "verdict_changes": false,
+        "weighted_ci95_overlaps_tolerance_band": false,
+        "weighted_within_tolerance": false
+      },
+      "swe": {
+        "source_unweighted_within_tolerance": false,
+        "unweighted_within_tolerance": false,
+        "verdict_changes": false,
+        "weighted_ci95_overlaps_tolerance_band": false,
+        "weighted_within_tolerance": false
+      }
+    },
+    "changes_calibration_collapse_interpretation": false,
+    "families_with_changed_verdict": [],
+    "rule": "a family is calibrated when |FPR - 0.10| <= 0.05 (frozen criterion); weighting changes the interpretation if any family's verdict flips"
+  },
+  "interpretation_text": "SWE: source 4.19% unweighted / 8.85% weighted; target 96.61% unweighted / 90.31% equal-unit; MCP: source 24.55% unweighted / 9.99% weighted; target 0.28% unweighted / 0.22% equal-unit; General assistant: source 29.99% unweighted / 9.99% weighted; target 0.47% unweighted / 0.66% equal-unit; Computer use: source 2.22% unweighted / 9.42% weighted; target 53.15% unweighted / 50.07% equal-unit. Equal-unit weighting does not change the calibration-collapse interpretation: no family's verdict under the frozen \u00b15 pp criterion flips, so the target false-alarm departures are not explained by prevalence or unit-mixture differences.",
+  "method": [
+    "Each outer fold is refitted with the unchanged ftm.outer_fold (primary pairwise linear model, frozen C grid and leave-one-source-family-out C selection); tree, pooled, ablation and shuffle analyses are not run.",
+    "Before any output is written, C, the C-selection table, coefficients, calibration slope/intercept/fallback, threshold, source row counts, isolation stages, target ranking, all-run and mixed-unit operating metrics, source-calibration metrics, source-eval ranking, primary_metrics entries and the frozen transfer AUROC bootstrap must equal failure_transfer_results.json within the stated tolerance.",
+    "Alarm = calibrated risk >= frozen threshold, the frozen operating rule.",
+    "Unweighted target rates are the preregistered deployment rates (clarification 8).",
+    "Weighted false-alarm rates use ftm.run_weights over the evaluated successful runs, the scheme used to choose the frozen threshold; weighted detection rates use it over the evaluated failed runs.",
+    "Source calibration rates use the complete source-family calibration-partition runs of the outer fold; the frozen-weighted source FPR is <= 0.10 by construction of the threshold.",
+    "Bootstrap: within family, task clusters drawn with replacement using a fresh numpy.random.default_rng(31415) per family; 2,000 resamples; every statistic shares the draws; each drawn unit copy is its own unit when weights are recomputed; percentile intervals; point estimates are the original-sample values and stay primary.",
+    "The prediction file holds identifiers, label, scores, threshold, alarm, mixed-unit membership and declared sensitivity memberships only; no task, message, tool, argument or output text."
+  ],
+  "per_family": {
+    "computer_use": {
+      "C": 10.0,
+      "bootstrap": {
+        "clusters": 361,
+        "detection_rate": {
+          "ci95": [
+            0.1431688960407657,
+            0.23093821319292973
+          ],
+          "point": 0.18580375782881003,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate": {
+          "ci95": [
+            0.47552391383716686,
+            0.5849060511794406
+          ],
+          "point": 0.5314569536423841,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate_minus_target": {
+          "ci95": [
+            0.3755239138371669,
+            0.4849060511794407
+          ],
+          "point": 0.4314569536423841,
+          "undefined_resamples": 0
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "seed": 31415,
+        "units": 722,
+        "weighted_detection_rate": {
+          "ci95": [
+            0.15784627557992126,
+            0.24823544530991334
+          ],
+          "point": 0.2019071310116086,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate": {
+          "ci95": [
+            0.44543334462021245,
+            0.5539534836861347
+          ],
+          "point": 0.500709219858156,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate_minus_target": {
+          "ci95": [
+            0.3454333446202124,
+            0.4539534836861348
+          ],
+          "point": 0.400709219858156,
+          "undefined_resamples": 0
+        }
+      },
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.5810600205347634,
+        "slope": 0.367320928334324
+      },
+      "source_calibration": {
+        "confusion": {
+          "fn": 8122,
+          "fp": 144,
+          "tn": 6356,
+          "tp": 834
+        },
+        "detection_rate": 0.0931219294327825,
+        "failures": 8956,
+        "false_alarm_rate": 0.022153846153846152,
+        "false_alarm_rate_minus_target": -0.07784615384615386,
+        "runs": 15456,
+        "source_families": [
+          "general_assistant",
+          "mcp",
+          "swe"
+        ],
+        "successes": 6500,
+        "weighted_detection_rate": 0.20865689867073653,
+        "weighted_false_alarm_rate": 0.09422017804299504,
+        "weighted_false_alarm_rate_minus_target": -0.005779821957004966,
+        "weighted_units": {
+          "failures": 2771,
+          "successes": 1553
+        }
+      },
+      "target_all_runs": {
+        "confusion": {
+          "fn": 780,
+          "fp": 642,
+          "tn": 566,
+          "tp": 178
+        },
+        "detection_rate": 0.18580375782881003,
+        "failures": 958,
+        "false_alarm_rate": 0.5314569536423841,
+        "false_alarm_rate_minus_target": 0.4314569536423841,
+        "runs": 2166,
+        "successes": 1208,
+        "weighted_detection_rate": 0.2019071310116086,
+        "weighted_false_alarm_rate": 0.500709219858156,
+        "weighted_false_alarm_rate_minus_target": 0.400709219858156,
+        "weighted_units": {
+          "failures": 402,
+          "successes": 470
+        }
+      },
+      "target_mixed_unit_runs": {
+        "confusion": {
+          "fn": 152,
+          "fp": 83,
+          "tn": 165,
+          "tp": 50
+        },
+        "detection_rate": 0.24752475247524752,
+        "failures": 202,
+        "false_alarm_rate": 0.3346774193548387,
+        "false_alarm_rate_minus_target": 0.23467741935483868,
+        "runs": 450,
+        "successes": 248,
+        "weighted_detection_rate": 0.2566666666666666,
+        "weighted_false_alarm_rate": 0.3266666666666667,
+        "weighted_false_alarm_rate_minus_target": 0.2266666666666667,
+        "weighted_units": {
+          "failures": 150,
+          "successes": 150
+        }
+      },
+      "threshold": 0.7092168582964621
+    },
+    "general_assistant": {
+      "C": 1.0,
+      "bootstrap": {
+        "clusters": 640,
+        "detection_rate": {
+          "ci95": [
+            0.016699343210520218,
+            0.026841475501950176
+          ],
+          "point": 0.02157001414427157,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate": {
+          "ci95": [
+            0.0021629221146164186,
+            0.007982192834843376
+          ],
+          "point": 0.00468975468975469,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate_minus_target": {
+          "ci95": [
+            -0.09783707788538358,
+            -0.09201780716515662
+          ],
+          "point": -0.09531024531024532,
+          "undefined_resamples": 0
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "seed": 31415,
+        "units": 3813,
+        "weighted_detection_rate": {
+          "ci95": [
+            0.020047990396582702,
+            0.03220930581067566
+          ],
+          "point": 0.02585755433359518,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate": {
+          "ci95": [
+            0.0029200670211523105,
+            0.011244652072306462
+          ],
+          "point": 0.006570126039152587,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate_minus_target": {
+          "ci95": [
+            -0.09707993297884769,
+            -0.08875534792769355
+          ],
+          "point": -0.09342987396084741,
+          "undefined_resamples": 0
+        }
+      },
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.5312151832957259,
+        "slope": 0.0645672817774773
+      },
+      "source_calibration": {
+        "confusion": {
+          "fn": 5244,
+          "fp": 1759,
+          "tn": 4106,
+          "tp": 2994
+        },
+        "detection_rate": 0.36343772760378734,
+        "failures": 8238,
+        "false_alarm_rate": 0.2999147485080989,
+        "false_alarm_rate_minus_target": 0.1999147485080989,
+        "runs": 14103,
+        "source_families": [
+          "computer_use",
+          "mcp",
+          "swe"
+        ],
+        "successes": 5865,
+        "weighted_detection_rate": 0.0985116717431935,
+        "weighted_false_alarm_rate": 0.0998594762384602,
+        "weighted_false_alarm_rate_minus_target": -0.00014052376153980695,
+        "weighted_units": {
+          "failures": 2456,
+          "successes": 1268
+        }
+      },
+      "target_all_runs": {
+        "confusion": {
+          "fn": 5534,
+          "fp": 26,
+          "tn": 5518,
+          "tp": 122
+        },
+        "detection_rate": 0.02157001414427157,
+        "failures": 5656,
+        "false_alarm_rate": 0.00468975468975469,
+        "false_alarm_rate_minus_target": -0.09531024531024532,
+        "runs": 11200,
+        "successes": 5544,
+        "weighted_detection_rate": 0.025857554333595184,
+        "weighted_false_alarm_rate": 0.006570126039152587,
+        "weighted_false_alarm_rate_minus_target": -0.09342987396084741,
+        "weighted_units": {
+          "failures": 2546,
+          "successes": 2486
+        }
+      },
+      "target_mixed_unit_runs": {
+        "confusion": {
+          "fn": 1736,
+          "fp": 9,
+          "tn": 1816,
+          "tp": 57
+        },
+        "detection_rate": 0.03179029559397657,
+        "failures": 1793,
+        "false_alarm_rate": 0.004931506849315068,
+        "false_alarm_rate_minus_target": -0.09506849315068494,
+        "runs": 3618,
+        "successes": 1825,
+        "weighted_detection_rate": 0.03363412633305989,
+        "weighted_false_alarm_rate": 0.006562756357670221,
+        "weighted_false_alarm_rate_minus_target": -0.09343724364232979,
+        "weighted_units": {
+          "failures": 1219,
+          "successes": 1219
+        }
+      },
+      "threshold": 0.6340239607201381
+    },
+    "mcp": {
+      "C": 1.0,
+      "bootstrap": {
+        "clusters": 127,
+        "detection_rate": {
+          "ci95": [
+            0.05453720007110222,
+            0.07374434056497665
+          ],
+          "point": 0.06361097003555104,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate": {
+          "ci95": [
+            0.0,
+            0.006416584402764067
+          ],
+          "point": 0.002828054298642534,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate_minus_target": {
+          "ci95": [
+            -0.1,
+            -0.09358341559723594
+          ],
+          "point": -0.09717194570135747,
+          "undefined_resamples": 0
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "seed": 31415,
+        "units": 2765,
+        "weighted_detection_rate": {
+          "ci95": [
+            0.05343148622482972,
+            0.07180434089330466
+          ],
+          "point": 0.06240688067181363,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate": {
+          "ci95": [
+            0.0,
+            0.0047675010786278746
+          ],
+          "point": 0.0021786492374727667,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate_minus_target": {
+          "ci95": [
+            -0.1,
+            -0.09523249892137213
+          ],
+          "point": -0.09782135076252724,
+          "undefined_resamples": 0
+        }
+      },
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.2184532651051278,
+        "slope": 0.05373723887440029
+      },
+      "source_calibration": {
+        "confusion": {
+          "fn": 5475,
+          "fp": 1554,
+          "tn": 4777,
+          "tp": 2543
+        },
+        "detection_rate": 0.31716138687952106,
+        "failures": 8018,
+        "false_alarm_rate": 0.245458853261728,
+        "false_alarm_rate_minus_target": 0.145458853261728,
+        "runs": 14349,
+        "source_families": [
+          "computer_use",
+          "general_assistant",
+          "swe"
+        ],
+        "successes": 6331,
+        "weighted_detection_rate": 0.07846184055706085,
+        "weighted_false_alarm_rate": 0.09988929110129484,
+        "weighted_false_alarm_rate_minus_target": -0.00011070889870516687,
+        "weighted_units": {
+          "failures": 2487,
+          "successes": 1489
+        }
+      },
+      "target_all_runs": {
+        "confusion": {
+          "fn": 7375,
+          "fp": 5,
+          "tn": 1763,
+          "tp": 501
+        },
+        "detection_rate": 0.06361097003555104,
+        "failures": 7876,
+        "false_alarm_rate": 0.002828054298642534,
+        "false_alarm_rate_minus_target": -0.09717194570135747,
+        "runs": 9644,
+        "successes": 1768,
+        "weighted_detection_rate": 0.06240688067181363,
+        "weighted_false_alarm_rate": 0.002178649237472767,
+        "weighted_false_alarm_rate_minus_target": -0.09782135076252724,
+        "weighted_units": {
+          "failures": 2461,
+          "successes": 765
+        }
+      },
+      "target_mixed_unit_runs": {
+        "confusion": {
+          "fn": 908,
+          "fp": 3,
+          "tn": 822,
+          "tp": 52
+        },
+        "detection_rate": 0.05416666666666667,
+        "failures": 960,
+        "false_alarm_rate": 0.0036363636363636364,
+        "false_alarm_rate_minus_target": -0.09636363636363637,
+        "runs": 1785,
+        "successes": 825,
+        "weighted_detection_rate": 0.053145336225596515,
+        "weighted_false_alarm_rate": 0.002530730296456977,
+        "weighted_false_alarm_rate_minus_target": -0.09746926970354303,
+        "weighted_units": {
+          "failures": 461,
+          "successes": 461
+        }
+      },
+      "threshold": 0.5612298133152618
+    },
+    "swe": {
+      "C": 10.0,
+      "bootstrap": {
+        "clusters": 13377,
+        "detection_rate": {
+          "ci95": [
+            0.8650403440493771,
+            0.8802072283000046
+          ],
+          "point": 0.8729979844390022,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate": {
+          "ci95": [
+            0.9613331778716715,
+            0.9700031453985105
+          ],
+          "point": 0.9660979392865057,
+          "undefined_resamples": 0
+        },
+        "false_alarm_rate_minus_target": {
+          "ci95": [
+            0.8613331778716715,
+            0.8700031453985105
+          ],
+          "point": 0.8660979392865057,
+          "undefined_resamples": 0
+        },
+        "interval": "percentile 2.5/97.5, numpy.quantile linear",
+        "resamples": 2000,
+        "seed": 31415,
+        "units": 18061,
+        "weighted_detection_rate": {
+          "ci95": [
+            0.6262112857627713,
+            0.6504122900680072
+          ],
+          "point": 0.6382332577806673,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate": {
+          "ci95": [
+            0.8907423670352819,
+            0.9136099804479405
+          ],
+          "point": 0.9031007058754316,
+          "undefined_resamples": 0
+        },
+        "weighted_false_alarm_rate_minus_target": {
+          "ci95": [
+            0.7907423670352819,
+            0.8136099804479405
+          ],
+          "point": 0.8031007058754316,
+          "undefined_resamples": 0
+        }
+      },
+      "calibration": {
+        "calibration_fallback": false,
+        "intercept": 0.24448637666640452,
+        "slope": 0.104768139910392
+      },
+      "source_calibration": {
+        "confusion": {
+          "fn": 1854,
+          "fp": 57,
+          "tn": 1305,
+          "tp": 234
+        },
+        "detection_rate": 0.11206896551724138,
+        "failures": 2088,
+        "false_alarm_rate": 0.04185022026431718,
+        "false_alarm_rate_minus_target": -0.058149779735682826,
+        "runs": 3450,
+        "source_families": [
+          "computer_use",
+          "general_assistant",
+          "mcp"
+        ],
+        "successes": 1362,
+        "weighted_detection_rate": 0.1667288975021533,
+        "weighted_false_alarm_rate": 0.08845938708479582,
+        "weighted_false_alarm_rate_minus_target": -0.011540612915204182,
+        "weighted_units": {
+          "failures": 779,
+          "successes": 571
+        }
+      },
+      "target_all_runs": {
+        "confusion": {
+          "fn": 5860,
+          "fp": 34880,
+          "tn": 1224,
+          "tp": 40281
+        },
+        "detection_rate": 0.8729979844390022,
+        "failures": 46141,
+        "false_alarm_rate": 0.9660979392865057,
+        "false_alarm_rate_minus_target": 0.8660979392865057,
+        "runs": 82245,
+        "successes": 36104,
+        "weighted_detection_rate": 0.6382332577806673,
+        "weighted_false_alarm_rate": 0.9031007058754315,
+        "weighted_false_alarm_rate_minus_target": 0.8031007058754315,
+        "weighted_units": {
+          "failures": 13197,
+          "successes": 7069
+        }
+      },
+      "target_mixed_unit_runs": {
+        "confusion": {
+          "fn": 343,
+          "fp": 11207,
+          "tn": 327,
+          "tp": 9143
+        },
+        "detection_rate": 0.9638414505587181,
+        "failures": 9486,
+        "false_alarm_rate": 0.9716490376278828,
+        "false_alarm_rate_minus_target": 0.8716490376278828,
+        "runs": 21020,
+        "successes": 11534,
+        "weighted_detection_rate": 0.9188240332197865,
+        "weighted_false_alarm_rate": 0.930447868877574,
+        "weighted_false_alarm_rate_minus_target": 0.830447868877574,
+        "weighted_units": {
+          "failures": 2205,
+          "successes": 2205
+        }
+      },
+      "threshold": 0.5823227899107949
+    }
+  },
+  "predictions": {
+    "logical_sha256": "98d35830d9a312a699e95c150a822be67a2ab8e6a51565ce07cc17495eace64d",
+    "path": "reports/failure_transfer_primary_predictions.parquet",
+    "rows": 105255,
+    "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+  },
+  "predictions_manifest_sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec",
+  "runtime_seconds": 82.6,
+  "schema": "calibration-weighting-audit/0.1",
+  "scope": "manuscript-only descriptive analysis of the frozen 75% primary pairwise model; not a new prediction experiment; frozen branch unchanged",
+  "software": {
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scipy": "1.15.1",
+    "sklearn": "1.6.1"
+  },
+  "target_false_alarm_rate": 0.1,
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-09
+  },
+  "verification": {
+    "computer_use": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "general_assistant": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "mcp": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    },
+    "swe": {
+      "bootstrap_transfer": true,
+      "fold_keys": [
+        "target",
+        "progress",
+        "features",
+        "C",
+        "C_selection",
+        "coefficients",
+        "calibration",
+        "threshold",
+        "source_rows",
+        "isolation_stages_checked",
+        "target_ranking",
+        "target_all_runs",
+        "target_mixed_unit_runs",
+        "source_calibration",
+        "source_eval_ranking"
+      ],
+      "mismatches": 0,
+      "primary_metrics": [
+        "fpr_deviation",
+        "fpr_deviation_mixed_unit_runs",
+        "transfer"
+      ],
+      "records_reproduce_aggregates": true
+    }
+  }
+}

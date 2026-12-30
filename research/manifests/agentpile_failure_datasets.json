@@ -1,0 +1,77 @@
+{
+  "schema": "agentpile-failure-datasets/0.1",
+  "agentpile": {
+    "version": "0.3.1",
+    "commit": "c8095e2d96e83271f9acd7701ad20cbdca6b399f",
+    "atif": "1.7"
+  },
+  "gate": {
+    "minimum_families": 3,
+    "minimum_mixed_model_task_units_per_family": 50
+  },
+  "datasets": [
+    {
+      "name": "tau_bench",
+      "family": "tau",
+      "source_revision": "382e57d1784b55c5155f4ef394ef48f1c747a287",
+      "outcome": "outcome.success (source db_match)",
+      "options": {},
+      "filters": ["drop runs with zero steps"],
+      "status": "core"
+    },
+    {
+      "name": "tau2_bench",
+      "family": "tau",
+      "source_revision": "07264f1d253a618fc20966670eddc44246212916",
+      "outcome": "outcome.success (source score exactly 1.0)",
+      "options": {},
+      "filters": [],
+      "status": "core"
+    },
+    {
+      "name": "swe_rebench_openhands",
+      "family": "swe",
+      "source_revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+      "outcome": "outcome.success (source resolved)",
+      "options": {},
+      "filters": [],
+      "status": "core"
+    },
+    {
+      "name": "swe_gym_openhands",
+      "family": "swe",
+      "source_revision": "baf3a4e",
+      "outcome": "outcome.success (source resolved)",
+      "options": {},
+      "filters": [],
+      "status": "core"
+    },
+    {
+      "name": "swe_smith",
+      "family": "swe",
+      "source_revision": "08e109b",
+      "outcome": "outcome.success (source resolved)",
+      "options": {"message_format": "native"},
+      "filters": ["native structured-call rows only"],
+      "status": "core"
+    },
+    {
+      "name": "agent_reward_bench",
+      "family": "web",
+      "source_revision": "b6d17e6",
+      "outcome": "outcome.success (first expert trajectory_success annotation)",
+      "options": {},
+      "filters": ["exclude null/Unsure outcomes"],
+      "status": "conditional: audit annotations before large trajectory download"
+    },
+    {
+      "name": "agentdojo",
+      "family": "injection",
+      "source_revision": "43df1b8",
+      "outcome": "outcome.success (source utility)",
+      "options": {},
+      "filters": ["exclude null outcomes", "do not use security label as feature"],
+      "status": "core separate family"
+    }
+  ]
+}

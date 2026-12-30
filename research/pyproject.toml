@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-trace-slicing"
+version = "0.1.0"
+description = "Replay-grounded trace slicing research code"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+data = ["huggingface-hub>=0.36"]
+agentpile = [
+  "agentpile[hf] @ git+https://github.com/yzhao062/agentpile.git@c8095e2d96e83271f9acd7701ad20cbdca6b399f"
+]
+bedrock = ["boto3==1.42.28"]
+ml = ["scikit-learn==1.6.1", "scipy==1.15.1"]
+parquet = ["pyarrow==18.1.0"]
+tau2 = [
+  "numpy==2.2.6",
+  "tau2[gym] @ git+https://github.com/sierra-research/tau2-bench.git@033bf082f48e4a3c6a1256208e93cf2ce9c3bb6f"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trace_slicing"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
