@@ -17,10 +17,10 @@ FAMILIES = ("swe", "mcp", "general_assistant", "computer_use")
 DISPLAY = {"swe": "SWE", "mcp": "MCP", "general_assistant": "Gen. assist.", "computer_use": "Comp. use"}
 INPUTS = {
     "3A": ("reports/phase3/3A/phase3a_exposure.json", "cd495217c4256cc88462fa3b4718d01e031f7a13f66ef46c2427a92f1daffc1f"),
-    "3B": ("reports/phase3/3B/phase3b_checkpoint.json", "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc"),
-    "3C": ("reports/phase3/3C/results.json", "b76daa10ad6b739e75ce75de6714d86c3c83c50e1eee55084e0d7ded57edc370"),
-    "3D": ("reports/phase3/3D/phase3d_worst_source_threshold.json", "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c"),
-    "3E": ("reports/phase3/3E/results.json", "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd"),
+    "3B": ("reports/phase3/3B/phase3b_checkpoint.json", "1c52b37bde565919650d4e775de24b8630535a18ac9f03e0dd4cd215e27d571d"),
+    "3C": ("reports/phase3/3C/results.json", "13f556f3ec5ecdfb980af3fae3bac869f40922d20ef15132763ea5cc36a209d9"),
+    "3D": ("reports/phase3/3D/phase3d_worst_source_threshold.json", "cad4ee8f91749fb670b706d7f3601783b6666a6b72e2eff2fab265a499dedf64"),
+    "3E": ("reports/phase3/3E/results.json", "1339c2d2dc5e13cd7f5d3935602253904249fe0f59f76360ef0856e83d26808a"),
 }
 
 

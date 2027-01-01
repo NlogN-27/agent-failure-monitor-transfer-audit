@@ -13,8 +13,7 @@ from pathlib import Path
 from typing import Any
 
 RESEARCH = Path(__file__).resolve().parents[1]
-OUTPUT = RESEARCH / "phase3_prep_2026-12-31"
-DATE = "2026-12-31"
+OUTPUT = RESEARCH / "phase3_protocols"
 INPUT_PATHS = {
     "preregistration": "manifests/failure_transfer_preregistration.json",
     "implementation_clarifications": "manifests/failure_transfer_implementation_clarifications.json",
@@ -68,7 +67,6 @@ def common() -> dict[str, Any]:
         inputs[name] = {"path": relative, "sha256": got}
     return {
         "schema": "failure-transfer-phase3-common/1.0",
-        "date": DATE,
         "status": "post-result exploratory preparation; no Phase 3 result executed",
         "original_result_branch": "no_signal",
         "original_stop_model_development": True,
@@ -115,7 +113,7 @@ def common() -> dict[str, Any]:
             "root": "reports/phase3/<study>/",
             "refuse_overwrite": True,
             "run_level_outputs": "local-only and added to WITHHELD.md",
-            "attempt_log": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+            "attempt_log": "phase3_protocols/EXECUTION_ATTEMPTS.json",
         },
     }
 
@@ -125,7 +123,6 @@ def base(study: str, title: str) -> dict[str, Any]:
         "schema": f"failure-transfer-phase3-{study.lower()}/1.0",
         "study": study,
         "title": title,
-        "date": DATE,
         "status": "locally frozen exploratory protocol; not executed",
         "claim_boundary": (
             "This study cannot alter the original no_signal branch, primary feature set, "
@@ -168,7 +165,7 @@ def protocols() -> dict[str, dict[str, Any]]:
                 "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c",
                 "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
                 "manifest": "manifests/phase3_sequence_table_manifest.json",
-                "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+                "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
             },
             "decision_instant": "immediately after call k is issued",
             "primary_checkpoint": 5,
@@ -260,7 +257,7 @@ def protocols() -> dict[str, dict[str, Any]]:
                 "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c",
                 "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
                 "manifest": "manifests/phase3_sequence_table_manifest.json",
-                "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+                "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
             },
             "representation": {
                 "ngrams": [2, 3],
@@ -298,7 +295,6 @@ def protocols() -> dict[str, dict[str, Any]]:
 def readme() -> str:
     return """# Phase 3A–3E preparation package
 
-**Date:** 2026-12-31  
 **Status:** protocols locally frozen; S0 and Phase 3A--3E executed as recorded in `EXECUTION_ATTEMPTS.json`.
 
 The original `no_signal` branch and stop-model-development decision remain unchanged. Every Phase 3 result is post-result exploratory and stored separately under `research/reports/phase3/`. Phase 3F (new datasets) is explicitly out of scope. The protocol JSON `status` values record their freeze-time state and are not rewritten after execution.
@@ -364,7 +360,6 @@ def output_texts(*, include_attempts: bool) -> dict[Path, str]:
         texts[OUTPUT / f"PROTOCOL_{study}.frozen"] = json.dumps(
             {
                 "schema": "local-protocol-content-freeze/1.0",
-                "date": DATE,
                 "path": path.name,
                 "sha256": hashlib.sha256(body.encode()).hexdigest(),
                 "note": "content identity only; not an independent timestamp",

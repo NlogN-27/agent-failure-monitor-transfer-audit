@@ -1,6 +1,6 @@
 """Phase 3C: shared-lineage exclusion with matched controls (post-result exploratory).
 
-Protocol: ``phase3_prep_2026-12-31/PROTOCOL_3C.json`` with ``COMMON.json``. This
+Protocol: ``phase3_protocols/PROTOCOL_3C.json`` with ``COMMON.json``. This
 module holds the label-light, model-free pieces: the configuration inventory,
 Control A, exhaustive whole-configuration matching for Control B, the
 deterministic draw order, the empirical rank and paired unit contrasts. Model

@@ -1,6 +1,6 @@
 """Phase 3A full-sequence exposure audit (post-result exploratory).
 
-Protocol: ``phase3_prep_2026-12-31/PROTOCOL_3A.json`` with ``COMMON.json``.
+Protocol: ``phase3_protocols/PROTOCOL_3A.json`` with ``COMMON.json``.
 
 ``N`` is the frozen 100%-progress ``call_count`` (final call count). At 75%
 progress the frozen prefix length is ``ceil(0.75 * N)``, which equals ``N`` for

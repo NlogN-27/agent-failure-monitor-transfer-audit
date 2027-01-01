@@ -36,10 +36,10 @@ from trace_slicing import failure_transfer_model as ftm  # noqa: E402
 from trace_slicing import phase3_lineage_controls as plc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "phase3_prep_2026-12-31"
+PACKAGE = ROOT / "phase3_protocols"
 OUT = ROOT / "reports/phase3/3C"
-PROTOCOL_SHA256 = "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54"
-COMMON_SHA256 = "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+PROTOCOL_SHA256 = "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f"
+COMMON_SHA256 = "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
 MAX_WORKERS = 8
 PROGRESS = 75
 CODE = ("src/trace_slicing/phase3_lineage_controls.py", "scripts/run_phase3c_lineage_controls.py",
@@ -417,9 +417,9 @@ def main() -> None:
     planned = plan(data, protocol)
     code = {p: sha256(ROOT / p) for p in CODE}
     inputs = {k: {"path": v["path"], "sha256": v["sha256"]} for k, v in common["inputs"].items()}
-    inputs["protocol_3c"] = {"path": "phase3_prep_2026-12-31/PROTOCOL_3C.json",
+    inputs["protocol_3c"] = {"path": "phase3_protocols/PROTOCOL_3C.json",
                              "sha256": PROTOCOL_SHA256}
-    inputs["common"] = {"path": "phase3_prep_2026-12-31/COMMON.json", "sha256": COMMON_SHA256}
+    inputs["common"] = {"path": "phase3_protocols/COMMON.json", "sha256": COMMON_SHA256}
     base = {"schema": "failure-transfer-phase3-3c-results/1.0", "study": "3C",
             "status": "post-result exploratory", "claim_boundary": protocol["claim_boundary"],
             "claim_boundary_extra": protocol["claim_boundary_extra"],

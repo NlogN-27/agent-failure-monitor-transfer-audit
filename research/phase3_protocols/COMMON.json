@@ -1,5 +1,4 @@
 {
-  "date": "2026-12-31",
   "excluded_scope": [
     "3F",
     "new primary family",
@@ -82,7 +81,7 @@
   "original_result_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
   "original_stop_model_development": true,
   "output_policy": {
-    "attempt_log": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+    "attempt_log": "phase3_protocols/EXECUTION_ATTEMPTS.json",
     "refuse_overwrite": true,
     "root": "reports/phase3/<study>/",
     "run_level_outputs": "local-only and added to WITHHELD.md"

@@ -3,14 +3,13 @@
   "code_sha256": {
     "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
     "scripts/run_phase3_preflight.py": "0f8976c893582ccd8c7d65931146aaef771ca913083fa80c5f8db7f8f7d952f0",
-    "scripts/run_phase3a_exposure.py": "769be5cd4ee4dee3da0b6d4023b9beb2811db763500c5507921205f75612519a",
+    "scripts/run_phase3a_exposure.py": "1973a32c2f1fe1b5885e855186c8a32a785ff844176a656828cb034f8b1bbdcd",
     "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
     "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
-    "src/trace_slicing/phase3_exposure.py": "80aead6b772d080bb74530ea3ed3a8c5c955d25df62909512622aed5973179c1",
+    "src/trace_slicing/phase3_exposure.py": "81648e1deccf40aa75063160355263fe6f84f1fc6bf0b5704f1682829a5436a3",
     "tests/test_phase3_exposure.py": "40a18a2f655e43974184e4b322a6f60973cbdb9aaf57904b7b1af3b65427fb4c"
   },
-  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
-  "executed_utc": "2026-12-31T20:09:32Z",
+  "common_sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904",
   "input_sha256": {
     "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
     "environment_lock": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907",
@@ -53,7 +52,7 @@
     "protocols": [
       {
         "model_refit": false,
-        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "protocol_sha256": "13b267a79efc6cdf4a083f4cf541b396548b07baea4cce1a1d5b6385ee462c12",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3A"
       },
@@ -65,13 +64,13 @@
       },
       {
         "model_refit": true,
-        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "protocol_sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3C"
       },
       {
         "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
-        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "protocol_sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3D"
       },
@@ -84,7 +83,7 @@
     ],
     "status": "ready_for_implementation; no Phase 3 study executed"
   },
-  "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+  "protocol_sha256": "13b267a79efc6cdf4a083f4cf541b396548b07baea4cce1a1d5b6385ee462c12",
   "run_level_outputs": "none written",
   "runtime_seconds": 22.5,
   "schema": "failure-transfer-phase3-3a-manifest/1.0",

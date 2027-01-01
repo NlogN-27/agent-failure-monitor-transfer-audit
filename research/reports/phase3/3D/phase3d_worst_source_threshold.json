@@ -8,11 +8,11 @@
   "claim_boundary": "Cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Post-result exploratory. Detection cost reported; no savings claim.",
   "code_sha256": {
     "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
-    "scripts/run_phase3d_worst_source_threshold.py": "483cd49fc48d436f088172d6cf7c01970e2aa38fef31d3f40e5b4cc58ebf5df1",
+    "scripts/run_phase3d_worst_source_threshold.py": "fc75e1845cfbef817b5f2677557a62e29d3a8fc37ff44365fb802e9ea20df3a3",
     "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
     "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
     "src/trace_slicing/manuscript_analysis.py": "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3",
-    "src/trace_slicing/phase3_worst_source_threshold.py": "befb2afd0f771b9d056b7d862c2085c0d216c82bcfa9dcffaa9e119bde7b45eb",
+    "src/trace_slicing/phase3_worst_source_threshold.py": "55ce395324533c9edcaaa662e8bf2e6090dcaf33b1208b74b04f3650f9dc71e4",
     "src/trace_slicing/source_eval_operating_audit.py": "4dc8dbce41365a5c47e5f3dde0279f0f953b8cf55ecc636cee62b320d710e7d0",
     "tests/test_phase3_worst_source_threshold.py": "f9a249160262d7ca3b5ee91ae3d9319913905082d83b28f4bf41d7a647fbfedb"
   },
@@ -19035,9 +19035,9 @@
     "worst_source_secondary"
   ],
   "protocol": {
-    "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
-    "path": "phase3_prep_2026-12-31/PROTOCOL_3D.json",
-    "sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9"
+    "common_sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904",
+    "path": "phase3_protocols/PROTOCOL_3D.json",
+    "sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2"
   },
   "reading_text": "SWE held out: threshold 0.5823 -> 0.6025; unused-source worst-family FPR 18.08% -> 5.63%; target FPR 96.61% -> 57.72%, recall 87.30% -> 57.13%, alerts 75,161 -> 47,200; 13,922 additional missed failures; MCP held out: threshold 0.5612 -> 0.5639; unused-source worst-family FPR 25.34% -> 11.29%; target FPR 0.28% -> 0.23%, recall 6.36% -> 6.27%, alerts 506 -> 498; 7 additional missed failures; General assistant held out: threshold 0.6340 -> 0.6375; unused-source worst-family FPR 24.68% -> 11.82%; target FPR 0.47% -> 0.27%, recall 2.16% -> 1.70%, alerts 148 -> 111; 26 additional missed failures; Computer use held out: threshold 0.7092 -> 0.7472; unused-source worst-family FPR 9.75% -> 6.27%; target FPR 53.15% -> 41.14%, recall 18.58% -> 14.09%, alerts 820 -> 632; 43 additional missed failures. Target all-run FPR is at or below 0.10 under the worst-source primary threshold in 2 of 4 folds (MCP, General assistant). Post-result exploratory; no savings claim.",
   "reproduction_threading": {

@@ -1,14 +1,14 @@
 {
   "code_sha256": {
     "scripts/run_phase3_preflight.py": "0f8976c893582ccd8c7d65931146aaef771ca913083fa80c5f8db7f8f7d952f0",
-    "scripts/run_phase3c_lineage_controls.py": "500e8b80372b18b7544c0cd75943094ecd49e62b33d24b3d492d9d28078ce402",
-    "src/trace_slicing/phase3_lineage_controls.py": "52eb32ed160c94309cfdd4ef6fa177a9366660f644d876b7aa4ce83672863fa8",
-    "tests/test_phase3_lineage_controls.py": "a320ccfabb95844e3d340562d9a0563efc73f620811407eba442606a4ddbaeff"
+    "scripts/run_phase3c_lineage_controls.py": "e4fea68ed8348a8f4988ae10c6310769e926e25edfceb0e6a3bad14c6d77c1ed",
+    "src/trace_slicing/phase3_lineage_controls.py": "4724979148a3c844d408a02e4d139bdf0ad687842296f2c8e66834071fbd62f4",
+    "tests/test_phase3_lineage_controls.py": "8e43020370fea84a9687aab6d7ac5b689d3cfce9bf5132079963dc76bf060f42"
   },
   "inputs_sha256": {
     "common": {
-      "path": "phase3_prep_2026-12-31/COMMON.json",
-      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+      "path": "phase3_protocols/COMMON.json",
+      "sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
     },
     "dataset_manifest": {
       "path": "manifests/failure_transfer_dataset_manifest.json",
@@ -55,8 +55,8 @@
       "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
     },
     "protocol_3c": {
-      "path": "phase3_prep_2026-12-31/PROTOCOL_3C.json",
-      "sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54"
+      "path": "phase3_protocols/PROTOCOL_3C.json",
+      "sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f"
     },
     "results": {
       "path": "reports/failure_transfer_results.json",
@@ -75,7 +75,7 @@
     "REPORT.md": "4de07321b61b36759298309d24479a5b2153872149b615a64960ed270d3bf65c",
     "WITHHELD.md": "e33c500c90ae1883525edf0cb3747d0449857dd1eb22c610caeb23a8fe0cc052",
     "local_only/unit_credits.json": "291e51b8474439370af7e846aae108ca9e17003254d13539373aaf31e82b9bae",
-    "results.json": "b76daa10ad6b739e75ce75de6714d86c3c83c50e1eee55084e0d7ded57edc370"
+    "results.json": "13f556f3ec5ecdfb980af3fae3bac869f40922d20ef15132763ea5cc36a209d9"
   },
   "runtime_seconds": 336.4318082332611,
   "schema": "failure-transfer-phase3-3c-manifest/1.0",

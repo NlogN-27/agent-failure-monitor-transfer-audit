@@ -41,10 +41,10 @@ from trace_slicing import phase3_ngrams as png  # noqa: E402
 from trace_slicing import phase3_sequence as ps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "phase3_prep_2026-12-31"
+PACKAGE = ROOT / "phase3_protocols"
 OUT = ROOT / "reports/phase3/3E"
-PROTOCOL_SHA256 = "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8"
-COMMON_SHA256 = "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+PROTOCOL_SHA256 = "a2f954cc27ba0b9bf50e92ab0f746edcc2c9b7b5ff31b512c19e3b1f7cf7c22f"
+COMMON_SHA256 = "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
 MAX_WORKERS = 8
 PROGRESS = png.PROGRESS
 CODE = ("src/trace_slicing/phase3_ngrams.py", "scripts/run_phase3e_ngrams.py",
@@ -401,9 +401,9 @@ def main() -> None:
     feas = feasibility(vocab)
     code = {p: sha256(ROOT / p) for p in CODE}
     inputs = {k: {"path": v["path"], "sha256": v["sha256"]} for k, v in common["inputs"].items()}
-    inputs["protocol_3e"] = {"path": "phase3_prep_2026-12-31/PROTOCOL_3E.json",
+    inputs["protocol_3e"] = {"path": "phase3_protocols/PROTOCOL_3E.json",
                              "sha256": PROTOCOL_SHA256}
-    inputs["common"] = {"path": "phase3_prep_2026-12-31/COMMON.json", "sha256": COMMON_SHA256}
+    inputs["common"] = {"path": "phase3_protocols/COMMON.json", "sha256": COMMON_SHA256}
     inputs["s0_sequence_table"] = {"path": s0["path"], "sha256": s0["sha256"],
                                    "logical_sha256": s0["logical_sha256"]}
     inputs["s0_sequence_manifest"] = {"path": protocol["sequence_input"]["manifest"],

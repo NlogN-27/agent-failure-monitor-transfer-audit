@@ -12,7 +12,6 @@
     "preserve_emptied_and_untouched_families": true,
     "sample_whole_configurations": true
   },
-  "date": "2026-12-31",
   "feasibility": {
     "below_minimum": "report exact coarse enumeration",
     "minimum_distinct_matching_sets": 20,

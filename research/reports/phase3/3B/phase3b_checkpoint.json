@@ -13,17 +13,17 @@
     "attempt_log_sha256": "179aeacef19e819b40a1a57ee876427cffdc2ff4e2c5fb2ba559ec15432c167b",
     "code_sha256": {
       "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
-      "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
-      "scripts/run_phase3b_checkpoint.py": "07e687e414b0730348ec1758557ad66a87d92746dada6f5f3a16b006637b3782",
+      "scripts/run_phase3_preflight.py": "7a1194bbc9d1e07dd31642a7976762d13ff05bf4c5109224d9a9236ceb5f61b9",
+      "scripts/run_phase3b_checkpoint.py": "3a87b22f0b683f0f38da637ec8aef167facfd1de72506be23be2b0a94b31b440",
       "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
       "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
-      "src/trace_slicing/phase3_checkpoint.py": "5fcaf15dd0a79aa2f082a8aa7ced30b65b54d209753e35deea0d51a70e1c336e",
-      "src/trace_slicing/phase3_lineage_controls.py": "52eb32ed160c94309cfdd4ef6fa177a9366660f644d876b7aa4ce83672863fa8",
+      "src/trace_slicing/phase3_checkpoint.py": "76fa71856b99c3c57979a4987fac22598f1eae626c02fe6be185649f09301776",
+      "src/trace_slicing/phase3_lineage_controls.py": "4724979148a3c844d408a02e4d139bdf0ad687842296f2c8e66834071fbd62f4",
       "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
       "src/trace_slicing/structural_features.py": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
       "tests/test_phase3_checkpoint.py": "a150b4e5a44e85bbfeb7c6d79801b16d9ffc252d84e6d7223ca216070c00da15"
     },
-    "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+    "common_sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904",
     "frozen_counts": {
       "all": {
         "computer_use": {
@@ -159,41 +159,41 @@
       "protocols": [
         {
           "model_refit": false,
-          "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+          "protocol_sha256": "13b267a79efc6cdf4a083f4cf541b396548b07baea4cce1a1d5b6385ee462c12",
           "status": "locally frozen exploratory protocol; not executed",
           "study": "3A"
         },
         {
           "model_refit": true,
-          "protocol_sha256": "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128",
+          "protocol_sha256": "8213db411f91eb5380cacc50277a3713b43ce221c5b5ae89de2dfcb0d12af759",
           "status": "locally frozen exploratory protocol; not executed",
           "study": "3B"
         },
         {
           "model_refit": true,
-          "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+          "protocol_sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f",
           "status": "locally frozen exploratory protocol; not executed",
           "study": "3C"
         },
         {
           "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
-          "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+          "protocol_sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2",
           "status": "locally frozen exploratory protocol; not executed",
           "study": "3D"
         },
         {
           "model_refit": true,
-          "protocol_sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8",
+          "protocol_sha256": "a2f954cc27ba0b9bf50e92ab0f746edcc2c9b7b5ff31b512c19e3b1f7cf7c22f",
           "status": "locally frozen exploratory protocol; not executed",
           "study": "3E"
         }
       ],
       "status": "protocols_verified; execution history validated"
     },
-    "protocol_sha256": "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128",
+    "protocol_sha256": "8213db411f91eb5380cacc50277a3713b43ce221c5b5ae89de2dfcb0d12af759",
     "s0": {
       "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
-      "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+      "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
       "rebuilt_frozen_feature_logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
       "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c",
       "summary": {
@@ -240,7 +240,6 @@
   "prior_attempts": [
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "eligible_for_defect_rerun": true,
       "error": "runner-added element-wise check of refit per-run raw scores against the frozen predictions file: 2 of 11200 general_assistant runs with |score| ~ 0.004 differed by ~1.3e-11 under one BLAS thread; every frozen results field passed the COMMON tolerance in all four folds",
       "kind": "3B",
@@ -251,7 +250,6 @@
     },
     {
       "attempt": 2,
-      "date": "2026-12-31",
       "eligible_for_defect_rerun": true,
       "error": "runner-added element-wise check of 12- vs 13-feature target raw scores at k=5 computer_use: max |diff| 1.7e-11 near zero; C, calibration, threshold, other coefficients, call_count coefficient (0) and target ranking all agreed",
       "kind": "3B",
@@ -267,7 +265,6 @@
     "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
     "cohort": "runs with final call count N >= k; described as runs reaching call k",
     "common_protocol": "COMMON.json",
-    "date": "2026-12-31",
     "decision_instant": "immediately after call k is issued",
     "feasibility": {
       "calibration_must_have_both_outcomes": true,
@@ -307,7 +304,7 @@
     "sequence_input": {
       "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
       "manifest": "manifests/phase3_sequence_table_manifest.json",
-      "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+      "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
       "path": "manifests/phase3_sequence_table.parquet",
       "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
     },
@@ -5340,7 +5337,6 @@
   },
   "runtime_seconds": 151.34173011779785,
   "schema": "failure-transfer-phase3-3b-results/1.0",
-  "started_utc": "2026-12-31T20:44:55.593973+00:00",
   "status": "post-result exploratory",
   "study": "3B",
   "threads_per_worker": 1,

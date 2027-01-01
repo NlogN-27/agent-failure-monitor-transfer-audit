@@ -139,19 +139,19 @@
     },
     "3B": {
       "path": "reports/phase3/3B/phase3b_checkpoint.json",
-      "sha256": "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc"
+      "sha256": "1c52b37bde565919650d4e775de24b8630535a18ac9f03e0dd4cd215e27d571d"
     },
     "3C": {
       "path": "reports/phase3/3C/results.json",
-      "sha256": "b76daa10ad6b739e75ce75de6714d86c3c83c50e1eee55084e0d7ded57edc370"
+      "sha256": "13f556f3ec5ecdfb980af3fae3bac869f40922d20ef15132763ea5cc36a209d9"
     },
     "3D": {
       "path": "reports/phase3/3D/phase3d_worst_source_threshold.json",
-      "sha256": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c"
+      "sha256": "cad4ee8f91749fb670b706d7f3601783b6666a6b72e2eff2fab265a499dedf64"
     },
     "3E": {
       "path": "reports/phase3/3E/results.json",
-      "sha256": "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd"
+      "sha256": "1339c2d2dc5e13cd7f5d3935602253904249fe0f59f76360ef0856e83d26808a"
     }
   },
   "original_result_changed": false,

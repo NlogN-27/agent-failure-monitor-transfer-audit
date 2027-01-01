@@ -1,6 +1,5 @@
 # Phase 3A–3E preparation package
 
-**Date:** 2026-12-31  
 **Status:** protocols locally frozen; S0 and Phase 3A--3E executed as recorded in `EXECUTION_ATTEMPTS.json`.
 
 The original `no_signal` branch and stop-model-development decision remain unchanged. Every Phase 3 result is post-result exploratory and stored separately under `research/reports/phase3/`. Phase 3F (new datasets) is explicitly out of scope. The protocol JSON `status` values record their freeze-time state and are not rewritten after execution.

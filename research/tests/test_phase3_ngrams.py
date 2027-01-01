@@ -12,7 +12,7 @@ from trace_slicing import failure_transfer_model as ftm
 from trace_slicing import phase3_ngrams as png
 
 RESEARCH = Path(__file__).resolve().parents[1]
-PACKAGE = RESEARCH / "phase3_prep_2026-12-31"
+PACKAGE = RESEARCH / "phase3_protocols"
 
 
 def _script():

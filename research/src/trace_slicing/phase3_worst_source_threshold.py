@@ -1,7 +1,7 @@
 """Phase 3D: source-only worst-family threshold (post-result exploratory).
 
 Protocol
-    ``phase3_prep_2026-12-31/PROTOCOL_3D.json`` with ``COMMON.json``. Nothing here
+    ``phase3_protocols/PROTOCOL_3D.json`` with ``COMMON.json``. Nothing here
     can alter the original ``no_signal`` branch, primary feature set, frozen
     thresholds or claims.
 

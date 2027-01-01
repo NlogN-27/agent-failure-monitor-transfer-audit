@@ -589,12 +589,12 @@
   "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
   "code_sha256": {
     "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
-    "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
-    "scripts/run_phase3e_ngrams.py": "44b8d1d092ec9db56d8d039821f5c617f6380309198f6f9829073f45962244f5",
+    "scripts/run_phase3_preflight.py": "7a1194bbc9d1e07dd31642a7976762d13ff05bf4c5109224d9a9236ceb5f61b9",
+    "scripts/run_phase3e_ngrams.py": "c40faed1d2ce3de739014a0955b5ef03a56752862e73db33de45cc7316e0c8fd",
     "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
-    "src/trace_slicing/phase3_ngrams.py": "0bbace51a4daa4859b0d3b3ee3c114b18f400fd94993459b0f8c6bf48c370b39",
+    "src/trace_slicing/phase3_ngrams.py": "95409602e9a21e06f8bd7518ef957871468da3805fefe8ff28d117eb891a665b",
     "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
-    "tests/test_phase3_ngrams.py": "7e727bda59b94419a931a130741577abfcb0d78fde9e1d62e0ef731b8087d74f"
+    "tests/test_phase3_ngrams.py": "49249a2940e146b12ca634b30d3297b1e4d393db2a75f77b422e8562a91b3197"
   },
   "complete_case_runs_75": 105255,
   "decision_wording": {
@@ -4671,8 +4671,8 @@
   "implementation_clarifications": "(fixed before any outcome-bearing output):\n\n1. Rows with a truncated trace or an unnamed call inside the 75% prefix get NaN\n   n-gram features. Those rows are already excluded by the frozen complete-case\n   rule, and the runner asserts that the augmented complete-case mask equals the\n   frozen one, so every comparison uses identical rows and units.\n2. Document frequency is an unweighted share of runs in each source family.\n3. Within-family secondary: the within-family reference of family F uses the\n   vocabulary of the transfer fold that holds out F (built from the other\n   families' source-fit runs only). The protocol's two-source-family rule cannot\n   be applied inside one family, and this choice reads no row of F.\n4. The n-gram-only secondary model is the frozen pairwise logistic with the same\n   C grid, selection, calibration and threshold on the vocabulary columns only,\n   on the frozen complete-case rows.\n5. Paired contrasts are task-cluster bootstraps of unit-credit differences on\n   identical units (``ftm.cluster_bootstrap``, 2000 resamples, seed 31415);\n   both one-sided p-values are reported. Holm is applied over the four primary\n   family contrasts, separately for each direction.\n6. Decision wording: a family is an ``improvement`` when the Holm-adjusted\n   p-value for (augmented - frozen <= 0) is at most 0.05; otherwise ``null``.\n   The study uses the protocol's improvement wording only if at least one family\n   is an improvement, and the null wording otherwise. Neither alters the original\n   ``no_signal`` branch.",
   "inputs_sha256": {
     "common": {
-      "path": "phase3_prep_2026-12-31/COMMON.json",
-      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+      "path": "phase3_protocols/COMMON.json",
+      "sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
     },
     "dataset_manifest": {
       "path": "manifests/failure_transfer_dataset_manifest.json",
@@ -4719,8 +4719,8 @@
       "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
     },
     "protocol_3e": {
-      "path": "phase3_prep_2026-12-31/PROTOCOL_3E.json",
-      "sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8"
+      "path": "phase3_protocols/PROTOCOL_3E.json",
+      "sha256": "a2f954cc27ba0b9bf50e92ab0f746edcc2c9b7b5ff31b512c19e3b1f7cf7c22f"
     },
     "results": {
       "path": "reports/failure_transfer_results.json",
@@ -4728,7 +4728,7 @@
     },
     "s0_sequence_manifest": {
       "path": "manifests/phase3_sequence_table_manifest.json",
-      "sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad"
+      "sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af"
     },
     "s0_sequence_table": {
       "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
@@ -4764,31 +4764,31 @@
     "protocols": [
       {
         "model_refit": false,
-        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "protocol_sha256": "13b267a79efc6cdf4a083f4cf541b396548b07baea4cce1a1d5b6385ee462c12",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3A"
       },
       {
         "model_refit": true,
-        "protocol_sha256": "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128",
+        "protocol_sha256": "8213db411f91eb5380cacc50277a3713b43ce221c5b5ae89de2dfcb0d12af759",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3B"
       },
       {
         "model_refit": true,
-        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "protocol_sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3C"
       },
       {
         "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
-        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "protocol_sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3D"
       },
       {
         "model_refit": true,
-        "protocol_sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8",
+        "protocol_sha256": "a2f954cc27ba0b9bf50e92ab0f746edcc2c9b7b5ff31b512c19e3b1f7cf7c22f",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3E"
       }
@@ -4816,7 +4816,7 @@
       "zero_call_runs": 258
     },
     "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
-    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
     "path": "manifests/phase3_sequence_table.parquet",
     "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
   },

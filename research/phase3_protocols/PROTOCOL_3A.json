@@ -5,7 +5,6 @@
   ],
   "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
   "common_protocol": "COMMON.json",
-  "date": "2026-12-31",
   "feasibility": "counts always defined; sensitivity requires at least one remaining mixed unit",
   "inputs": [
     "feature_table",

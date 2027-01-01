@@ -1,6 +1,6 @@
 """Phase 3E: placeholder bigram/trigram fractions (post-result exploratory).
 
-Protocol: ``phase3_prep_2026-12-31/PROTOCOL_3E.json`` with ``COMMON.json``. This
+Protocol: ``phase3_protocols/PROTOCOL_3E.json`` with ``COMMON.json``. This
 module adds one fixed anonymized sequence representation to the frozen 13
 structural summaries and leaves every frozen model choice unchanged.
 

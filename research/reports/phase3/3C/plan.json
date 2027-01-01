@@ -3,9 +3,9 @@
   "claim_boundary_extra": "a decline is not evidence of leakage",
   "code_sha256": {
     "scripts/run_phase3_preflight.py": "0f8976c893582ccd8c7d65931146aaef771ca913083fa80c5f8db7f8f7d952f0",
-    "scripts/run_phase3c_lineage_controls.py": "500e8b80372b18b7544c0cd75943094ecd49e62b33d24b3d492d9d28078ce402",
-    "src/trace_slicing/phase3_lineage_controls.py": "52eb32ed160c94309cfdd4ef6fa177a9366660f644d876b7aa4ce83672863fa8",
-    "tests/test_phase3_lineage_controls.py": "a320ccfabb95844e3d340562d9a0563efc73f620811407eba442606a4ddbaeff"
+    "scripts/run_phase3c_lineage_controls.py": "e4fea68ed8348a8f4988ae10c6310769e926e25edfceb0e6a3bad14c6d77c1ed",
+    "src/trace_slicing/phase3_lineage_controls.py": "4724979148a3c844d408a02e4d139bdf0ad687842296f2c8e66834071fbd62f4",
+    "tests/test_phase3_lineage_controls.py": "8e43020370fea84a9687aab6d7ac5b689d3cfce9bf5132079963dc76bf060f42"
   },
   "execute": false,
   "frozen_counts": {
@@ -49,8 +49,8 @@
   "implementation_clarifications": " (fixed before any Phase 3C outcome is computed;\nthe protocol text does not fix them):\n\nC1. A *configuration* is one ``(dataset, model_key)`` pair inside a source\n    family; model keys whose runs share a strict unit (the manifest's MCPMark\n    ``kimi-k2-0905`` alias pair) are merged into one configuration. Lineage is a function of ``model_key``, so the observed lineage\n    removal is itself a set of whole configurations. Removing a configuration\n    removes every row of it in every partition (fit, calibration, source_eval),\n    exactly as ``lineage_holdout_keep`` does.\nC2. Family roles come from the observed removal: *emptied* (every\n    configuration removed), *untouched* (none removed) and *partly affected*.\n    Control A drops the emptied families and keeps every configuration of the\n    others. Control B drops the emptied families, keeps the untouched ones\n    whole, and inside each partly affected family keeps a set of whole\n    configurations chosen by matching (C3).\nC3. Matching quantities are, per partly affected family, the kept fit-partition\n    runs complete at 75% progress and the kept fit mixed units (strict units\n    with both outcomes among those runs). A candidate family set matches when\n    ``|kept - observed_kept| <= tol * observed_kept`` for both quantities\n    (runs tol 0.15, mixed units tol 0.10). Mixed units are additive over\n    configurations because a strict unit lies in one configuration (checked).\n    A joint Control B set is one matching set per partly affected family; the\n    joint set equal to the observed lineage set is excluded.\nC4. Draw order: every distinct joint set gets the key\n    ``sha256(\"failure-transfer/phase3/3C/control-b/v1|\" + target + \"|\" + kept)``\n    where ``kept`` is the sorted ``family/dataset/model_key`` list joined by\n    ``\";\"``; sets are taken in ascending key order. If there are more than R\n    (200) sets the first R are used, otherwise all are enumerated. No random\n    number generator is involved.\nC5. Primary statistic: rank of the observed lineage WU-AUROC among the Control B\n    WU-AUROC values: counts below, equal (|diff| <= 1e-12) and above; mid-rank\n    fraction ``(below + equal / 2) / R``; and the one-sided empirical\n    ``p_low = (1 + below + equal) / (R + 1)``.\nC6. Paired contrasts are on the common target mixed units (target rows are\n    fixed). The Control B comparator per unit is the mean unit credit over the\n    used draws. Uncertainty is the frozen task-cluster bootstrap (2000\n    resamples, seed 31415). Spread over Control B draws is reported separately\n    from that cluster uncertainty; the pairwise model is deterministic\n    (frozen clarification 7), so no fitting seed enters Phase 3C.\n",
   "inputs_sha256": {
     "common": {
-      "path": "phase3_prep_2026-12-31/COMMON.json",
-      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+      "path": "phase3_protocols/COMMON.json",
+      "sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
     },
     "dataset_manifest": {
       "path": "manifests/failure_transfer_dataset_manifest.json",
@@ -97,8 +97,8 @@
       "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
     },
     "protocol_3c": {
-      "path": "phase3_prep_2026-12-31/PROTOCOL_3C.json",
-      "sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54"
+      "path": "phase3_protocols/PROTOCOL_3C.json",
+      "sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f"
     },
     "results": {
       "path": "reports/failure_transfer_results.json",
@@ -1400,7 +1400,7 @@
     "protocols": [
       {
         "model_refit": false,
-        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "protocol_sha256": "13b267a79efc6cdf4a083f4cf541b396548b07baea4cce1a1d5b6385ee462c12",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3A"
       },
@@ -1412,13 +1412,13 @@
       },
       {
         "model_refit": true,
-        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "protocol_sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3C"
       },
       {
         "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
-        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "protocol_sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2",
         "status": "locally frozen exploratory protocol; not executed",
         "study": "3D"
       },

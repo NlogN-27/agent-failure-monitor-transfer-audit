@@ -1,7 +1,6 @@
 {
   "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
   "common_protocol": "COMMON.json",
-  "date": "2026-12-31",
   "decision_wording": {
     "improvement": "narrows the original negative result to the 13 summaries",
     "null": "extends the evidence to one additional anonymized sequence representation"
@@ -48,7 +47,7 @@
   "sequence_input": {
     "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
     "manifest": "manifests/phase3_sequence_table_manifest.json",
-    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
     "path": "manifests/phase3_sequence_table.parquet",
     "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
   },

@@ -1,6 +1,6 @@
 """Phase 3B: observable fixed-call checkpoint (post-result exploratory).
 
-Protocol: ``phase3_prep_2026-12-31/PROTOCOL_3B.json`` with ``COMMON.json``. This
+Protocol: ``phase3_protocols/PROTOCOL_3B.json`` with ``COMMON.json``. This
 module holds the model-free pieces: checkpoint features from the S0 placeholder
 sequences, the frozen-row reproduction from those sequences, the cohort and
 feasibility bookkeeping, operating metrics under both denominators and the

@@ -295,7 +295,7 @@ def _script():
 def test_protocol_matches_implementation():
     import json
 
-    pkg = ROOT / "phase3_prep_2026-12-31"
+    pkg = ROOT / "phase3_protocols"
     p3d.check_protocol(json.loads((pkg / "PROTOCOL_3D.json").read_text()),
                        json.loads((pkg / "COMMON.json").read_text()))
     with pytest.raises(p3d.ProtocolError):

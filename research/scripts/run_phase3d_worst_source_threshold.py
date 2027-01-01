@@ -34,7 +34,7 @@ from trace_slicing import phase3_worst_source_threshold as p3d
 from trace_slicing import source_eval_operating_audit as soea
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = "phase3_prep_2026-12-31"
+PACKAGE = "phase3_protocols"
 MAX_WORKERS = 8
 ATTEMPT = 2
 THREAD_ENV = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")

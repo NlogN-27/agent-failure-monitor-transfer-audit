@@ -2,48 +2,44 @@
   "attempts": [
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "S0",
       "status": "completed",
       "runtime_seconds": 459.5,
       "outcomes_read": false,
       "outputs": {
         "manifests/phase3_sequence_table.parquet": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c",
-        "manifests/phase3_sequence_table_manifest.json": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad"
+        "manifests/phase3_sequence_table_manifest.json": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af"
       },
       "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
       "feature_reproduction_logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113"
     },
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "3A",
       "status": "completed",
       "runtime_seconds": 22.5,
       "outputs": {
         "reports/phase3/3A/phase3a_exposure.json": "cd495217c4256cc88462fa3b4718d01e031f7a13f66ef46c2427a92f1daffc1f",
         "reports/phase3/3A/phase3a_exposure.md": "9cd423da4ae6499ad866ae012b0eb7b4d490a92cb3b12748a2940931e4aba8ae",
-        "reports/phase3/3A/phase3a_manifest.json": "7ee6f5f7b5d06f4434b805afcee5e61fdd41a7a53d0672a7592152a91a1309c5"
+        "reports/phase3/3A/phase3a_manifest.json": "c706aa6c42fbdc1ee2240fd11fcfb4bb27b35620e57d4187eecbb5d1812297cf"
       },
       "original_result_changed": false
     },
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "3C",
       "status": "completed",
       "runtime_seconds": 336.4318082332611,
       "workers": 8,
       "outputs": {
-        "reports/phase3/3C/results.json": "b76daa10ad6b739e75ce75de6714d86c3c83c50e1eee55084e0d7ded57edc370",
+        "reports/phase3/3C/results.json": "13f556f3ec5ecdfb980af3fae3bac869f40922d20ef15132763ea5cc36a209d9",
         "reports/phase3/3C/REPORT.md": "4de07321b61b36759298309d24479a5b2153872149b615a64960ed270d3bf65c",
-        "reports/phase3/3C/manifest.json": "5b88a0ab14786b185240fc5a2055834ebb3783b8d351f0ece28f684343933c84"
+        "reports/phase3/3C/manifest.json": "a440e6baf2e6f9e204fe5d6dce52e92e1148c1dbb2d6b26349cd3c47187a9a09"
       },
       "original_result_changed": false
     },
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "3D",
       "status": "failed_before_results_write",
       "stage": "frozen-fold exact threshold verification",
@@ -55,22 +51,20 @@
     },
     {
       "attempt": 2,
-      "date": "2026-12-31",
       "kind": "3D",
       "status": "completed",
       "runtime_seconds": 90.4,
       "reproduction_threads": "default BLAS (48) for exact frozen-fold verification",
       "derivation_threads": 1,
       "outputs": {
-        "reports/phase3/3D/phase3d_worst_source_threshold.json": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c",
+        "reports/phase3/3D/phase3d_worst_source_threshold.json": "cad4ee8f91749fb670b706d7f3601783b6666a6b72e2eff2fab265a499dedf64",
         "reports/phase3/3D/phase3d_worst_source_threshold.md": "6f346389a8125e4e26d274a17f73087e30adfb279d41aaf49cd2922780b9ed84",
-        "reports/phase3/3D/MANIFEST.json": "54b53dc9b8f8d1ac02af462a238e5755c846c5bd4b25883778b12b6bb9fbdc82"
+        "reports/phase3/3D/MANIFEST.json": "265d675359b1d67b9ed4843c9e2090f7e63dda2eccdeea39384f2625f5f0c9bc"
       },
       "original_result_changed": false
     },
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "3B",
       "status": "failed_before_results_write",
       "stage": "per-run frozen-score reproduction check",
@@ -81,7 +75,6 @@
     },
     {
       "attempt": 2,
-      "date": "2026-12-31",
       "kind": "3B",
       "status": "failed_before_results_write",
       "stage": "12-versus-13 constant-call-count equivalence check",
@@ -92,23 +85,21 @@
     },
     {
       "attempt": 3,
-      "date": "2026-12-31",
       "kind": "3B",
       "status": "completed",
       "runtime_seconds": 151.3,
       "workers": 8,
       "threads_per_worker": 1,
       "outputs": {
-        "reports/phase3/3B/phase3b_checkpoint.json": "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc",
+        "reports/phase3/3B/phase3b_checkpoint.json": "1c52b37bde565919650d4e775de24b8630535a18ac9f03e0dd4cd215e27d571d",
         "reports/phase3/3B/phase3b_checkpoint.md": "b4a5223ba182be98f60902b38f0a54bba176aa82fb71a25a13fc0ae46c9065c4",
-        "reports/phase3/3B/MANIFEST.json": "0ca6f4e15d67a4394b1ebca1306c8efddcc923a4076daa656d2252bc1ef2105a"
+        "reports/phase3/3B/MANIFEST.json": "a0e47653a8fa2b4410469c1ecb6b7a0b98186d464eab5b0848e10414a02286ed"
       },
       "decision": "null",
       "original_result_changed": false
     },
     {
       "attempt": 1,
-      "date": "2026-12-31",
       "kind": "3E",
       "status": "completed",
       "runtime_seconds": 130.2,
@@ -121,9 +112,9 @@
         "computer_use": 100
       },
       "outputs": {
-        "reports/phase3/3E/results.json": "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd",
+        "reports/phase3/3E/results.json": "1339c2d2dc5e13cd7f5d3935602253904249fe0f59f76360ef0856e83d26808a",
         "reports/phase3/3E/REPORT.md": "0ced84688e6f728a866ff636a4632058a109c4ee97fcca549b8f480c858d15bf",
-        "reports/phase3/3E/manifest.json": "17f5aef5972ef9acc8367aece2505b17bd2e7ede213e27f5e1024daf242b1b0c"
+        "reports/phase3/3E/manifest.json": "c57e9e9cae1671f7e5700269754ccdb5aa58d1d0cf7f62ed81d639ced92a047d"
       },
       "decision": "null",
       "original_result_changed": false

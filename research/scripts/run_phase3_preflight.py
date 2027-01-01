@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 RESEARCH = Path(__file__).resolve().parents[1]
-PACKAGE = RESEARCH / "phase3_prep_2026-12-31"
+PACKAGE = RESEARCH / "phase3_protocols"
 STUDIES = ("3A", "3B", "3C", "3D", "3E")
 
 

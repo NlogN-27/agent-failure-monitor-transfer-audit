@@ -52,21 +52,21 @@ from trace_slicing import phase3_lineage_controls as plc  # noqa: E402
 from trace_slicing import phase3_sequence as ps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "phase3_prep_2026-12-31"
+PACKAGE = ROOT / "phase3_protocols"
 OUT = ROOT / "reports/phase3/3B"
 STUDY = "3B"
-PROTOCOL_SHA256 = "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128"
-COMMON_SHA256 = "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+PROTOCOL_SHA256 = "8213db411f91eb5380cacc50277a3713b43ce221c5b5ae89de2dfcb0d12af759"
+COMMON_SHA256 = "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
 S0_PINNED = {
     "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c",
-    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "manifest_sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af",
     "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
 }
 FEATURE_LOGICAL_SHA256 = "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113"
 MAX_WORKERS = 8
 ATTEMPT = 3
 PRIOR_ATTEMPTS = [{
-    "attempt": 1, "date": "2026-12-31", "kind": "3B", "status": "failed_before_results_write",
+    "attempt": 1, "kind": "3B", "status": "failed_before_results_write",
     "stage": "frozen 75% reproduction gate (before any checkpoint fit)",
     "error": "runner-added element-wise check of refit per-run raw scores against the frozen "
              "predictions file: 2 of 11200 general_assistant runs with |score| ~ 0.004 differed "
@@ -76,7 +76,7 @@ PRIOR_ATTEMPTS = [{
     "remediation": "check unit credits (COMMON tolerance) and alarm decisions (exact) against "
                    "the frozen predictions instead of element-wise raw scores; report the "
                    "element-wise count; one thread and every protocol choice unchanged"}, {
-    "attempt": 2, "date": "2026-12-31", "kind": "3B", "status": "failed_before_results_write",
+    "attempt": 2, "kind": "3B", "status": "failed_before_results_write",
     "stage": "12-vs-13 convention verification (after checkpoint fits, before any analysis "
              "or write)",
     "error": "runner-added element-wise check of 12- vs 13-feature target raw scores at k=5 "
@@ -714,19 +714,19 @@ def main() -> None:
     rel = {f"reports/phase3/3B/{n}": h for n, h in outputs.items()}
     manifest = {
         "schema": "failure-transfer-phase3-3b-manifest/1.0", "study": STUDY,
-        "protocol": {"path": "phase3_prep_2026-12-31/PROTOCOL_3B.json",
+        "protocol": {"path": "phase3_protocols/PROTOCOL_3B.json",
                      "sha256": PROTOCOL_SHA256},
-        "common": {"path": "phase3_prep_2026-12-31/COMMON.json", "sha256": COMMON_SHA256},
+        "common": {"path": "phase3_protocols/COMMON.json", "sha256": COMMON_SHA256},
         "s0": {k: v for k, v in ctx["report"]["s0"].items() if k != "summary"},
         "inputs_sha256": ctx["report"]["inputs_sha256"],
         "code_sha256": ctx["report"]["code_sha256"],
         "outputs_sha256": outputs, "runtime_seconds": doc["runtime_seconds"],
         "workers": args.workers, "threads_per_worker": 1,
         "attempt_log": {
-            "path": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+            "path": "phase3_protocols/EXECUTION_ATTEMPTS.json",
             "note": "not edited by this runner; owner appends the proposed entry",
             "proposed_prior_entries": PRIOR_ATTEMPTS,
-            "proposed_entry": {"attempt": ATTEMPT, "date": "2026-12-31", "kind": STUDY,
+            "proposed_entry": {"attempt": ATTEMPT, "kind": STUDY,
                                "status": "completed",
                                "runtime_seconds": round(doc["runtime_seconds"], 1),
                                "workers": args.workers, "threads_per_worker": 1,

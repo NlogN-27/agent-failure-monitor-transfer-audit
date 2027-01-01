@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 RESEARCH = Path(__file__).resolve().parents[1]
-PACKAGE = RESEARCH / "phase3_prep_2026-12-31"
+PACKAGE = RESEARCH / "phase3_protocols"
 
 
 def digest(path: Path) -> str:

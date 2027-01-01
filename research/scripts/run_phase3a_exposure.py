@@ -1,6 +1,6 @@
 """Phase 3A full-sequence exposure audit (post-result exploratory).
 
-Follows ``phase3_prep_2026-12-31/COMMON.json`` and ``PROTOCOL_3A.json``. Fits no
+Follows ``phase3_protocols/COMMON.json`` and ``PROTOCOL_3A.json``. Fits no
 model and changes no frozen score, risk, threshold or alarm. Runs the Phase 3
 preflight first, refuses to overwrite ``reports/phase3/3A/``, and writes
 aggregate JSON, Markdown and a manifest only (no run-level rows).
@@ -32,7 +32,7 @@ from trace_slicing import failure_transfer_model as ftm  # noqa: E402
 from trace_slicing import phase3_exposure as px  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "phase3_prep_2026-12-31"
+PACKAGE = ROOT / "phase3_protocols"
 OUT = ROOT / "reports/phase3/3A"
 PROTOCOL = PACKAGE / "PROTOCOL_3A.json"
 FAMILIES = ("computer_use", "general_assistant", "mcp", "swe")

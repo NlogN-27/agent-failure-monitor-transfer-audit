@@ -1,30 +1,29 @@
 {
   "attempt_log": {
     "note": "global attempt log not edited by this runner; owner appends this record",
-    "path": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+    "path": "phase3_protocols/EXECUTION_ATTEMPTS.json",
     "proposed_entry": {
       "attempt": 2,
       "kind": "3D",
       "outputs_sha256": {
-        "phase3d_worst_source_threshold.json": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c",
+        "phase3d_worst_source_threshold.json": "cad4ee8f91749fb670b706d7f3601783b6666a6b72e2eff2fab265a499dedf64",
         "phase3d_worst_source_threshold.md": "6f346389a8125e4e26d274a17f73087e30adfb279d41aaf49cd2922780b9ed84"
       },
-      "started_utc": "2026-12-31T20:27:12.383240+00:00",
       "status": "completed"
     },
     "sha256_at_preflight": "efda6b6da12bd6148b6d36eed4dc1da7c612d08853c28e8db46a702cc01219ff"
   },
   "code_sha256": {
     "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
-    "scripts/run_phase3d_worst_source_threshold.py": "483cd49fc48d436f088172d6cf7c01970e2aa38fef31d3f40e5b4cc58ebf5df1",
+    "scripts/run_phase3d_worst_source_threshold.py": "fc75e1845cfbef817b5f2677557a62e29d3a8fc37ff44365fb802e9ea20df3a3",
     "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
     "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
     "src/trace_slicing/manuscript_analysis.py": "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3",
-    "src/trace_slicing/phase3_worst_source_threshold.py": "befb2afd0f771b9d056b7d862c2085c0d216c82bcfa9dcffaa9e119bde7b45eb",
+    "src/trace_slicing/phase3_worst_source_threshold.py": "55ce395324533c9edcaaa662e8bf2e6090dcaf33b1208b74b04f3650f9dc71e4",
     "src/trace_slicing/source_eval_operating_audit.py": "4dc8dbce41365a5c47e5f3dde0279f0f953b8cf55ecc636cee62b320d710e7d0",
     "tests/test_phase3_worst_source_threshold.py": "f9a249160262d7ca3b5ee91ae3d9319913905082d83b28f4bf41d7a647fbfedb"
   },
-  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+  "common_sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904",
   "execution": {
     "command": "python scripts/run_phase3d_worst_source_threshold.py --execute",
     "derivation_blas": {
@@ -51,7 +50,6 @@
         }
       ]
     },
-    "finished_utc": "2026-12-31T20:28:42.752675+00:00",
     "max_workers": 8,
     "refit_blas": {
       "env": {
@@ -79,7 +77,6 @@
     },
     "refit_seconds": 61.2,
     "runtime_seconds": 90.4,
-    "started_utc": "2026-12-31T20:27:12.383240+00:00",
     "worker_processes": 1
   },
   "inputs": {
@@ -143,14 +140,14 @@
   "outputs": {
     "phase3d_worst_source_threshold.json": {
       "bytes": 669413,
-      "sha256": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c"
+      "sha256": "cad4ee8f91749fb670b706d7f3601783b6666a6b72e2eff2fab265a499dedf64"
     },
     "phase3d_worst_source_threshold.md": {
       "bytes": 15575,
       "sha256": "6f346389a8125e4e26d274a17f73087e30adfb279d41aaf49cd2922780b9ed84"
     }
   },
-  "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+  "protocol_sha256": "59c6ad9f6ea8e9066178970a627843d5154636d9fe05832b2e034b00fa35fae2",
   "run_level_outputs": "none written",
   "schema": "failure-transfer-phase3-3d-manifest/1.0",
   "software": {

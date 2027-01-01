@@ -1,6 +1,6 @@
 """Phase 3 S0: build the label-free placeholder sequence table.
 
-Follows ``phase3_prep_2026-12-31/S0_SEQUENCE_EXTRACTION.md``. Every primary run
+Follows ``phase3_protocols/S0_SEQUENCE_EXTRACTION.md``. Every primary run
 is streamed through the frozen coverage loaders and read only through
 ``FeatureView``. In the same pass the frozen 25/50/75/100 feature rows are
 rebuilt; they must reproduce the frozen logical hash, the frozen Parquet bytes,
@@ -45,7 +45,7 @@ from trace_slicing import phase3_sequence as ps  # noqa: E402
 from trace_slicing import structural_features as sf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-PREP = ROOT / "phase3_prep_2026-12-31"
+PREP = ROOT / "phase3_protocols"
 COMMON = PREP / "COMMON.json"
 MANIFEST = ROOT / "manifests/failure_transfer_dataset_manifest.json"
 COVERAGE = ROOT / "reports/structural_feature_coverage.json"
@@ -233,7 +233,7 @@ def main() -> None:
     manifest = {
         "schema": "phase3-sequence-table-manifest/1.0",
         "status": "S0 label-free placeholder sequences; local-only run-level output",
-        "procedure": "phase3_prep_2026-12-31/S0_SEQUENCE_EXTRACTION.md",
+        "procedure": "phase3_protocols/S0_SEQUENCE_EXTRACTION.md",
         "procedure_sha256": _sha(PREP / "S0_SEQUENCE_EXTRACTION.md"),
         "common_sha256": _sha(COMMON),
         "table": TABLE.name,

@@ -1,17 +1,17 @@
 {
   "code_sha256": {
     "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
-    "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
-    "scripts/run_phase3e_ngrams.py": "44b8d1d092ec9db56d8d039821f5c617f6380309198f6f9829073f45962244f5",
+    "scripts/run_phase3_preflight.py": "7a1194bbc9d1e07dd31642a7976762d13ff05bf4c5109224d9a9236ceb5f61b9",
+    "scripts/run_phase3e_ngrams.py": "c40faed1d2ce3de739014a0955b5ef03a56752862e73db33de45cc7316e0c8fd",
     "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
-    "src/trace_slicing/phase3_ngrams.py": "0bbace51a4daa4859b0d3b3ee3c114b18f400fd94993459b0f8c6bf48c370b39",
+    "src/trace_slicing/phase3_ngrams.py": "95409602e9a21e06f8bd7518ef957871468da3805fefe8ff28d117eb891a665b",
     "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
-    "tests/test_phase3_ngrams.py": "7e727bda59b94419a931a130741577abfcb0d78fde9e1d62e0ef731b8087d74f"
+    "tests/test_phase3_ngrams.py": "49249a2940e146b12ca634b30d3297b1e4d393db2a75f77b422e8562a91b3197"
   },
   "inputs_sha256": {
     "common": {
-      "path": "phase3_prep_2026-12-31/COMMON.json",
-      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+      "path": "phase3_protocols/COMMON.json",
+      "sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904"
     },
     "dataset_manifest": {
       "path": "manifests/failure_transfer_dataset_manifest.json",
@@ -58,8 +58,8 @@
       "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
     },
     "protocol_3e": {
-      "path": "phase3_prep_2026-12-31/PROTOCOL_3E.json",
-      "sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8"
+      "path": "phase3_protocols/PROTOCOL_3E.json",
+      "sha256": "a2f954cc27ba0b9bf50e92ab0f746edcc2c9b7b5ff31b512c19e3b1f7cf7c22f"
     },
     "results": {
       "path": "reports/failure_transfer_results.json",
@@ -67,7 +67,7 @@
     },
     "s0_sequence_manifest": {
       "path": "manifests/phase3_sequence_table_manifest.json",
-      "sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad"
+      "sha256": "258a35273fb07814e441a265d38f8ed3e20b2aea09ebcf0dcbef7b76225079af"
     },
     "s0_sequence_table": {
       "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
@@ -87,7 +87,7 @@
     "REPORT.md": "0ced84688e6f728a866ff636a4632058a109c4ee97fcca549b8f480c858d15bf",
     "WITHHELD.md": "ddfa87eac173d706c59b79cd3b4131263581c135304f6a607463e7668a7310b8",
     "local_only/unit_credits.json": "da0af0f5ea415067284924eefdac60755dc001842341cfb570b1616c49aa8edc",
-    "results.json": "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd"
+    "results.json": "1339c2d2dc5e13cd7f5d3935602253904249fe0f59f76360ef0856e83d26808a"
   },
   "runtime_seconds": 130.18092274665833,
   "schema": "failure-transfer-phase3-3e-manifest/1.0",

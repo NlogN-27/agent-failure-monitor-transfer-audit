@@ -1,7 +1,6 @@
 {
-  "date": "2026-12-31",
   "note": "content identity only; not an independent timestamp",
   "path": "PROTOCOL_3C.json",
   "schema": "local-protocol-content-freeze/1.0",
-  "sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54"
+  "sha256": "928b1826b0558398943f60071826f7a304c03580d018bc919fdccc6a22dbb34f"
 }

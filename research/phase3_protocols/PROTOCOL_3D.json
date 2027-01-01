@@ -3,7 +3,6 @@
   "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
   "claim_boundary_extra": "report detection cost; make no savings claim",
   "common_protocol": "COMMON.json",
-  "date": "2026-12-31",
   "evaluation": [
     "unused-source worst-family and aggregate FPR",
     "target all-run and mixed-run FPR, recall, precision, and alert volume",

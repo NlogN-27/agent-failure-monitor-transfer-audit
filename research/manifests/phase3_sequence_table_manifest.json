@@ -1,7 +1,7 @@
 {
   "code_sha256": {
     "scripts/audit_structural_feature_coverage.py": "455eaeb83ef88b472056ce62d98257b7c0b9c44c053befae34fb15089890918b",
-    "scripts/build_phase3_sequence_table.py": "1b72e2f2f300a6e6d3288ee6bd1a392aa039bdfd9bcb039ab69cfc2657f4c534",
+    "scripts/build_phase3_sequence_table.py": "2899d436f987e10a5cc1f9ceda586a87bd8b84bc2f9407fec317efefdd0fe3b4",
     "scripts/build_structural_feature_table.py": "ab532e23cf45d493ac5399f7fa9eff47fafb7da895d7844ddb88a99d29db1e39",
     "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
     "src/trace_slicing/gelato_osworld_adapter.py": "b83bcb85d86d4227728ffda0b1f3023fdbb0aecd6eff06f7a73419ba273aaba5",
@@ -78,7 +78,7 @@
       "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
     }
   },
-  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+  "common_sha256": "42dee57db7558573f2ca19afb4d024b2445b4e5c70b473ca597119cec5de7904",
   "counts": {
     "max_final_call_count": 325,
     "median_final_call_count": 50,
@@ -143,7 +143,7 @@
     },
     "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
   },
-  "procedure": "phase3_prep_2026-12-31/S0_SEQUENCE_EXTRACTION.md",
+  "procedure": "phase3_protocols/S0_SEQUENCE_EXTRACTION.md",
   "procedure_sha256": "0e5856e49a7ffb75665c0546c4304b63f52f3538de30152e00e5d20451980c57",
   "read_path": "coverage loaders -> FeatureView (events, steps, truncation flag only)",
   "row_order": [
