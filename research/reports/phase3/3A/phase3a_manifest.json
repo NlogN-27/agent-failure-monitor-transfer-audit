@@ -1,0 +1,105 @@
+{
+  "attempt_log_note": "global EXECUTION_ATTEMPTS.json not edited by this runner",
+  "code_sha256": {
+    "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "scripts/run_phase3_preflight.py": "0f8976c893582ccd8c7d65931146aaef771ca913083fa80c5f8db7f8f7d952f0",
+    "scripts/run_phase3a_exposure.py": "769be5cd4ee4dee3da0b6d4023b9beb2811db763500c5507921205f75612519a",
+    "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "src/trace_slicing/phase3_exposure.py": "80aead6b772d080bb74530ea3ed3a8c5c955d25df62909512622aed5973179c1",
+    "tests/test_phase3_exposure.py": "40a18a2f655e43974184e4b322a6f60973cbdb9aaf57904b7b1af3b65427fb4c"
+  },
+  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+  "executed_utc": "2026-12-31T20:09:32Z",
+  "input_sha256": {
+    "dataset_manifest": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b",
+    "environment_lock": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907",
+    "failure_transfer_model": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "feature_table": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+    "feature_table_code": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "feature_table_manifest": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179",
+    "frozen_runner": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "implementation_clarifications": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae",
+    "predictions": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0",
+    "predictions_manifest": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec",
+    "preregistration": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad",
+    "results": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+    "structural_features": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+    "target_assisted_baselines": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+  },
+  "outputs": {
+    "phase3a_exposure.json": "cd495217c4256cc88462fa3b4718d01e031f7a13f66ef46c2427a92f1daffc1f",
+    "phase3a_exposure.md": "9cd423da4ae6499ad866ae012b0eb7b4d490a92cb3b12748a2940931e4aba8ae"
+  },
+  "preflight": {
+    "attempts": 0,
+    "checked_inputs": [
+      "dataset_manifest",
+      "environment_lock",
+      "failure_transfer_model",
+      "feature_table",
+      "feature_table_code",
+      "feature_table_manifest",
+      "frozen_runner",
+      "implementation_clarifications",
+      "predictions",
+      "predictions_manifest",
+      "preregistration",
+      "results",
+      "structural_features",
+      "target_assisted_baselines"
+    ],
+    "phase3f_excluded": true,
+    "protocols": [
+      {
+        "model_refit": false,
+        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3A"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "650e42c19437b95fe1ac8df986b9c7fa1ae95999e1c0abdb8a0ff8e3ee24cbae",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3B"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3C"
+      },
+      {
+        "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
+        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3D"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "86cc61c1b034f1e8fd36d70c8ae5ee20f21e66ae900d5f78e3e91cc334587023",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3E"
+      }
+    ],
+    "status": "ready_for_implementation; no Phase 3 study executed"
+  },
+  "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+  "run_level_outputs": "none written",
+  "runtime_seconds": 22.5,
+  "schema": "failure-transfer-phase3-3a-manifest/1.0",
+  "software": {
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.1"
+  },
+  "status": "post-result exploratory; original no_signal branch, features, thresholds and claims unchanged; no model fitted",
+  "study": "3A",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

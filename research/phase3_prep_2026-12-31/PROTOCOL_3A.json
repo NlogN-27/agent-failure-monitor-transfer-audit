@@ -1,0 +1,39 @@
+{
+  "assertions": [
+    "call_count_75 == ceil(0.75 * call_count_100) on eligible rows",
+    "all 13 feature values at 75 and 100 agree when 1<=N<=3"
+  ],
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "common_protocol": "COMMON.json",
+  "date": "2026-12-31",
+  "feasibility": "counts always defined; sensitivity requires at least one remaining mixed unit",
+  "inputs": [
+    "feature_table",
+    "dataset_manifest",
+    "predictions"
+  ],
+  "metrics": [
+    "coverage",
+    "units_lost",
+    "wu_auroc",
+    "fpr",
+    "recall",
+    "precision",
+    "alert_rate"
+  ],
+  "model_refit": false,
+  "ordering": "3B protocol choices are frozen before 3A executes",
+  "primary": "per-family share of complete runs with 1 <= final call count <= 3",
+  "report_null_and_unfavorable_results": true,
+  "runtime_estimate": "under 2 minutes",
+  "schema": "failure-transfer-phase3-3a/1.0",
+  "secondary": [
+    "counts for final call count 0,1,2,3,>=4 by family and outcome",
+    "same counts on mixed-unit runs",
+    "unchanged-score sensitivity dropping N<=3 and recomputing mixed units",
+    "variant dropping 1<=N<=3 while retaining zero-call runs"
+  ],
+  "status": "locally frozen exploratory protocol; not executed",
+  "study": "3A",
+  "title": "Full-sequence exposure audit"
+}

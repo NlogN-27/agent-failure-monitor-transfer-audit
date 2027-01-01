@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this artifact, please cite the accompanying paper."
-title: "Weak Structural Ranking, Unstable Alarm Transfer: A Four-Family Audit of Language-Model Agents"
+message: "If you use this repository, please cite this software release."
+title: "Agent Failure-Monitor Transfer Audit"
 type: software
 authors:
   - family-names: Wu
     given-names: Bohao
 version: 1.0.0
-date-released: 2026-12-29
+date-released: 2026-12-30
 license: MIT

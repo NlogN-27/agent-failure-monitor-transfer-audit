@@ -1,7 +1,7 @@
 # Failure-transfer experiment: method audit
 
 **Audience:** collaborators and reviewers who need the exact behavior of the frozen failure-transfer implementation.
-**Audit date:** 2026-11-27. **Scope:** read-only. No code, frozen artifact or manuscript was changed. All re-execution ran from `<scratch>`, which imports the frozen modules unchanged and writes only to `<scratch>`.
+**Audit date:** 2026-11-27. **Scope:** read-only. No frozen scientific artifact was changed. All re-execution ran from `<scratch>`, which imports the frozen modules unchanged and writes only to `<scratch>`.
 
 Paths below are relative to `research/` (`<research-root>`). Every section separates:
 
@@ -284,7 +284,7 @@ Weighted share of `risk ≥ t`: 0.15 at t = 0.80 and 0.10 at t = 0.90. The small
 - **Tie case:** if p2's 0.80 run is changed to 0.90, the share at 0.90 becomes 0.15. The code then returns t = 0.95 with weighted share 0.05, so the tied group is excluded as a whole.
 - **Transfer to a target:** t = 0.90 is applied unchanged. Four successful target runs with risks 0.92, 0.91, 0.50 and 0.30 give an unweighted target FA of 2/4 = 50%.
 
-### 8.3 Real folds at 75% (recomputed in `/tmp`, not stored in the frozen results)
+### 8.3 Real folds at 75% (recomputed in `<scratch>`, not stored in the frozen results)
 
 | Held out | Threshold | Weighted source FA | Weighted FA at next lower candidate | Unweighted source FA (results) | Unweighted source FA by source family | Target FA (unweighted) |
 |---|---:|---:|---:|---:|---|---:|
@@ -402,13 +402,13 @@ The frozen pooled AUROC (SWE 0.989, MCP 0.985, CU 0.985, GA 0.965) includes each
 
 ---
 
-## 13. Unresolved ambiguities and reviewer risks
+## 13. Known interpretation boundaries
 
 Each item is labeled F (frozen design property) or P (post-result observation).
 
-- **A1 (F, wording).** `manuscript/main.tex` line 147 says features are computed "at 25%, 50%, 75%, and 100% of each run's source events". The code cuts at a fraction of **tool calls** (Section 3). The manuscript should say calls.
+- **A1 (F).** Fractional progress is measured over tool calls, not all source events. The prefix keeps $\lceil pN/100\rceil$ calls and every event before the next call (Section 3).
 - **A2 (F).** The difficulty oracle includes each run's own label. Its pooled AUROC is therefore partly label self-contribution (Section 11.3). The frozen text does not say whether self-inclusion was intended. The within-unit 0.5 holds only because the score is constant within a unit; a leave-one-out version would give 0 within units.
-- **A3 (F, naming).** `source_calibration.false_alarm_rate` in the results is **unweighted**, while the threshold is chosen on the **weighted** rate. The weighted source rate is not stored in the frozen results. The manuscript's table caption (line 215) already states this; anyone reading the JSON directly may not notice.
+- **A3 (F).** `source_calibration.false_alarm_rate` in the results is unweighted, while the threshold is selected on the weighted rate. Read the field together with the calibration-weighting audit.
 - **A4 (F).** The threshold tolerance `+1e-12` lets a weighted rate of 0.10000000000000002 count as ≤ 0.10. This has no material effect.
 - **A5 (F).** The scaler is fitted unweighted on all complete source fit runs, including non-mixed units, while pair weights are equal by family. SWE dominates the scaler whenever it is a source. In the CU hold-out, SWE supplies 57,570 of the 72,181 fit runs (72,181 minus the 14,611 GA and MCP fit runs implied by the SWE hold-out's 16,123 fit runs less 1,512 CU fit runs). Scaling changes the L2 geometry and hence the fitted direction. This matches the prereg text ("StandardScaler fit on source fit runs only") but is not discussed there.
 - **A6 (F).** The within-family reference trains on all partitions of the family (about 80% per fold). The transfer ranker trains only on the 70% `fit` partition of other families. The comparison "transfer − within" mixes domain shift with these differences in training set and weighting.
@@ -430,13 +430,13 @@ Each item is labeled F (frozen design property) or P (post-result observation).
 | Statement | How verified |
 |---|---|
 | Frozen hashes and counts | sha256sum of the files in Section 0; `runner.prepare()` passed (hash, count, leak and sensitivity checks) |
-| Outer-fold C, coefficients, calibration, threshold, WU-AUROC, target FA (primary and call-count-only, 75%) | `ftm.outer_fold` re-run in `/tmp`; equal to `failure_transfer_results.json` to every printed digit |
+| Outer-fold C, coefficients, calibration, threshold, WU-AUROC, target FA (primary and call-count-only, 75%) | `ftm.outer_fold` re-run in `<scratch>`; equal to `failure_transfer_results.json` to every printed digit |
 | Weighted source FA and next-candidate FA | recomputed from re-run risks with `ftm.run_weights`; matches `calibration_weighting_audit.md` |
 | Call-count C invariance | results C-selection tables: all four C equal at every fold; inner fit coefficients in `<scratch>` |
 | Call-count signs at 25/50/100 | `results.by_progress.*.call_count_only.*.coefficients` |
 | Raw call-count WU-AUROC per family | `ftm.within_unit_auroc` on raw `call_count`, complete @75 |
 | Oracle WU-AUROC 0.5 and pooled values | `ftm.difficulty_oracle` re-run; equal to frozen results |
-| Leave-one-run-out oracle pooled AUROC | `/tmp` post-result computation (Section 11.3), not a frozen quantity |
+| Leave-one-run-out oracle pooled AUROC | `<scratch>` post-result computation (Section 11.3), not a frozen quantity |
 | Unavailable-reason, zero-call and nesting counts | frozen parquet read with `feature_table.read_parquet` |
 | Prefix table and stream example | `structural_features.prefix` on synthetic streams |
 | Worked examples (Sections 5.2, 8.2, 11.2) | `ftm.unit_credits`, `ftm.pair_examples`, `ftm.run_weights`, `ftm.select_threshold` on the toy inputs |

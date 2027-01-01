@@ -14,7 +14,7 @@ def digest(path):
     return value.hexdigest()
 
 def main():
-    document = json.loads(MANIFEST.read_text())
+    document = json.loads(MANIFEST.read_text(encoding="utf-8"))
     failures = []
     for row in document["files"]:
         path = ROOT / row["path"]

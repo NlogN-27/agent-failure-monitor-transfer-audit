@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-31",
+  "excluded_scope": [
+    "3F",
+    "new primary family",
+    "deep model",
+    "semantic content"
+  ],
+  "global_stop_rules": [
+    "stop before fitting on any hash, count, or isolation mismatch",
+    "do not change a protocol after its first outcome-bearing output",
+    "log defect reruns only when no result was printed or retained",
+    "report null and unfavorable outcomes",
+    "never modify the original result file or branch"
+  ],
+  "inputs": {
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "known_before_design": [
+    "all frozen 25/50/75/100 results",
+    "frozen coefficients and comparator diagnostics",
+    "zero-call sensitivity",
+    "shared-lineage sensitivity",
+    "post-result source-evaluation and weighting audits"
+  ],
+  "original_result_branch": "no_signal",
+  "original_result_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+  "original_stop_model_development": true,
+  "output_policy": {
+    "attempt_log": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+    "refuse_overwrite": true,
+    "root": "reports/phase3/<study>/",
+    "run_level_outputs": "local-only and added to WITHHELD.md"
+  },
+  "reproduction_gate": {
+    "atol": 1e-12,
+    "require_frozen_fold_reproduction_before_refit": true,
+    "rtol": 1e-09
+  },
+  "schema": "failure-transfer-phase3-common/1.0",
+  "scope": [
+    "3A",
+    "3B",
+    "3C",
+    "3D",
+    "3E"
+  ],
+  "software": {
+    "agentpile": "0.3.1@c8095e2d96e83271f9acd7701ad20cbdca6b399f",
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.1"
+  },
+  "status": "post-result exploratory preparation; no Phase 3 result executed",
+  "uncertainty": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 31415,
+    "cross_population_resamples_recompute_both_populations": true,
+    "holm_scope": "four family primary contrasts within each sub-study",
+    "paired_common_unit_comparisons": true,
+    "unit": "task cluster within target family"
+  }
+}

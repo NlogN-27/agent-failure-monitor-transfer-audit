@@ -1,10 +1,10 @@
 # Data, licenses and redistribution
 
-This file records what each source allows, which inputs carry restrictions, and the redistribution status of every packaged file. It is a record for the authors and reviewers, not legal advice. The authors have not yet decided on public redistribution; the open decisions are listed at the end.
+This file records what each source allows, which inputs carry restrictions, and the redistribution status of every packaged file. It is a record for authors, reviewers, and public users, not legal advice. Author-written code and documentation in the public core use the MIT License; source-derived per-run files remain withheld pending source-license review.
 
 ## Source corpora
 
-No source record (task text, messages, tool arguments or outputs, screenshots) is packaged. Revisions and acquisition patterns are in `REPRODUCTION.md`, step 2.
+No source record (task text, messages, tool arguments or outputs, screenshots) is packaged. Pinned revisions are listed in the [dataset manifests](../research/manifests/).
 
 | Dataset | Role | Repository @ revision | License as recorded | Where the license was read | Use restriction |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ No input requires an account approval or a data-use agreement, as far as the pro
 2. **SWE-Gym and AgentDojo (no license declared).** Reviewers can download them from Hugging Face, but the absence of a license means no redistribution right is granted. The packaged derived files contain SWE-Gym run identifiers, labels and features. AgentDojo appears only in aggregate counts and in the acquired-subset hash.
 3. **MCPMark (license only on the card).** Treat it as MIT per the card, and note that no LICENSE file accompanies the data.
 
-To reproduce the corpus-dependent steps, acquire each source yourself at the pinned revision. Then check the tree hashes with `verify_artifacts.py --hf-hub … --agentpile-cache …`.
+To reproduce the corpus-dependent steps, acquire each source yourself at the pinned revision. Then run the adapter, manifest, and feature-table builders in `reproducing-results.md`; those builders compare the recorded subset hashes and counts.
 
 ## Redistribution status of packaged files
 
@@ -35,7 +35,7 @@ Every `MANIFEST.json` entry has one `redistribution` value:
 
 | Value | Meaning | Examples |
 |---|---|---|
-| `original-review-only` | Written by the authors. It contains no source records, only aggregate statistics, hashes, revision IDs and study design. The project has no license file, so these files are provided for review and have no public license yet. | Code, tests, preregistration and frozen records, aggregate gate reports, results JSON, calibration audit, figures, this documentation |
+| `original-review-only` | Legacy manifest field name for author-written files containing no source records. These files are eligible for the MIT-licensed public core unless separately excluded for local paths, third-party template status, or collaboration-only metadata. | Code, tests, preregistration and frozen records, aggregate gate reports, results JSON, calibration audit, figures, this documentation |
 | `derived-source-terms` | Derived from source corpora. It holds per-run identifiers (model names, public task or repository IDs), per-run outcome labels, outcome-free numeric features, or normalized-text hashes. The source licenses above may apply to these files, including the non-commercial restriction for general-assistance rows and the unclear status of SWE-Gym rows. | `failure_transfer_dataset_manifest.json`, `structural_feature_table.parquet`, `failure_transfer_primary_predictions.parquet`, `family_independence_audit.json`, `mcpmark_accepted_messages_plan.json` |
 
 Derived files contain no task, message, tool-argument or tool-output text. The privacy statements recorded inside them are:
@@ -44,16 +44,12 @@ Derived files contain no task, message, tool-argument or tool-output text. The p
 - predictions manifest `content_policy`: "identifiers, labels, scores and declared flags only; no task, message, tool, argument or output text"
 - independence audit `privacy`: "no raw source text; texts are NFKC/casefold/whitespace-normalized then SHA-256 hashed; identifiers, model, tool and repository names only"
 
-## Wording to reconcile before release
+## Public-release policy
 
-The manuscript's ethics statement says the authors "release only code, hashes, identifiers, and outcome-free numeric features where licenses permit". The packaged dataset manifest and predictions file also contain **per-run outcome labels** (`success` and `label`). The corpus-free reproduction in `REPRODUCTION.md`, steps 4 and 5, depends on those labels. Before any release, pick one of these and make the manuscript match:
+The confidential review artifact may include per-run source-derived labels, identifiers, scores, and content-free features where review terms permit. The public repository withholds every file marked `derived-source-terms`; users rebuild those files from source corpora. This keeps the public license boundary conservative without changing the frozen result.
 
-1. Reword the statement to include per-run outcome labels, and keep the corpus-free reproduction.
-2. Withhold the label-bearing files. Reviewers would then rebuild them from the sources (step 7) before running steps 4 and 5.
+## Remaining license decisions
 
-## Open decisions for the authors
-
-1. Choose a license for `original-review-only` files before any public release. No LICENSE file exists in the project.
-2. Decide whether `derived-source-terms` files may be shared beyond confidential review, given the SWE-Gym (no license) and Omnilingual-GAIA2 (non-commercial) rows. A conservative public option is to drop SWE-Gym-derived rows from public copies or to ship only code and hashes for those rows. Either change would need new hashes and could not reproduce the frozen results byte for byte.
-3. Add attribution for each CC-BY and MIT source in the public release notes.
-4. Resolve the release wording above.
+1. Review whether any `derived-source-terms` file can later be added to a public release, given the SWE-Gym (no declared license) and Omnilingual-GAIA2 (non-commercial) rows.
+2. Keep source-specific attribution and license notices alongside any future source-derived release.
+3. Do not apply the repository's MIT License to third-party datasets or template files.

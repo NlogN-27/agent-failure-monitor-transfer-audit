@@ -1,0 +1,96 @@
+{
+  "code_sha256": {
+    "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
+    "scripts/run_phase3e_ngrams.py": "44b8d1d092ec9db56d8d039821f5c617f6380309198f6f9829073f45962244f5",
+    "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "src/trace_slicing/phase3_ngrams.py": "0bbace51a4daa4859b0d3b3ee3c114b18f400fd94993459b0f8c6bf48c370b39",
+    "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
+    "tests/test_phase3_ngrams.py": "7e727bda59b94419a931a130741577abfcb0d78fde9e1d62e0ef731b8087d74f"
+  },
+  "inputs_sha256": {
+    "common": {
+      "path": "phase3_prep_2026-12-31/COMMON.json",
+      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+    },
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "protocol_3e": {
+      "path": "phase3_prep_2026-12-31/PROTOCOL_3E.json",
+      "sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "s0_sequence_manifest": {
+      "path": "manifests/phase3_sequence_table_manifest.json",
+      "sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad"
+    },
+    "s0_sequence_table": {
+      "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+      "path": "manifests/phase3_sequence_table.parquet",
+      "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "outputs_sha256": {
+    "REPORT.md": "0ced84688e6f728a866ff636a4632058a109c4ee97fcca549b8f480c858d15bf",
+    "WITHHELD.md": "ddfa87eac173d706c59b79cd3b4131263581c135304f6a607463e7668a7310b8",
+    "local_only/unit_credits.json": "da0af0f5ea415067284924eefdac60755dc001842341cfb570b1616c49aa8edc",
+    "results.json": "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd"
+  },
+  "runtime_seconds": 130.18092274665833,
+  "schema": "failure-transfer-phase3-3e-manifest/1.0",
+  "threads_per_worker": 1,
+  "workers": 8
+}

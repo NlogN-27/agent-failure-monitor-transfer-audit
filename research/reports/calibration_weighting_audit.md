@@ -1,4 +1,4 @@
-# Calibration weighting audit (manuscript-only)
+# Calibration weighting audit (post-result diagnostic)
 
 Deterministic reproduction of the frozen 75%-progress primary pairwise linear model; not a new prediction experiment. The frozen result branch (`no_signal`), threshold, calibration and every frozen artifact are unchanged. Weighted rates are descriptive.
 
@@ -57,7 +57,7 @@ Rule: a family is calibrated when |FPR - 0.10| <= 0.05 (frozen criterion); weigh
 | General assistant | False | False | False | False |
 | Computer use | False | False | False | False |
 
-SWE: source 4.19% unweighted / 8.85% weighted; target 96.61% unweighted / 90.31% equal-unit; MCP: source 24.55% unweighted / 9.99% weighted; target 0.28% unweighted / 0.22% equal-unit; General assistant: source 29.99% unweighted / 9.99% weighted; target 0.47% unweighted / 0.66% equal-unit; Computer use: source 2.22% unweighted / 9.42% weighted; target 53.15% unweighted / 50.07% equal-unit. Equal-unit weighting does not change the calibration-collapse interpretation: no family's verdict under the frozen ±5 pp criterion flips, so the target false-alarm departures are not explained by prevalence or unit-mixture differences.
+SWE: source 4.19% unweighted / 8.85% weighted; target 96.61% unweighted / 90.31% equal-unit; MCP: source 24.55% unweighted / 9.99% weighted; target 0.28% unweighted / 0.22% equal-unit; General assistant: source 29.99% unweighted / 9.99% weighted; target 0.47% unweighted / 0.66% equal-unit; Computer use: source 2.22% unweighted / 9.42% weighted; target 53.15% unweighted / 50.07% equal-unit. Equal-unit weighting does not change the calibration-collapse interpretation: no family's verdict under the frozen ±5 pp criterion flips. This check rules out the tested aggregate weighting explanation; prevalence, unit composition, and other dataset shifts may still contribute.
 
 ## Method
 

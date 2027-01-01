@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> None:
 
     full = {
         "schema": "calibration-weighting-audit/0.1",
-        "scope": "manuscript-only descriptive analysis of the frozen 75% primary pairwise "
+        "scope": "post-result descriptive analysis of the frozen 75% primary pairwise "
         "model; not a new prediction experiment; frozen branch unchanged",
         "frozen_result_branch": frozen["result_branch"]["branch"],
         "inputs": inputs, "code_sha256": code, "software": software,

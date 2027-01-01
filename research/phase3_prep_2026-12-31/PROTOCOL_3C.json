@@ -1,0 +1,43 @@
+{
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "claim_boundary_extra": "a decline is not evidence of leakage",
+  "common_protocol": "COMMON.json",
+  "control_a": "drop families emptied by lineage removal; retain all configurations in partly affected families",
+  "control_b": {
+    "draws": 200,
+    "enumerate_if_fewer_than_draws": true,
+    "exclude_observed_lineage_set": true,
+    "match_fit_mixed_units_relative_tolerance": 0.1,
+    "match_runs_relative_tolerance": 0.15,
+    "preserve_emptied_and_untouched_families": true,
+    "sample_whole_configurations": true
+  },
+  "date": "2026-12-31",
+  "feasibility": {
+    "below_minimum": "report exact coarse enumeration",
+    "minimum_distinct_matching_sets": 20,
+    "zero_sets": "unavailable; retain confounding caveat"
+  },
+  "model_refit": true,
+  "primary": "empirical rank of observed lineage WU-AUROC among matched Control B values",
+  "report_null_and_unfavorable_results": true,
+  "reproduction_targets": {
+    "general_assistant_fit_runs": 3415,
+    "general_assistant_wu_auroc": 0.4712879409351928,
+    "swe_fit_runs": 6695,
+    "swe_wu_auroc": 0.5218166418075605
+  },
+  "runtime_estimate": "10-25 minutes on bounded parallel CPU workers",
+  "schema": "failure-transfer-phase3-3c/1.0",
+  "status": "locally frozen exploratory protocol; not executed",
+  "study": "3C",
+  "targets": [
+    "general_assistant",
+    "swe"
+  ],
+  "title": "Shared-lineage exclusion with matched controls",
+  "unavailable_targets": {
+    "computer_use": "target lineage unavailable",
+    "mcp": "fewer than two source families remain"
+  }
+}

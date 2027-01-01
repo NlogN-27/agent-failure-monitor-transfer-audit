@@ -70,10 +70,10 @@ from . import manuscript_analysis as ma
 RESULTS_PATH = ma.RESULTS_PATH
 RESULTS_SHA256 = ma.RESULTS_SHA256
 PRIOR_AUDIT_PATH = ma.AUDIT_JSON_PATH
-PRIOR_AUDIT_SHA256 = "6afd897b1d5102cab72b80c89b0a0fba6e745eac9eaf7b8b034f9942edd5c52c"
+PRIOR_AUDIT_SHA256 = "5d2c850f0f965633fcfb2c64844065e61f7283eafb948a7643ae94912deb8e6f"
 REUSED_CODE_SHA256 = {
     "src/trace_slicing/manuscript_analysis.py":
-        "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47",
+        "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3",
 }
 AUDIT_JSON_PATH = "reports/source_eval_operating_audit.json"
 AUDIT_MD_PATH = "reports/source_eval_operating_audit.md"

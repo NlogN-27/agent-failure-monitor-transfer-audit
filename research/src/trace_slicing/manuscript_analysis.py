@@ -553,7 +553,7 @@ def markdown(audit: Mapping[str, Any]) -> str:
     fams = list(audit["per_family"])
     name = {f: FAMILY_NAMES.get(f, f) for f in fams}
     lines = [
-        "# Calibration weighting audit (manuscript-only)",
+        "# Calibration weighting audit (post-result diagnostic)",
         "",
         "Deterministic reproduction of the frozen 75%-progress primary pairwise linear "
         "model; not a new prediction experiment. The frozen result branch "
@@ -674,9 +674,9 @@ def interpretation_text(audit: Mapping[str, Any]) -> str:
                + ", ".join(interp["families_with_changed_verdict"]) + "."
                if interp["changes_calibration_collapse_interpretation"] else
                "Equal-unit weighting does not change the calibration-collapse interpretation: "
-               "no family's verdict under the frozen ±5 pp criterion flips, so the target "
-               "false-alarm departures are not explained by prevalence or unit-mixture "
-               "differences.")
+               "no family's verdict under the frozen ±5 pp criterion flips. This check rules "
+               "out the tested aggregate weighting explanation; prevalence, unit composition, "
+               "and other dataset shifts may still contribute.")
     return "; ".join(parts) + ". " + verdict
 
 

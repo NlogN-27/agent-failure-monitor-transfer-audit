@@ -1,0 +1,1444 @@
+{
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "claim_boundary_extra": "a decline is not evidence of leakage",
+  "code_sha256": {
+    "scripts/run_phase3_preflight.py": "0f8976c893582ccd8c7d65931146aaef771ca913083fa80c5f8db7f8f7d952f0",
+    "scripts/run_phase3c_lineage_controls.py": "500e8b80372b18b7544c0cd75943094ecd49e62b33d24b3d492d9d28078ce402",
+    "src/trace_slicing/phase3_lineage_controls.py": "52eb32ed160c94309cfdd4ef6fa177a9366660f644d876b7aa4ce83672863fa8",
+    "tests/test_phase3_lineage_controls.py": "a320ccfabb95844e3d340562d9a0563efc73f620811407eba442606a4ddbaeff"
+  },
+  "execute": false,
+  "frozen_counts": {
+    "all": {
+      "computer_use": {
+        "mixed_units": 150,
+        "runs": 2166
+      },
+      "general_assistant": {
+        "mixed_units": 1296,
+        "runs": 11513
+      },
+      "mcp": {
+        "mixed_units": 462,
+        "runs": 9652
+      },
+      "swe": {
+        "mixed_units": 2205,
+        "runs": 82245
+      }
+    },
+    "complete_75": {
+      "computer_use": {
+        "mixed_units": 150,
+        "runs": 2166
+      },
+      "general_assistant": {
+        "mixed_units": 1219,
+        "runs": 11200
+      },
+      "mcp": {
+        "mixed_units": 461,
+        "runs": 9644
+      },
+      "swe": {
+        "mixed_units": 2205,
+        "runs": 82245
+      }
+    }
+  },
+  "implementation_clarifications": " (fixed before any Phase 3C outcome is computed;\nthe protocol text does not fix them):\n\nC1. A *configuration* is one ``(dataset, model_key)`` pair inside a source\n    family; model keys whose runs share a strict unit (the manifest's MCPMark\n    ``kimi-k2-0905`` alias pair) are merged into one configuration. Lineage is a function of ``model_key``, so the observed lineage\n    removal is itself a set of whole configurations. Removing a configuration\n    removes every row of it in every partition (fit, calibration, source_eval),\n    exactly as ``lineage_holdout_keep`` does.\nC2. Family roles come from the observed removal: *emptied* (every\n    configuration removed), *untouched* (none removed) and *partly affected*.\n    Control A drops the emptied families and keeps every configuration of the\n    others. Control B drops the emptied families, keeps the untouched ones\n    whole, and inside each partly affected family keeps a set of whole\n    configurations chosen by matching (C3).\nC3. Matching quantities are, per partly affected family, the kept fit-partition\n    runs complete at 75% progress and the kept fit mixed units (strict units\n    with both outcomes among those runs). A candidate family set matches when\n    ``|kept - observed_kept| <= tol * observed_kept`` for both quantities\n    (runs tol 0.15, mixed units tol 0.10). Mixed units are additive over\n    configurations because a strict unit lies in one configuration (checked).\n    A joint Control B set is one matching set per partly affected family; the\n    joint set equal to the observed lineage set is excluded.\nC4. Draw order: every distinct joint set gets the key\n    ``sha256(\"failure-transfer/phase3/3C/control-b/v1|\" + target + \"|\" + kept)``\n    where ``kept`` is the sorted ``family/dataset/model_key`` list joined by\n    ``\";\"``; sets are taken in ascending key order. If there are more than R\n    (200) sets the first R are used, otherwise all are enumerated. No random\n    number generator is involved.\nC5. Primary statistic: rank of the observed lineage WU-AUROC among the Control B\n    WU-AUROC values: counts below, equal (|diff| <= 1e-12) and above; mid-rank\n    fraction ``(below + equal / 2) / R``; and the one-sided empirical\n    ``p_low = (1 + below + equal) / (R + 1)``.\nC6. Paired contrasts are on the common target mixed units (target rows are\n    fixed). The Control B comparator per unit is the mean unit credit over the\n    used draws. Uncertainty is the frozen task-cluster bootstrap (2000\n    resamples, seed 31415). Spread over Control B draws is reported separately\n    from that cluster uncertainty; the pairwise model is deterministic\n    (frozen clarification 7), so no fitting seed enters Phase 3C.\n",
+  "inputs_sha256": {
+    "common": {
+      "path": "phase3_prep_2026-12-31/COMMON.json",
+      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+    },
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "protocol_3c": {
+      "path": "phase3_prep_2026-12-31/PROTOCOL_3C.json",
+      "sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "model_scores": null,
+  "plan": {
+    "targets": {
+      "general_assistant": {
+        "control_a": {
+          "dropped_families": [
+            "swe"
+          ],
+          "equals_full_source": false,
+          "fit_runs": 8292,
+          "kept_configurations": [
+            "computer_use/gelato_osworld/gelato-30b",
+            "computer_use/gelato_osworld/gta1-32b-baseline",
+            "mcp/mcpmark/claude-opus-4-1",
+            "mcp/mcpmark/claude-sonnet-4",
+            "mcp/mcpmark/deepseek-v3-1-non-think",
+            "mcp/mcpmark/gemini-2-5-flash",
+            "mcp/mcpmark/gemini-2-5-pro",
+            "mcp/mcpmark/glm-4-5",
+            "mcp/mcpmark/gpt-4-1",
+            "mcp/mcpmark/gpt-4-1-mini",
+            "mcp/mcpmark/gpt-4-1-nano",
+            "mcp/mcpmark/gpt-5",
+            "mcp/mcpmark/gpt-5-mini",
+            "mcp/mcpmark/gpt-5-nano",
+            "mcp/mcpmark/gpt-oss-120b",
+            "mcp/mcpmark/grok-4-0709",
+            "mcp/mcpmark/grok-code-fast-1",
+            "mcp/mcpmark/kimi-k2-0711-preview",
+            "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview",
+            "mcp/mcpmark/o3",
+            "mcp/mcpmark/o4-mini",
+            "mcp/mcpmark/qwen3-coder-480b-a35b-instruct",
+            "mcp/mcpmark/qwen3-max-preview"
+          ]
+        },
+        "control_b": {
+          "distinct_matching_sets_excluding_observed": 33525,
+          "enumerated_all": false,
+          "feasibility": {
+            "status": "feasible"
+          },
+          "per_family_matching": {
+            "mcp": {
+              "matching_subsets": 33526,
+              "matching_subsets_including_observed": 1,
+              "observed_kept_fit_mixed_units": 107,
+              "observed_kept_fit_runs": 1903,
+              "subsets_examined": 2097152
+            }
+          },
+          "used_draw_keys": [
+            "00009363ee67ad8a5ced653d52b8f05b735406f2ebe06a51c29b205d6cd4202d",
+            "0002d2d1f2577401bca94627bd68ec764ce0ffffc9948efe9edaabef353e282d",
+            "000a5331443221a659904a9e761869aa7c1c243082fa9007f97a69fd800dfd3b",
+            "000b70ee8362923f8a3ac31504bb5aa3eda41dbe767b99ca5b6528710f43b2bf",
+            "000c46f30aabccf55414cb8804321b6d4a3969ca8464bf18f248e6e0879586ec",
+            "000f0778e0671b6f82e12b8651efc68a103e4e175431d868649d6cd86e78c65c",
+            "000fe3a446176e046180951ed7293015db1f8a6b177597b10c761fda1c33b89d",
+            "00120351b9a48a0bc73d178920dffd81ec40bb831f2e553b2a5864a0204e81b6",
+            "0015e9dbe7e01cf13c8bd0ba1a288a862753fde0064a6c5218075abc49eb0c0a",
+            "00259ab3cdd26bee7535463497f050d2bebf192211489805e5e8d84f39773b65",
+            "00283724a2e2518dd9cb772e68ccc289930b4ed748578c0290361cd31d77d21f",
+            "0029d1929911c8d2dbf95be8813d1d95f38c21804cd0954cddda0576561c1ffc",
+            "002f7286c18025dc8857443ae45220498e916aa0fb32ee855b8e50c931a9e3fb",
+            "0030c743f69d05d45e9440ab08b10a47f21f86ebdbd7cef1112b4f935be79f70",
+            "0030fc27fa95ef4958e7527c095145f58fc5a47968d7a51607038ebe979b160f",
+            "0034d95bba078270268ed2c6225ccd85e3ed56231c70dc8c60fe7b8164d87a71",
+            "0036bf87523e1cd911dec87f2f21033f653bd26a5fb2924d2573fd72490df45e",
+            "0036e87d3c5075d01b28fbe583cc9baea602c743a5e55a64d4ca89d0791a9004",
+            "003719af99295662162be581cad6aa2b4bae3cca9117f0fa5fa44876a9029315",
+            "003869f07df2d518d2c4132c88268370c075bb4fc440b340cf6029ef0919f67a",
+            "0038b9a4c8336afbb48608e89cd98519868f183b897b8b7e245493056c1a108d",
+            "003b2054cf8951d1dfa3f4ed2c2db555b6cc95bf9a6100e80695fb04f1865ff5",
+            "003b62ecf9619b48ec90ce40c4c9d167093af379f1c0db55e4ed6cdb78fcfadc",
+            "003bafc26c6b3f2284bc163756dd7e38d93010032e8623a5cc27536e29147c9b",
+            "004177315f7aff21ff42ce0cf4688b32184a6d91b27bb14f65ba244c8deeabf5",
+            "0041b71156893f91fc1b6e823e3c8e8734bbc80d1d4d2ecdaf089ac1492a3c5b",
+            "004415dd12f8aa2b72a0bb279376bcc64a0a151502283e06556657c22c9a1a8f",
+            "00448701b2828041ebdbb85f1693a2475e307f7bfb479ba37a858c736f84178e",
+            "004f8a93379b26e32c2574e62e8485670fee066d7347216f11e50e9b54cd50a7",
+            "00548d70626f7cf64d51c2008c5c7c2be5754fd4ac400ad5cb4af63511768cec",
+            "0055b5396e660ad2a04eb4356305b0aca56363c1467e342cd3d9cad42be5c00a",
+            "00560761a91aefbf054427e28c63139a1c6d7b874fb843811e8e780d3655fe98",
+            "0056bf3095951e2cf98802fe9680a96e0d56cd24ac198288f4b9d7a5916ce15e",
+            "0057bd4b446a856f57333b0d1d2e822676c039d9593eb86493d1d2c34bbd82cf",
+            "005dfa696087f9278b6ca1db2854f0b399af50bac07b6022ad136bfc443575da",
+            "005fb0cc0c121eb6fea8d73b0497753a7194a927a52c3dc9cb4cfbbac9f1eb38",
+            "00603043765ca4a120e88fd1bf1acc382cdddfb07e53ad8496e299f7bf60d587",
+            "0060940ded436c215740336fe1b07abb1dbc22a5594dff7773aba70fd955feea",
+            "0060ec383b95fd1844cee459ed7430efc24368cf149493c9514a515d14cb8d05",
+            "00625cd3430c0ee83539ebeb7a0dd85a1665e8eb47c1acb4f776cdacb0873b52",
+            "0066f1611bd3f3f018d4979fbf4156260ae87e84858d118cfd7a831f39c8b29c",
+            "0067236ab3e73a1ebbd97ebcf9262cc2345c76c8cf306fd5ab254e3cd93ffc28",
+            "0069aedd29ec3d33c6edac6a0b4129618f73f5920556d033e4fb1a0788359bb0",
+            "006ab78333367858095faa1929ce0bebc74c3fdb69018679b3c61e1664aad310",
+            "006b796bc48cc226e9ce66c31751a125a2680d787f5716b9a1a3734089edb2a3",
+            "006b9cefea1948f7588b28ce04c4105d941cb58dcd3402c7f1ad0330572d4f03",
+            "006f588b53aa701b01edba8bcac9dfde289faf3c811f7fb2530a3089c689b04e",
+            "007098e2c8b34013faf716bbc701f2237fb557e0fe24a01e0fc095c2f2c45ac5",
+            "007188a1265e8be601c805d7280cf4f3ce9bebaa110e0f7d7bc5bc726ee0f06c",
+            "007221afdfd795ea44f73bb75a2194d20e2d2833a5f7259ed137cff80409cbc7",
+            "0073ebf84aeb851ced224925d5bb66095bd5f4d491a431dcbfa4c6dc35fe01c9",
+            "0077d8894e368567745eecdf63d16930f9f6fe3265c4cc103d5c46cae3a51109",
+            "00791cf505d0c3bbcec84a0b6597ed2dfbca631f2fdafd4d8c7585dd663a5797",
+            "0079a32c4954a257424485fdb37d8b358af246f4b5336cacb290059fc2a142fd",
+            "007b0021cb925fb0457c606f09b31dcfdfb8b6dbe698c9f255d414115987f968",
+            "007b991fc735194ce33419386e9e387b76af4a20d7569d1f64a0cb046fa4b626",
+            "007c622065e537514a0cc79b9131f3b0619011304348d71494caedd57b5e2154",
+            "007c9bc71c2d9a348fe9474f0d8e5ccacdcb4c1e265826ab5c230adc79f4fdfe",
+            "007d23a072d8ceebfadda7f2a543aeccf94190f5bb1fb746ed5ea31eb9b1fb62",
+            "007e3b2f4f45c02003255bcdd01cfa4de3f914f14396fc26c66991ca0f205947",
+            "00876be89d606c5f98b38a17450e6b7ef3653691837bb56b2c7efe29272690c0",
+            "0087a2f02bbd97140cb69fce0b6a5be6c345ed9c8333909b150569df75f31cbd",
+            "008e76ff864d26da5fffbf6f836d0cbd0600c33a1fd78d350e7c2158730a7d1e",
+            "00909174f3edb1a8e6ac3c5e13fb3dd2476c0d2a89f2a54d45260958e0587570",
+            "009097a826e084d938b38af739ac14a50c7ee8aefc319390d9b7c564319df753",
+            "0090c45eabec3f673625f46d3629c1185744676e7d48b0c2209cddbaa87376a2",
+            "0092910c7804fd0d08918905319a91831546b6999211e88b0856bb9234437374",
+            "0094fcb2cb304090349c213d597ac883b1f3a1245f80d84c76ea7357fb08a236",
+            "009559e0abcf61577a26ff669fc183551e3edf4635ea0086b517009f0b1b4d65",
+            "009715046bc1809ac57dc97b1b988d52ab2a8355142fbfa2a598a5a285ce1ac7",
+            "0099a70dc90295beba464eda15896292b10a5b1c1499ecb3246ddedbdd5dfa39",
+            "009fbf79e1a13b3c1315e6e78af09180f8886cc80db32542bf9788c00d6c010d",
+            "009fe7297e6b03bf90ab9de4d18117d28b419450b701fa0136df5a63f3028cfe",
+            "00a0e8a437b943fd99ffceb62a89bc54b8da02029316c45311db73ed9e48401c",
+            "00a0edf7dfea6ec5bd14ae5132cfe5ce27c1f3fb3223a47fb197cb238bf4184b",
+            "00a24559153471ca3394401c6a3cfdfdc5ea1d532b664cb1fda6a88744c74b62",
+            "00a32b136b7a9c84991014f749f1bc84dde1c8ac0eb483e6efcec5957057cc0e",
+            "00a5eaddfdd37bdb82fed0f2fcc46c9a585e438f5aecdaccb2044b33780e47f8",
+            "00ad3867d2a4d5df07093b4b13791805672377b02c14e2cedffeba61975d28a9",
+            "00af3d8bc9525e3b255ec373f95fa12fe01f65048d6f941e1365d2be923e3684",
+            "00b07d2a8fe67b27e52c4984662b4c4e2a964a0d6f9232786ceafc1d2df5447d",
+            "00b2ab45b02afa0ee094eba7bfa4b12d9896ceec44b4bba057f53e826ef29d07",
+            "00b2d4b9d2b182557b2a6ebe22319539b2ef1a6b80d9fef490a2b3a1b95b6c75",
+            "00b4752e373cadbc7ac6a8fe760d439d5fca7ba8db3d87b923c8984bab1da72f",
+            "00b4f70b7a274c69c23cb69f75638e8893eda44a711ee7a1f3f8f3094dfe13e7",
+            "00b570d2283230528dc0f2ad7896fa5d8c88298402a68d030fd99fb28ef8aa30",
+            "00b5e9bfb0cee7e2a5a7cb8eec0efc7bd2b2cc6282bb4b10f86693cc98b2f524",
+            "00b622d796f23fdacadfd7510aee9f47ad93885912c1d3a9942e5c6c310594b3",
+            "00b76b889785d1523eea598d8e0fd535afd62cda50a12d76ee894c11cb710bfc",
+            "00b78774244524c6922e8c94866d78e24de55a54629c8471b51227c33ddd7dac",
+            "00b7d43142e2c711c52e2686937d4c7393595f45bc0ffae9ba1484d83ec378dd",
+            "00bd3725ed2382f026f7c4048c2ecea7d6576e3431aa67d99ccede801a2b629b",
+            "00bf0ef0af20b970ea7cf13b0e337ca082d203c3febbcc819f1dc6a07691f6b0",
+            "00bf3d62577ec7f7626caa587fb87afa7a3698d6659f9859075d2be12182d05d",
+            "00bf77b4434e8f4601505ae9cdec3149b40be3bd53e87b1883a30dfaa5b0a437",
+            "00c1db7f34e4aee545bb61db90efa606035720aab53a42cdd9c7214fe024f594",
+            "00c3ce08c6b181900b1cdf7df14d41547e10373f34bd3981d5b75c475b2eb504",
+            "00c540dbd5a55033ac211861a8e6be434e406c99fe449718abd1ae7c3232ac5e",
+            "00c711568b8169f5226e4a41b19f81a1cfe896b82dc3efe8fb5d2a55a827498b",
+            "00c76c0cfe277be869872576bf3cd313c95472c7e102e85e32078669cdafec50",
+            "00cb3f3c24b6b67995fb72eab0059e7296ed9276682afc367c095a24e40163a9",
+            "00cbc13132c9aac394ff49bb5f3c41680b140ad3054d4f05b9fc4285123c8a15",
+            "00cbf111c9e94a61b6d1ff4df0eece1696ea425112a1193f17b46d0f5cbe6492",
+            "00d04bcafac0ef849d627cdc2a86b83777d16d7609f4cd5063d927764212f652",
+            "00d4535ebd5081cd5f54346e494e6cedde306b6086c0a960f0a1848dcd9e415a",
+            "00d6cdeaaf5bee9a150f45e83a27f621d6bd638464dd9b6266811bfc7dbf7d38",
+            "00d98e352806bd0cc975e6957efea9ff6c6704c69fa70ef97aefce83318b0def",
+            "00db42df4e6b0339138c0e4f3903271de16549c08bc1eecf0fdeaf2fa51af71e",
+            "00e15404bb7d199e87da6238caef11ba7f6a7ab6691ffd1ee5c440548400f8d7",
+            "00e329c875bbb32bf1e988aa962b962b21211beb1861f2cd72a78983c0fb2d09",
+            "00e7989036b29eef1d25f0ce642f3c56aef836a85832ba7d1455dc1d429e0fdc",
+            "00e848f925c4f4d2a1d565eb7360933a2fb605a937cdfc605263d7bb48dddf91",
+            "00e97841f22fc87393117d07242c1d29e4ff17b29b7fc001ee0314005f956764",
+            "00ea8c83becf03565b39c03dd5ff8d3c78bd7efcd83dd95b838e14ae7bba2328",
+            "00eee9deafa65e8572db2bc33539cf4685cd486dacda210df3581ae467decef8",
+            "00efad8b4e11e87df88eadd9fa788fecbc7698bbc024a4c856b513e11417a460",
+            "00f0b4eda064e1f22d77b64f876ef0b6fc2502adf9c37957aee6e2bebe77ef24",
+            "00f5a52e67a0b2582bd892edf21dafb40ffb9c7f07f1afeadf240606f75e1b72",
+            "00f79610ecea658e65ed55a96cee8c78c81b486c14bd86eeb271978d2f4609a6",
+            "00f830ab7d3d0e868ca7611d57fcbf184995d097f1ae6f1a317de5867bd26078",
+            "00f9bfd50ad53e7de81ce3cbd8563001d8a52866024b8bd9a4075311abc52d24",
+            "00fa01e1ad71093b837c8764e140857dc790a3b47096aba92f1ec1bc16439cb1",
+            "00fa3387a585bad648379d51e6efdf72b46352f5f26dc3afc13a9e2c2820c942",
+            "00fa58b22bcdf17bfc182165cbf10e77d8aac7892b758a5fd9b6bcc1ee4f69df",
+            "00facb59381d9aaa48232a0d4ddc54f1ba90f6fd76adcaee1ab44ac1db613b3e",
+            "00fd13079bce374997f47c0eebdd6c7f991e81714432885eb95b8ebf44582203",
+            "00ff8bbc0e6d41fe13e87029ad1685349b87ed05d204a947e0367c6937fd9d1b",
+            "00ff8db26ed6b150739c8d4745c8a8626731cab8272f1df68c33931f325d2b9b",
+            "00ffd39760062e3a5331e05c7a06bcae62191aa34618ef1f6dde541855663b68",
+            "0102a276c0288589e14eae972f6c9d2385553b96c7f304a2b43640f56b546002",
+            "0105cde2fc6e4499b1a70c73e651cdebdf6de3971325f0a39a8aa2b0e3c387e7",
+            "0105d2ca37d2bdff41482fa5a6d66797cbcd5a0bfb9eb1ef4b0c79597e6d3daa",
+            "010af8839be969f2438a50376ffdbc5ba3d2085bdf2816255992507d2a2846be",
+            "010b3221ea521abd9455a0aac3b7ede7af175609c5eb53da9c97163dd4685b4b",
+            "010bc08c8ca40c43e89e49f12e95e210fe4de71f0ff548d568605ad97d857553",
+            "010ca093fadc76385f3351f851f384ffecc8a3e344a01cb5e99d1b4376b7b4c2",
+            "010eebda22d03098805498f9c22265393edabe29190cb3413693d9177817917a",
+            "0110b5ecb695c443dfaed3804c075034b5f2b6b418fa54aba41271922f780fa5",
+            "0112b10d6aadbabf71dd1704dd892a1eddf131426553f1b6035ab4a9c56b9755",
+            "0112dea5ebb0a3a25974d16edeab5110f93cb7b55d52673d6a2afd11dd33775e",
+            "011a1a7e77a633c62a878b1ef2375fa06b338e7c5fad1308c6eb71d32b45eda0",
+            "011a321dba69f63aee1c5295bf35113823c45307d975a4cb565fb3433d777b83",
+            "011b646e6bf7721c9029ca41e3fea31a10f234b137eb1a31e42009fb59f0afdd",
+            "011cc7f157e3dfeb32caada4b21d58c3127d207f0fb675fcb0a2ae9eff1a357d",
+            "011cdbb5cd56b09d71b551c9f1ac1efbe1dd48640f06421c17923194935ab06e",
+            "011db0fba9b053f9effc7ed3e0a103ff43cf4e874e91a182530012f02f3af4a7",
+            "011fff62f8c53faadcb807c7e2df3fb28d9318d65f503483e0a198745dcc1222",
+            "01206b5636b72763b12143b2c897bb66c2bc92d4af72110d787b117d8e13bcf8",
+            "0126c2435afaa308dc23442318ec7f18066e88e06f675669290ee125776cd016",
+            "01285adb5781be2047a58aa0fe2748f553ba3dfc6b8fea692c4a1ad3ecbb2895",
+            "01287f19fceb9346f7c614fabe995b7a23bce1a6aa0674a658bdc087972bdcb5",
+            "012a9ffa89bbd454238e77c56da8f64e24f4797062126ba6a6cfd9e49487dec3",
+            "0130779a433e5b03c1db0b5cc443cc2e81086127677a86c46d9c7bfb2d360b4a",
+            "01311fc1b8867c5bed419ca356619af9ce1f7f9937aeae4bd2c3576f70693f12",
+            "01323e65849d7fb8875c51c6b1a84a3fea63db07cd32726ca879aebfa7edb95b",
+            "01339e9e215a1bf4492e26e04d54e437df23af17379c5e918f48b8cc722d7453",
+            "01351e746ec25428bf3f4dc5c1e2ba77070e1eb198c865070607b684496d421f",
+            "013526009dac334bc0e12355b002a33bec2a94f509bd2572acbbc73600ecad80",
+            "0135daa05a0e84395e703f4feebccdc6aa53618ea4a2f32de20e514bdbb3deaa",
+            "013a0b0951869b68aa7d9c1e9d32425c9a943b103bb4673bd6b3e1cb7198c427",
+            "013a654976810892f1aeba533bd629cf7f48f7c654cf973ac4f2da8bd88bb369",
+            "013bec47adfa6c775ce58cc09b62f3a88c9281f6cea53dd5cc63ed6bdc8588e8",
+            "013d50eb643bb6b9d5861abd9f32e76f4505c27177ff085a8d0aa5c42050460c",
+            "0141eafa45874a91c2ee8f7b592afb1b9405efd67ef6bbeef4cd2f1abd144e0d",
+            "01433f65e15e778d60390a331a9af8aa0434f29e33902bf1ebba547633c6eaac",
+            "01475b0a1195f6afb11b4d5a46e19baf9696954ee48c82d4ddee23b6e810bedc",
+            "014a21edc468beba351e0befa221d980d61a062e266223b372ba2ec22bca2977",
+            "014a7afaaf836efca15bcd54f758993aaa62b9e12ce5c7075b43ddd9062085a5",
+            "015139c85c9d18fbe4cf295486c019b8fab869e5cae383298d80a31983c0d648",
+            "015345cb7ddd404fd4f393a68e516b4249e09eb8efaa7eb9473a8b8fc1698c1c",
+            "015567081bb89c8f064b405b597fac91d5835df455a8e5270a78f84b3531cd2b",
+            "015604013b1c97fdd9524db1a24c70709e3a9b8d5b0e218ea98b3a8736dc7353",
+            "0158820c14d22c6bddd42144c620c2aab32cff36e1875886c0488319c88841a0",
+            "0158cd21bf5870d769bc0e88dcbb4b66764805938bf48ebc81f95e9a49214646",
+            "01599560117ea1a770fb0b358c99f6a16a6f93daa74e75e1c224db97b67a0c80",
+            "015c4e303091cbebdd94974e3e8c8846677e66a7aaf64b0933c2105926b11ec1",
+            "015f2e79d40dac6c75124d7eca1652fd45ad7ee81a0e8e1553bacc3ab2ae9464",
+            "016269b99bf181e3f92a1e7908477bd7077a2f12760d0bbd93376e6f59b7fa9f",
+            "01626ca22e5f7e9bb1865068c2a99ddaf52b07aeda0d9645034e62375b65a396",
+            "01677a2b5bdf3cdc80291cb9c6069130ef330b6b84747b032c03b62325d9172a",
+            "0168b8f6c7e7b3e3cc54b2798add5c2856d52413eedb8cca67227535b318237b",
+            "016d9b4d6db7262cf201457eeb0514090aa9fa438680bef6c05e50917a992ac9",
+            "016e34c5df2111d2a635586bcb682aaabf827ce42f81ba2d4cc87e283c404a62",
+            "0170ad812449f5a2d1f1ce2a5d0ccdc7cd022c51c6ce914bb66ee9a46e70bb42",
+            "01712d430588d983c459b43b57ecb8c276699cc333ab02511af6852372da4ad1",
+            "0171691b570ddfc41b5df9e46cf0036f112cc415c6bb7ac9aaad82580e47074c",
+            "01718da88d7c590108415ffa0838f909b65e9fd95cfbc48ea997888d36367c97",
+            "0172af49066570257c5ae780d34abf4908b7a51e7096bf6ede0c439309d1af39",
+            "017365e98a875c3de6490e7d8202c10cfa5a015ec62a0e8ab8243e73a08197db",
+            "017798d71a6b6446879bfe179962d7bcd798e14d8ed4f776ce6d45f271ab3375",
+            "01781ff043e972ead9c3c496039c5abe1ac52699f044fdbe4fb928fbacdf252f",
+            "017859d620ac42fa738783a67d8d66978ca85e59c48111addaed51afe06b59a3",
+            "017a2f3e2a5136a34a514c70af0d92ae1cddaa45431f1fd18b9b17fbf1614f94",
+            "017c33d29573cda55d4744e5a91f767c86a74d6aaec927b9a6f5545139c0dc27",
+            "017f8189839c16bce30cbe74679efbb9f4c89c66f5b5dd3190865736ab65e6d2",
+            "01810a7bd24886297993304b4a4de5cc622fbed7ef89f3142798a74648cef16f",
+            "0181f42051333e77f8e5547abd51118c58857599f6f964bf24826cb9a7f704d2",
+            "018353b00cdbdc7fa841343af6c3a25d40e0861f82b41c80de16efa3fb66d1e8",
+            "01852f9bd53b9e7aa62892eefc27ae4925a173d3e4b4c002f303a75fc4f6aa68",
+            "0188b62fca3603e50f1a766650831bb1630ab8ea4caba61ae0c55245815d1039"
+          ],
+          "used_draws": 200
+        },
+        "family_roles": {
+          "emptied": [
+            "swe"
+          ],
+          "partly_affected": [
+            "mcp"
+          ],
+          "untouched": [
+            "computer_use"
+          ]
+        },
+        "inventory": {
+          "computer_use": [
+            {
+              "all_runs": 1083,
+              "dataset": "gelato_osworld",
+              "family": "computer_use",
+              "fit_mixed_units": 53,
+              "fit_runs": 756,
+              "lineage": null,
+              "model_key": "gelato-30b",
+              "name": "computer_use/gelato_osworld/gelato-30b",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 1083,
+              "dataset": "gelato_osworld",
+              "family": "computer_use",
+              "fit_mixed_units": 49,
+              "fit_runs": 756,
+              "lineage": null,
+              "model_key": "gta1-32b-baseline",
+              "name": "computer_use/gelato_osworld/gta1-32b-baseline",
+              "removed_by_lineage": false
+            }
+          ],
+          "mcp": [
+            {
+              "all_runs": 109,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 0,
+              "fit_runs": 76,
+              "lineage": "anthropic",
+              "model_key": "claude-opus-4-1",
+              "name": "mcp/mcpmark/claude-opus-4-1",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 436,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 27,
+              "fit_runs": 304,
+              "lineage": "anthropic",
+              "model_key": "claude-sonnet-4",
+              "name": "mcp/mcpmark/claude-sonnet-4",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 406,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 16,
+              "fit_runs": 285,
+              "lineage": "deepseek",
+              "model_key": "deepseek-v3-1-non-think",
+              "name": "mcp/mcpmark/deepseek-v3-1-non-think",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 505,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 14,
+              "fit_runs": 358,
+              "lineage": "google",
+              "model_key": "gemini-2-5-flash",
+              "name": "mcp/mcpmark/gemini-2-5-flash",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 506,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 22,
+              "fit_runs": 358,
+              "lineage": "google",
+              "model_key": "gemini-2-5-pro",
+              "name": "mcp/mcpmark/gemini-2-5-pro",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 475,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 16,
+              "fit_runs": 331,
+              "lineage": "zhipu",
+              "model_key": "glm-4-5",
+              "name": "mcp/mcpmark/glm-4-5",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 507,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 359,
+              "lineage": "openai",
+              "model_key": "gpt-4-1",
+              "name": "mcp/mcpmark/gpt-4-1",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 504,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 4,
+              "fit_runs": 356,
+              "lineage": "openai",
+              "model_key": "gpt-4-1-mini",
+              "name": "mcp/mcpmark/gpt-4-1-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 507,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 0,
+              "fit_runs": 359,
+              "lineage": "openai",
+              "model_key": "gpt-4-1-nano",
+              "name": "mcp/mcpmark/gpt-4-1-nano",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 477,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 28,
+              "fit_runs": 330,
+              "lineage": "openai",
+              "model_key": "gpt-5",
+              "name": "mcp/mcpmark/gpt-5",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 499,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 10,
+              "fit_runs": 353,
+              "lineage": "openai",
+              "model_key": "gpt-5-mini",
+              "name": "mcp/mcpmark/gpt-5-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 499,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 9,
+              "fit_runs": 352,
+              "lineage": "openai",
+              "model_key": "gpt-5-nano",
+              "name": "mcp/mcpmark/gpt-5-nano",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 503,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 355,
+              "lineage": "openai",
+              "model_key": "gpt-oss-120b",
+              "name": "mcp/mcpmark/gpt-oss-120b",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 457,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 27,
+              "fit_runs": 319,
+              "lineage": "xai",
+              "model_key": "grok-4-0709",
+              "name": "mcp/mcpmark/grok-4-0709",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 482,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 14,
+              "fit_runs": 336,
+              "lineage": "xai",
+              "model_key": "grok-code-fast-1",
+              "name": "mcp/mcpmark/grok-code-fast-1",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 419,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 15,
+              "fit_runs": 293,
+              "lineage": "moonshot",
+              "model_key": "kimi-k2-0711-preview",
+              "name": "mcp/mcpmark/kimi-k2-0711-preview",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 481,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 19,
+              "fit_runs": 339,
+              "lineage": "moonshot",
+              "model_key": "kimi-k2-0905+kimi-k2-0905-preview",
+              "name": "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 493,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 24,
+              "fit_runs": 348,
+              "lineage": "openai",
+              "model_key": "o3",
+              "name": "mcp/mcpmark/o3",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 476,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 25,
+              "fit_runs": 340,
+              "lineage": "openai",
+              "model_key": "o4-mini",
+              "name": "mcp/mcpmark/o4-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 467,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 25,
+              "fit_runs": 322,
+              "lineage": "qwen",
+              "model_key": "qwen3-coder-480b-a35b-instruct",
+              "name": "mcp/mcpmark/qwen3-coder-480b-a35b-instruct",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 444,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 307,
+              "lineage": "qwen",
+              "model_key": "qwen3-max-preview",
+              "name": "mcp/mcpmark/qwen3-max-preview",
+              "removed_by_lineage": true
+            }
+          ],
+          "swe": [
+            {
+              "all_runs": 229,
+              "dataset": "swe_gym_openhands",
+              "family": "swe",
+              "fit_mixed_units": 0,
+              "fit_runs": 152,
+              "lineage": "anthropic",
+              "model_key": "claude-3-5-sonnet",
+              "name": "swe/swe_gym_openhands/claude-3-5-sonnet",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 5826,
+              "dataset": "swe_gym_openhands",
+              "family": "swe",
+              "fit_mixed_units": 10,
+              "fit_runs": 3930,
+              "lineage": "openai",
+              "model_key": "gpt-4o",
+              "name": "swe/swe_gym_openhands/gpt-4o",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 67074,
+              "dataset": "swe_rebench_openhands",
+              "family": "swe",
+              "fit_mixed_units": 1222,
+              "fit_runs": 47191,
+              "lineage": "qwen",
+              "model_key": "qwen3-coder-480b-a35b-instruct",
+              "name": "swe/swe_rebench_openhands/qwen3-coder-480b-a35b-instruct",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 2714,
+              "dataset": "swe_smith",
+              "family": "swe",
+              "fit_mixed_units": 166,
+              "fit_runs": 1830,
+              "lineage": "anthropic",
+              "model_key": "claude-3-5-sonnet",
+              "name": "swe/swe_smith/claude-3-5-sonnet",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 5874,
+              "dataset": "swe_smith",
+              "family": "swe",
+              "fit_mixed_units": 100,
+              "fit_runs": 4099,
+              "lineage": "anthropic",
+              "model_key": "claude-3-7-sonnet",
+              "name": "swe/swe_smith/claude-3-7-sonnet",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 528,
+              "dataset": "swe_smith",
+              "family": "swe",
+              "fit_mixed_units": 27,
+              "fit_runs": 368,
+              "lineage": "openai",
+              "model_key": "gpt-4o",
+              "name": "swe/swe_smith/gpt-4o",
+              "removed_by_lineage": true
+            }
+          ]
+        },
+        "observed_lineage": {
+          "fit_runs": 3415,
+          "kept_configurations": [
+            "computer_use/gelato_osworld/gelato-30b",
+            "computer_use/gelato_osworld/gta1-32b-baseline",
+            "mcp/mcpmark/deepseek-v3-1-non-think",
+            "mcp/mcpmark/glm-4-5",
+            "mcp/mcpmark/grok-4-0709",
+            "mcp/mcpmark/grok-code-fast-1",
+            "mcp/mcpmark/kimi-k2-0711-preview",
+            "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview"
+          ]
+        },
+        "shared_lineages": [
+          "anthropic",
+          "google",
+          "openai",
+          "qwen"
+        ]
+      },
+      "swe": {
+        "control_a": {
+          "dropped_families": [],
+          "equals_full_source": true,
+          "fit_runs": 16123,
+          "kept_configurations": [
+            "computer_use/gelato_osworld/gelato-30b",
+            "computer_use/gelato_osworld/gta1-32b-baseline",
+            "general_assistant/omnilingual_gaia2/claude-4-7-opus",
+            "general_assistant/omnilingual_gaia2/gemini-3-1-pro",
+            "general_assistant/omnilingual_gaia2/gemma-4-31b-it",
+            "general_assistant/omnilingual_gaia2/gpt-5-4",
+            "general_assistant/omnilingual_gaia2/qwen-3-6-27b-dense",
+            "general_assistant/omnilingual_gaia2/qwen-3-6-35b-a3b",
+            "mcp/mcpmark/claude-opus-4-1",
+            "mcp/mcpmark/claude-sonnet-4",
+            "mcp/mcpmark/deepseek-v3-1-non-think",
+            "mcp/mcpmark/gemini-2-5-flash",
+            "mcp/mcpmark/gemini-2-5-pro",
+            "mcp/mcpmark/glm-4-5",
+            "mcp/mcpmark/gpt-4-1",
+            "mcp/mcpmark/gpt-4-1-mini",
+            "mcp/mcpmark/gpt-4-1-nano",
+            "mcp/mcpmark/gpt-5",
+            "mcp/mcpmark/gpt-5-mini",
+            "mcp/mcpmark/gpt-5-nano",
+            "mcp/mcpmark/gpt-oss-120b",
+            "mcp/mcpmark/grok-4-0709",
+            "mcp/mcpmark/grok-code-fast-1",
+            "mcp/mcpmark/kimi-k2-0711-preview",
+            "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview",
+            "mcp/mcpmark/o3",
+            "mcp/mcpmark/o4-mini",
+            "mcp/mcpmark/qwen3-coder-480b-a35b-instruct",
+            "mcp/mcpmark/qwen3-max-preview"
+          ]
+        },
+        "control_b": {
+          "distinct_matching_sets_excluding_observed": 1454623,
+          "enumerated_all": false,
+          "feasibility": {
+            "status": "feasible"
+          },
+          "per_family_matching": {
+            "general_assistant": {
+              "matching_subsets": 8,
+              "matching_subsets_including_observed": 1,
+              "observed_kept_fit_mixed_units": 278,
+              "observed_kept_fit_runs": 2564,
+              "subsets_examined": 64
+            },
+            "mcp": {
+              "matching_subsets": 181828,
+              "matching_subsets_including_observed": 1,
+              "observed_kept_fit_mixed_units": 143,
+              "observed_kept_fit_runs": 2619,
+              "subsets_examined": 2097152
+            }
+          },
+          "used_draw_keys": [
+            "00000671f1fe2a3673ed675d7b698da098e7142c39fd5d238c0546970d10ebd3",
+            "000006d7de98549a4bcf6fe13ae5c7896fb1e5a897b8cdbf3bbd910fa78e4332",
+            "00001413b045aaa00a31685f4c37bf723c74ce36be80753ba479b45b857b4800",
+            "00001d80303f2de80f33c4dc9ca6e123dda70d1ee4a70b2caf1f02210f80d5f2",
+            "000045336da3da2dc5f0fd3c53dbd3a4fc8ca611cedd8354da43d578f4888671",
+            "00004e7d7a6c448e7e2d5e03abb02d401b7f435d20e7dd8c626506ae70fc857c",
+            "00005ef2b730be5e3d52b2f2338cf879b95aab3b04677574814fff0b2b58d712",
+            "000062f30d3b313522250eac13ccfee78ca5d9dde89a99fa370db4a733a23a11",
+            "000071f9597912623ffbe2a721cad884f9fd68da9179537be9a0ea0bfdd12e56",
+            "000091d3f1064c9fde3363e7aef3c7b3b90bb788a96b376a8e8fb254b1905af3",
+            "0000a2ff97708e5bca3113df4cc9a47d5ba9fd608ba7f32930a807c24dd13931",
+            "0000a3e936f2cc5c4722c3354d30baade6822a21bc364f25677961edd3cb6f50",
+            "0000a733427b8731b78aa5ebec6885ffa56bbe24e2b1bd6b6b296426fc86397b",
+            "0000acd52d8e9b7b8a978d683e979918ee97ac5e3f38cb547881493ec8ee7941",
+            "0000af331c824f53b9aaaba3c0884cf8831648740b09c98a3b478996555f7323",
+            "0000d406bb63c4c22d3a4dd193bfd66f7f510e97e6790300b2bb0d6e7f2c1b1b",
+            "0000d8f5fc8f551422f5c96626ece28d7ee55ffa83f8187794f29da5b04be3fd",
+            "0000e0b1eb241f756eb3d313c16f367a6b341c4e60e4657c22127537ddada975",
+            "0000e14e11f00222246ac509a32a3cf8884559e04351cf334b7cf7a44ecdd454",
+            "0000e6cc99f3ffc35294713262c2feab6101353bf1ea4712f5137d4975f3c5a4",
+            "000102519f62b31fd9796810b2e2a04c6ec0761b081bde4b6c18111769fed782",
+            "0001058d46ba5bc01075eaaaa969c4a1d7c0738ebac73a6eaa84902733504faf",
+            "00012118982a432f5957caa228992c2cd22ffc1264e3294bc12e633eaab45fce",
+            "000134fd5e7f5cffb36d9cc25caa6111b4ef206df90fa5c0ab7ab33f4dcfdd20",
+            "00013d7d462a1efc24221fe81d2b5b5376e0c9e3cf1243a5aaba4692a5936742",
+            "00014b217e25eddd5339fed5ed74c788b311de8947e3d520fb415ed25c3be4f2",
+            "000154823e68e24ac64b1792db99a2707450765327cfb41ae9d07d8a987afbd6",
+            "000155d161030360bd82b09d39b231286e6316ca667b7503e03162bb7b523bd7",
+            "00015bd43fe006db8501cb7c71774c2d883fe80f3505f2b84f1d063a1bcb436e",
+            "0001979f22f055274918eac72a4659f5f457435628631a6664ecedad093bb74f",
+            "00019b46793307ed38b32667fa8938d68a31cfbd8dff21306c06b16ffb79b4d8",
+            "00019f8d568fde0a97cd5a6060c7119fc9a76485c483e4cf81cb313eb695b189",
+            "0001a13b852985e8e59ab15b4103e2dd11389e24322e6c7e3b8c71a220763dd3",
+            "0001a746fd748c0240082a31a24cbc9e1859df2b57e242b73903a273d2cef315",
+            "0001a783da459391cbd21e6a807d1dcb9149b8ea1d8241d9595bc39d34e8588d",
+            "0001b563be835e02650bbc28c80f608aa5dd0f9103f4ddd0cb912922b614b366",
+            "0001b70cb455b89f59f2a668c6606a451e7420f661765539a3fc68109f4cf2e2",
+            "0001c0c0b50a8b3e4704fb0e16f114bcd9d9bb315144bcf80a52d9a972f21c93",
+            "0001c140db971f2f85f8b829704cc59d68c58f24e5d535ae29592bddb43e49b5",
+            "0001c4710ec670ec26000e1e5cb3cb74bac71cd71c50feb006e72020c5f5a364",
+            "0001c7c393b34d8ae8f0ff3cb7b1da9792e6772d74ca65dbc9efb2e49a46f34a",
+            "0001de6976ea94905bb60447da75843056ee2ef4b96ef1d8fd1459d1fca353a1",
+            "0001e79657ed74ab074daaf765e8deb019800eaf7e22aa14a5a9a1c5944d3549",
+            "0001e856d01e0989c34ffde629b3f7fe25833f6a147cf74d89b3d5f82df00d50",
+            "0001f1f49042e0ea66916b9ae80bc2f40b918a697414f737ba70d4083bf0018c",
+            "0001f39c516edef49bb758a7cd9ba805e9d17579012e5618180b0589b739f219",
+            "0001fe0d755567a58266e167b0bcafd9f228f669a66593735de7d65408cdf1d9",
+            "0001fe2b9ed66a619858bb56fee58a23957e3df3a433dc86143fa2f8e9893ed2",
+            "000208cf44d85aa0a66e3fd8084ea36b89276b489c5c0aa761ab419738d75b83",
+            "000214565ff8af67ca5599153967e6105b5b389a54ffbe3ef572dc1c2ded2868",
+            "000214c01f80f8d74b3480d0956abaa9be85170fafb9a486cca678a8daab0dcb",
+            "000214fc1df62d63e83b10cd6c81750390e91fa02d7945fcdc5360462109b8c2",
+            "00021c5ba8cc5ad8da2fc176a1d0bece92760467e6be0d4b102265fd0a0633bf",
+            "0002367ad0b699c4f8f7834209773229241e7c7c5b3b59563f0ddbab13851400",
+            "00023a676e395bf3f3965478807ebad9fabf6e6f3a501dc1797e070493b1d2a2",
+            "000241e12fa64c4f7a3ef9eba3a580ecdbb783916985e1c30f79219885962462",
+            "000249acf3902fbd1bc10869a2ff113feb6e6a1359a83bee5116b085a665ee11",
+            "00024fde45d3d718869a66137c899b5aa86e58715e668ae1d5682a0137969d65",
+            "000272231ea693ac2b80e113d5e7f372c99dd35629fa58c517527f2082017079",
+            "00027755172568b28067777a42af05ff10a6430aab6d87dd1b4df77550cf17e0",
+            "00027f1bea73149f4c5a48732c3e1334db1fe35606f173622e63937c2e44fbbd",
+            "0002921c573aa3de45e29075c42bdde11a9c0540a5d28fde68c9e82e242a83f1",
+            "000293fbcf3ae8bc20bb0a056e974a4a7248825f6be0eafe1c77c1750572d1d6",
+            "00029ac08a5c7f113af8ef34e4b026310efe6d8e849d365befbdfe7e91d2b12b",
+            "0002a8495b60c843a65489cd8dbf20a13e8f3185a81c0920d6c5dca4e114ed4d",
+            "0002b7434de2dda9795a23f8ef758261b78db8eeb2d2d0aeae79f87710bd614c",
+            "0002c9ada876ab37a3c839e0c0b71899328f4fd52a0f6c60b7a127f19cc40d86",
+            "0002d2e01274eece433c02a18b72e809056a7aaf152ef0f0b0de92aaa9240d15",
+            "0002e4aeb879156207bcd11b8e742a4da85fa63425ab387ef1a2e54cd6729c3d",
+            "0002e4d759faf0aaac154a2950226b52ac91ef6e2b3af2d5fa9886c7f6c413c3",
+            "0002eb382bdaf08cf82c651afa5aa4e3a135dd4d7a9125e24d08ae88025d25a0",
+            "0002ebb43bca8246c95ea36dc0bc0de8ccbb99d346466de4eab7c6dbd92e2a09",
+            "0002f391b6e42445b7c59b70d33ea511c5006fd9322bb00caefc1b46907701d7",
+            "0002f3ae5e6eda0fc1e8028bc71b70ad9827930b6f578a48971f314efe7f26ef",
+            "0002f3b7093cd251796b7a21729ba763c7a3934178448d814ef38b0b199d341c",
+            "00031aad83e5926d39a5dbb9fcda50753fc81b2f6d637c4ba316b3c7d8bdfb96",
+            "00032c607fc5555a8b92c21a9ec50549315f52ca59c0b778ae8c66c8a62a6e17",
+            "0003402b2922dcb6b134cb51b06281fd4576623164603f586ab894122994a5c7",
+            "00034206c2c322cde93d341589ce98c9ca3634dde6bc5f1d41b3b6c116c42492",
+            "000342aaa41ce9d4ba701ccc1bafbac518e0f8526cdef5fe2d86a3fd5018f911",
+            "0003446ddd94a782d11013ac5016256aa37ea8028398325866ea0328ded9456a",
+            "00034751d83d026b760dd5e2d9ba218879689f784eea11bcf0a115f6c0f8e805",
+            "000353d0e8ef32f25b25216e5c0751fe7b9b77a889aa7713ddf5da7ff5800c9a",
+            "000363ec0b9c94c6f92a7d4b485d3c05e6eac8947d1bf7b93b40a6c3c363554e",
+            "00037aa35209dd3048d305b8bb9f494a66f97d738682ed056063c5dec0be0023",
+            "0003806657562e61f6c56f5145b3ec13336a774cb42214c4d032af9a25fa0dd6",
+            "0003973c1bccecbcce77bbff460825391b42f2812bea642b3d9fb0b6ca49407e",
+            "0003a0e89ff8898f90226a62a28ca0fd00e876d3a4704749a98151693a6ba552",
+            "0003a5514c7cc9276ace1d0e7598927402f01b937ca54839b673b3664dbd1b43",
+            "0003ac5a7bf0defabb902b0260a0a2feb33b4d1f81d227e5bc7715e7d22e7cde",
+            "0003b344d9c5ea29fdbee40abc19d98c6e7e5be327aea898e1ef4dc2577acac0",
+            "0003b98f6b6d0d59614dd4d9b88c5ae2b3f2782267bd879dd7738bdac85a7b38",
+            "0003bf751043232ca12c22115c75ad6880fa8679b8ad464f36eeb411fa952e68",
+            "0003caa648886c7331d8174bea4c1781302276d21e29c8299390246b9230b8ce",
+            "0003cbcc0834db4ef12c1969fe557439b63cbe2d12524cd63f97855e5797dfb8",
+            "0003f18a3465a8727c83fb2a80434a6029159d5f6ada335eb199f0a63b61edbd",
+            "0003fc741c76d504b8dad4e9d7e92a9e59660527dfda43d97bf11c01957c16a2",
+            "000413c03dce296033502ea95687630ffdd14f24f445a946c4fe3c09fd7396ce",
+            "000416f28798806eb9d8ab77a1ebbd0f55af6604dd5f7963887747a183cecabb",
+            "000417be29de1838bfa0e54440afec41dd6469ffa9362b77645da4a5c071cd63",
+            "00041ac033df217dd6370e5193a7541aac7b7de7cb3892be5572c6a667ad89e7",
+            "00042c4b81f834130127442793add3030634339104c9205772a04bf215975408",
+            "00043611e1a74a440ae0203681c48aae7a39d743bd0f621fbf669686e3551dea",
+            "00044b9a46a046a2ed25ee67c1b351e1da33a5b21523a7376d1982f7a099d38f",
+            "000465ed89a08bf0c52701d701f921407d1c53907a391a0bec039a5265c31421",
+            "00047d6dad6fd48dc34ad35c6338a5f7fd3b4a4d7e819706d29c7ea3a98337fb",
+            "000488d6e8c438d117e2d35e196cb5a076f12ed42684994bc4c326bf31c9033b",
+            "000492ac2671ed0b806ce421d1125b29201f631160f0e119228ff12c67f532a6",
+            "000493e578f5af24f94cab6fca35471cd2526bb70b6c2e034b7a981dc4a434be",
+            "0004959bf5b2192138bc1c76778f23cd5a930c8344b4f3be2f781fc4f2d4e5b7",
+            "000495f1c95a012f6f8034789836657541a747348ae0034c6abacbff1b1cc8e0",
+            "000498de01d2c892d939cc1d0fa312e169ea94130da3d378f988cd5c582b993c",
+            "0004bbdff0f8fc2669e65cd3df5c7be4af5b50ca034ce786445880fd2e41b3b9",
+            "0004bf2946deccef8df0eb06cd276fadf213cd69445a25f3fa1fa74ddf529ff6",
+            "0004c82c4f505b0ffcadd8d202e8f56fae1e1367444c3b2ed21e39354e223601",
+            "0004c87b9cf9e959e37f6841385d2c30a8f3435f9e7b59cd54973b62c7ba6177",
+            "0004cedd2013da19f0afbdd9347138f28beb1ca6d6f45b07b4126096e4ab666d",
+            "0004ed487314d6fec7e9ac5eb99ee79e8d489957a1a1cc0f5d09bcfa3aff9be4",
+            "0004ef1c7354cd0d2c8257dd4ff877bec6cd79fcd032d5ed793ae67d7d0b664d",
+            "0004fbfb7c674fcbd9be6716552303c4e5a53f1dffb8cf1fcfb5b87ba202ed23",
+            "0004ff8b74d646ba012720e52e407d660b3c34bb5b3a2ca25787d326092e55df",
+            "00051a2dddd9f8e6636dc04ba00528b724422ad4fd42cdaf3e06746c517c93d3",
+            "00052533de44c24856df2fe15a54dc7d067f38d5ba619587c39cc472bf8776d4",
+            "0005266030fd8979aa45077020869611cd1eaab367f05e5156b5aee9c2d0633c",
+            "000533641a7e0d9da9909371f6a52c81c4b6ad5501a883f473c2130fc0b36202",
+            "000534fe0367b95094efe39dcf440977094a37aff4c5b689530347d11fac8cb0",
+            "00053b8cf99101402afd3f419c81397624e3f62f183bd7ceb40623d3684526b7",
+            "0005490caa1cd2056d1c1ea6ec0762bccb94b23ea30104e1381f146b2c260748",
+            "00054dafec4ca61170f8f13917ef802744d223574f9092da485e086d3879fafd",
+            "000566bb9b3974c04326782bb7ea60d7b62fcf5c73c6423435d7bc4ac72d8719",
+            "000581a16deeeee50a4d692bf6265b4389faf5e0da1788c17acc10fbc304efc2",
+            "00058996a5705866d46cfd084b5f363d09e8651f8a2d8f6343825546d919766b",
+            "00058cd78bf819c4207632cd018f1c59a70c52b4386efcdbcf1200d754de82bf",
+            "0005994b50ef73c3daf4df85110853a8e213f57a59690786a9d496a473a98ef1",
+            "00059ac8b1f01e3df7690e038098dbc024e12b95bb362f7c5ce5ecf9adb3847a",
+            "0005b08bc699cf75114093bc3fdf41d4c5213f0efc629494bde003c5c4ae740e",
+            "0005b2c5213362396620e19da12dd7f0531996a018102818ea3b68e44318cc91",
+            "0005b428767f2f6fac7ded37b5e7845437582234107cbbf2aa3f6404711a3711",
+            "0005b4bd8dea205b866ff775d6bcde8d6098464aa4c52e2d695aded3ac6add54",
+            "0005b983a530259ff5fe35db8f06bcd1d2be2b68280584b4c4c7e79cd2331071",
+            "0005c133ce775887942d8223acf1d4e9d834345dfc61505997efa82df7d4d5a2",
+            "0005c1c33d1375035647de5ee0e6fb7a628307c3951741d62ad3a636b7145013",
+            "0005e8cb8ae4392db21559fc704abb3cfd62ddf7b632d3cf81de7d9af3d20e4f",
+            "0005edd4abd5739ce7f97381e020d015abe2e3cdd850748b0ef5341bdd588ebf",
+            "0005f17ca2a529cae7b52150c3cd7c7ae50fddfb1426bc460a0b6b14cf08a203",
+            "0005f485e127b187f233957566a836ab24c30ce11fcf722bec361de872ad3eb6",
+            "0005faf3a9d38061f4ccfa203e60b8baa386867e1c6c7c440209d302a1a13e21",
+            "00061889aff9d319d29e0529aacd4297a044094a799c42bcde2174884ca7f7bd",
+            "00061cd8c3ac37288c75776764e3d75cafa3cb22a8d0ac84aa28cded4b326d4a",
+            "00062c6c3c93761aeef2c202397801e3a50506594ee7394808050430f484d479",
+            "00062c99b76fa0a0062161c9a85ba84b073aa0c33421023988f4152766685e6d",
+            "00062d89ef69b1f06d308ed970ad22c1e2ff5dbf67f29a93ecfe9175fc41f43c",
+            "00063d0c7c3db7aee31b1b901e189cbae66ab2b384c582675237073c406cc888",
+            "000641c6eb4bbaa69ab1aaa3652a1f9adbb2d392269f64540bea8d273588ca4f",
+            "0006458bd1256446b3386ace1b68e0d5c18cc0d298951a25ceb93ad48cc9e3c6",
+            "000648e3c90fefc32d20026d96b58523de8569c11299fad09c9a3c2703f5dc27",
+            "00064ffd76221acf96f153ca4d382b37bc318c2d7023673e8786f05f904c9319",
+            "0006504aec861a562175eed0377486f0307b1feb4fb0ea6562cf6a4102e6e70e",
+            "00068bcd153437b1b9103ac9ec4d7b3f0ed5360a02318565ecade71dbb3bd492",
+            "000696431407f53c49bc11683e3d442592e9968e35118d25f391618cc8f2243a",
+            "0006a7785f02319ea9af8f9fa4eabb1241be24b21e258a2a69281b2e246c3486",
+            "0006d5e962418d1693a94274e1a5a7682d196f5cf75779fca6adddc88324a585",
+            "0006dbec05ab7cde82cc05e7e2158f1c52ab60fe01aa6831612d63f418eac1f0",
+            "0006de240583cebdf903675ef4c86bc0734c6c8d86ecf9ac5dfa446c6832cbb9",
+            "0006f03e06060951bb6bcd6696b05577a3c1878ef6e595fac73db5fcd2c3f9d4",
+            "000700242e1c339e4f49facc65f0c459468b1469b98b9b119c2eb1eec26b2614",
+            "0007013c639e4a2761d1086ccf6dc6c4c7dde00affaf70cbb07789f0ee02acee",
+            "00070bb504781c0c6d4ab9be74af045034d5ef39706d2d8f6c06ef260b285433",
+            "000713eab85fa0f378143296186a46c61900c25edb3d9d25ca6bc02f20ee944d",
+            "0007240f77794bfca79af3287fee867c3c2b20868bdbad1d09942f1bfa029011",
+            "000725f3ea1b9d7445730a962173fc8225bb2de374e072606a201822a90af1c5",
+            "00072974994c90f5683b57900c76e1596ee7b8aa6ce871f1eea010ab10f06722",
+            "00072cd2cd8e5659ee7547ce5f38372d0aae68f67c7247b1b48390c9eb6fe5c7",
+            "0007347e3c26406a85d5a7d7c3cb49d35a98a655992dbdd2dbb4a2d6014170a0",
+            "00073af3ab58fdbbba41b9539663d3eb24abb36c0973cd9f201a4b12dc5a8ac1",
+            "00073f143c03a39303734c28d7863bcb6cf763903ceeaa95f327e7ede6b77329",
+            "00073f866fa17a8d1606e611f2b0a1ad7a08ebba7e1991ce261a8c1658319759",
+            "00074f91bae9e249c85ffd7c0be4bbb8b380cd45589b1f71a8eb0ecbc95428ba",
+            "00075e9f140be2e263b17acd636664dcbf42fc5bfea4b1ecd434cf5e1d6e9a4c",
+            "0007645f8557b32112eadf900222a5ef3c0b4188eac657e7ee33c2186b4ed7d4",
+            "00076985e150f12b8f5560936f6bc60b98da5f8d91d6cbdaeb2bd870d11dd7af",
+            "00076be060a4a049cb1c1296d2bdaaa23718f8c1f2bc3b9bccb8bdfdacc2cd4c",
+            "00078d5c14e90481b02a0d362f3c4c5e3c092e2e74f28182aededaf63dfa1bad",
+            "0007a008af0f008e4e52a67a37b15e88f2dc14eea5a64356bc36c830c545ffd2",
+            "0007a66aa86c42136ea0405b49ad705a0a6d0feb0fbb2e34fe8cfe3288314849",
+            "0007ba24f4428121eeca8e750e157555205be69bf6031f32c0a17abf06d908b1",
+            "0007c4c246e079e07e7b2ce865fe474657a4e5fe117e0878087e8120ef863f17",
+            "0007cecebf2ed34b7df79c9b96a488b9285509171f99e7c9b656ec783ff8fbd6",
+            "0007d69683ff578f0e512a9ea938d5e8b25e4ef4da97bacaa4dfe5ce9ca857c0",
+            "0007dcafbbdf1085b547aece27287896d2adb82ad2f82db532948653dd90c4d8",
+            "0007e60d259fd1d628b9aba30ce9445a4f8b1a27ef4b70f8a528b5777b12dc89",
+            "0007f2b6b48bf83e0e3fc1aaab4e6976ae77e9afc333c2afc42f092b796c3ddd",
+            "0007fe7e6f6917f878dc2caf5d9042c4ca8341eb2f520e3adc2156756b8ac366",
+            "0007fea0bdfebc86dec7355628bab7e863de07a8128b7802087a5962fed9ce43",
+            "0008182a7ce1f405474cea095afaadefb15ef634fe6dbbb893f8ba94d4961dd3",
+            "000826e297b9cf4c23d5fcad52a94d9da69f1172377ec744b1180894c21a600f",
+            "00082730aa494d14bb0eda52c5c4c848307cfeb73e88373e11f68f9ca570f8f0",
+            "00082bf7b2e08b11ce03bfbfa0410a15ac87a06c98be93a7d636399cd3a08a9a",
+            "00083ef7bc711d4eed2335e27a8898707cd61bc05756db572b811b9e5e2e897a",
+            "0008446b2ad91b5f4e9bd44ac9f2498b02c8ad4343754c2956d3b8078edc13c7"
+          ],
+          "used_draws": 200
+        },
+        "family_roles": {
+          "emptied": [],
+          "partly_affected": [
+            "general_assistant",
+            "mcp"
+          ],
+          "untouched": [
+            "computer_use"
+          ]
+        },
+        "inventory": {
+          "computer_use": [
+            {
+              "all_runs": 1083,
+              "dataset": "gelato_osworld",
+              "family": "computer_use",
+              "fit_mixed_units": 53,
+              "fit_runs": 756,
+              "lineage": null,
+              "model_key": "gelato-30b",
+              "name": "computer_use/gelato_osworld/gelato-30b",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 1083,
+              "dataset": "gelato_osworld",
+              "family": "computer_use",
+              "fit_mixed_units": 49,
+              "fit_runs": 756,
+              "lineage": null,
+              "model_key": "gta1-32b-baseline",
+              "name": "computer_use/gelato_osworld/gta1-32b-baseline",
+              "removed_by_lineage": false
+            }
+          ],
+          "general_assistant": [
+            {
+              "all_runs": 1919,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 109,
+              "fit_runs": 1317,
+              "lineage": "anthropic",
+              "model_key": "claude-4-7-opus",
+              "name": "general_assistant/omnilingual_gaia2/claude-4-7-opus",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 1920,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 151,
+              "fit_runs": 1252,
+              "lineage": "google",
+              "model_key": "gemini-3-1-pro",
+              "name": "general_assistant/omnilingual_gaia2/gemini-3-1-pro",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 1917,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 127,
+              "fit_runs": 1312,
+              "lineage": "google",
+              "model_key": "gemma-4-31b-it",
+              "name": "general_assistant/omnilingual_gaia2/gemma-4-31b-it",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 1919,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 134,
+              "fit_runs": 1316,
+              "lineage": "openai",
+              "model_key": "gpt-5-4",
+              "name": "general_assistant/omnilingual_gaia2/gpt-5-4",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 1918,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 193,
+              "fit_runs": 1327,
+              "lineage": "qwen",
+              "model_key": "qwen-3-6-27b-dense",
+              "name": "general_assistant/omnilingual_gaia2/qwen-3-6-27b-dense",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 1920,
+              "dataset": "omnilingual_gaia2",
+              "family": "general_assistant",
+              "fit_mixed_units": 161,
+              "fit_runs": 1307,
+              "lineage": "qwen",
+              "model_key": "qwen-3-6-35b-a3b",
+              "name": "general_assistant/omnilingual_gaia2/qwen-3-6-35b-a3b",
+              "removed_by_lineage": true
+            }
+          ],
+          "mcp": [
+            {
+              "all_runs": 109,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 0,
+              "fit_runs": 76,
+              "lineage": "anthropic",
+              "model_key": "claude-opus-4-1",
+              "name": "mcp/mcpmark/claude-opus-4-1",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 436,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 27,
+              "fit_runs": 304,
+              "lineage": "anthropic",
+              "model_key": "claude-sonnet-4",
+              "name": "mcp/mcpmark/claude-sonnet-4",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 406,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 16,
+              "fit_runs": 285,
+              "lineage": "deepseek",
+              "model_key": "deepseek-v3-1-non-think",
+              "name": "mcp/mcpmark/deepseek-v3-1-non-think",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 505,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 14,
+              "fit_runs": 358,
+              "lineage": "google",
+              "model_key": "gemini-2-5-flash",
+              "name": "mcp/mcpmark/gemini-2-5-flash",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 506,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 22,
+              "fit_runs": 358,
+              "lineage": "google",
+              "model_key": "gemini-2-5-pro",
+              "name": "mcp/mcpmark/gemini-2-5-pro",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 475,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 16,
+              "fit_runs": 331,
+              "lineage": "zhipu",
+              "model_key": "glm-4-5",
+              "name": "mcp/mcpmark/glm-4-5",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 507,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 359,
+              "lineage": "openai",
+              "model_key": "gpt-4-1",
+              "name": "mcp/mcpmark/gpt-4-1",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 504,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 4,
+              "fit_runs": 356,
+              "lineage": "openai",
+              "model_key": "gpt-4-1-mini",
+              "name": "mcp/mcpmark/gpt-4-1-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 507,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 0,
+              "fit_runs": 359,
+              "lineage": "openai",
+              "model_key": "gpt-4-1-nano",
+              "name": "mcp/mcpmark/gpt-4-1-nano",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 477,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 28,
+              "fit_runs": 330,
+              "lineage": "openai",
+              "model_key": "gpt-5",
+              "name": "mcp/mcpmark/gpt-5",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 499,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 10,
+              "fit_runs": 353,
+              "lineage": "openai",
+              "model_key": "gpt-5-mini",
+              "name": "mcp/mcpmark/gpt-5-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 499,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 9,
+              "fit_runs": 352,
+              "lineage": "openai",
+              "model_key": "gpt-5-nano",
+              "name": "mcp/mcpmark/gpt-5-nano",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 503,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 355,
+              "lineage": "openai",
+              "model_key": "gpt-oss-120b",
+              "name": "mcp/mcpmark/gpt-oss-120b",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 457,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 27,
+              "fit_runs": 319,
+              "lineage": "xai",
+              "model_key": "grok-4-0709",
+              "name": "mcp/mcpmark/grok-4-0709",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 482,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 14,
+              "fit_runs": 336,
+              "lineage": "xai",
+              "model_key": "grok-code-fast-1",
+              "name": "mcp/mcpmark/grok-code-fast-1",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 419,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 15,
+              "fit_runs": 293,
+              "lineage": "moonshot",
+              "model_key": "kimi-k2-0711-preview",
+              "name": "mcp/mcpmark/kimi-k2-0711-preview",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 481,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 19,
+              "fit_runs": 339,
+              "lineage": "moonshot",
+              "model_key": "kimi-k2-0905+kimi-k2-0905-preview",
+              "name": "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview",
+              "removed_by_lineage": false
+            },
+            {
+              "all_runs": 493,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 24,
+              "fit_runs": 348,
+              "lineage": "openai",
+              "model_key": "o3",
+              "name": "mcp/mcpmark/o3",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 476,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 25,
+              "fit_runs": 340,
+              "lineage": "openai",
+              "model_key": "o4-mini",
+              "name": "mcp/mcpmark/o4-mini",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 467,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 25,
+              "fit_runs": 322,
+              "lineage": "qwen",
+              "model_key": "qwen3-coder-480b-a35b-instruct",
+              "name": "mcp/mcpmark/qwen3-coder-480b-a35b-instruct",
+              "removed_by_lineage": true
+            },
+            {
+              "all_runs": 444,
+              "dataset": "mcpmark",
+              "family": "mcp",
+              "fit_mixed_units": 8,
+              "fit_runs": 307,
+              "lineage": "qwen",
+              "model_key": "qwen3-max-preview",
+              "name": "mcp/mcpmark/qwen3-max-preview",
+              "removed_by_lineage": true
+            }
+          ]
+        },
+        "observed_lineage": {
+          "fit_runs": 6695,
+          "kept_configurations": [
+            "computer_use/gelato_osworld/gelato-30b",
+            "computer_use/gelato_osworld/gta1-32b-baseline",
+            "general_assistant/omnilingual_gaia2/gemini-3-1-pro",
+            "general_assistant/omnilingual_gaia2/gemma-4-31b-it",
+            "mcp/mcpmark/deepseek-v3-1-non-think",
+            "mcp/mcpmark/gemini-2-5-flash",
+            "mcp/mcpmark/gemini-2-5-pro",
+            "mcp/mcpmark/glm-4-5",
+            "mcp/mcpmark/grok-4-0709",
+            "mcp/mcpmark/grok-code-fast-1",
+            "mcp/mcpmark/kimi-k2-0711-preview",
+            "mcp/mcpmark/kimi-k2-0905+kimi-k2-0905-preview"
+          ]
+        },
+        "shared_lineages": [
+          "anthropic",
+          "openai",
+          "qwen"
+        ]
+      }
+    },
+    "unavailable": {
+      "computer_use": {
+        "reason": "target lineage unavailable",
+        "shared_lineages": [],
+        "source_families_after_removal": [
+          "general_assistant",
+          "mcp",
+          "swe"
+        ],
+        "workaround": "none (protocol)"
+      },
+      "mcp": {
+        "reason": "fewer than two source families remain",
+        "shared_lineages": [
+          "anthropic",
+          "deepseek",
+          "google",
+          "moonshot",
+          "openai",
+          "qwen",
+          "xai",
+          "zhipu"
+        ],
+        "source_families_after_removal": [
+          "computer_use"
+        ],
+        "workaround": "none (protocol)"
+      }
+    }
+  },
+  "preflight": {
+    "inputs_checked": [
+      "dataset_manifest",
+      "environment_lock",
+      "failure_transfer_model",
+      "feature_table",
+      "feature_table_code",
+      "feature_table_manifest",
+      "frozen_runner",
+      "implementation_clarifications",
+      "predictions",
+      "predictions_manifest",
+      "preregistration",
+      "results",
+      "structural_features",
+      "target_assisted_baselines"
+    ],
+    "protocols": [
+      {
+        "model_refit": false,
+        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3A"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "650e42c19437b95fe1ac8df986b9c7fa1ae95999e1c0abdb8a0ff8e3ee24cbae",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3B"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3C"
+      },
+      {
+        "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
+        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3D"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "86cc61c1b034f1e8fd36d70c8ae5ee20f21e66ae900d5f78e3e91cc334587023",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3E"
+      }
+    ],
+    "software": {
+      "numpy": "2.2.6",
+      "pyarrow": "18.1.0",
+      "python": "3.12.14",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.15.1"
+    },
+    "status": "pass"
+  },
+  "schema": "failure-transfer-phase3-3c-results/1.0",
+  "status": "post-result exploratory",
+  "study": "3C"
+}

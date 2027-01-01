@@ -99,12 +99,25 @@ def markdown(report: dict) -> str:
             f"{value['without_zero_call_wu_auroc']:.3f} | "
             f"{value['without_zero_call_mixed_units']} |"
         )
+    mcp = report["families"]["mcp"]
+    computer = report["families"]["computer_use"]
+    computer_mixed = (
+        "none" if computer["full_mixed_units_touched"] == 0
+        else str(computer["full_mixed_units_touched"])
+    )
     lines += [
         "",
-        "All 203 zero-call MCP runs are failures; 16 occur in 16 otherwise mixed units. "
-        "Removing them lowers MCP WU-AUROC from 0.602 to 0.594 and retains 459 units. "
-        "Computer use has 55 zero-call runs, 5 failures, and none in a mixed unit; removal "
-        "therefore leaves its 0.582 WU-AUROC and all 150 mixed units unchanged.",
+        f"All {mcp['zero_call_runs']} zero-call MCP runs are failures; "
+        f"{mcp['zero_call_runs_in_full_mixed_units']} occur in "
+        f"{mcp['full_mixed_units_touched']} otherwise mixed units. Removing them lowers "
+        f"MCP WU-AUROC from {mcp['baseline_within_family_wu_auroc']:.3f} to "
+        f"{mcp['without_zero_call_wu_auroc']:.3f} and retains "
+        f"{mcp['without_zero_call_mixed_units']} units. Computer use has "
+        f"{computer['zero_call_runs']} zero-call runs, "
+        f"{computer['zero_call_failures']} failures, and {computer_mixed} in a mixed unit; "
+        f"removal therefore leaves its {computer['without_zero_call_wu_auroc']:.3f} "
+        f"WU-AUROC and all {computer['without_zero_call_mixed_units']} mixed units "
+        "unchanged.",
         "",
     ]
     return "\n".join(lines)
@@ -118,10 +131,12 @@ def main() -> None:
     json_blob = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
     md_blob = (markdown(report) + "\n").encode()
     if args.check:
+        checked = []
         for path, blob in ((JSON_PATH, json_blob), (MD_PATH, md_blob)):
             if not path.exists() or path.read_bytes() != blob:
-                raise SystemExit(f"report differs: {path}")
-        print(json.dumps({"status": "ok", "checked": [str(JSON_PATH), str(MD_PATH)]}))
+                raise SystemExit(f"report differs: {path.relative_to(ROOT)}")
+            checked.append(str(path.relative_to(ROOT)))
+        print(json.dumps({"status": "ok", "checked": checked}))
         return
     if JSON_PATH.exists() or MD_PATH.exists():
         raise SystemExit("refusing to overwrite existing zero-call sensitivity reports")

@@ -1,0 +1,59 @@
+{
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "common_protocol": "COMMON.json",
+  "date": "2026-12-31",
+  "decision_wording": {
+    "improvement": "narrows the original negative result to the 13 summaries",
+    "null": "extends the evidence to one additional anonymized sequence representation"
+  },
+  "feasibility": "at least five vocabulary entries in every fold",
+  "model": "frozen pairwise logistic on 13 plus vocabulary features, frozen C grid and calibration rule",
+  "model_refit": true,
+  "primary": "paired per-family transfer WU-AUROC difference: augmented minus frozen on identical units",
+  "report_null_and_unfavorable_results": true,
+  "representation": {
+    "denominator": "number of n-gram windows; zero windows map to zero",
+    "excluded_content": [
+      "raw names",
+      "arguments",
+      "outputs",
+      "metadata",
+      "global name vocabulary"
+    ],
+    "label_free_cap_evidence": {
+      "median_unique_tool_count": 3.0,
+      "p90_unique_tool_count": 4.0,
+      "progress": 75,
+      "rows": 105255,
+      "share_unique_tool_count_le_4": 0.903938055199278
+    },
+    "maximum_candidates": 150,
+    "minimum_document_frequency": 0.01,
+    "minimum_source_families": 2,
+    "ngrams": [
+      2,
+      3
+    ],
+    "overflow_token": "tool_5+",
+    "placeholder_cap": 4,
+    "vocabulary": "built independently per fold from source-fit runs only"
+  },
+  "runtime_estimate": "15-60 minutes after S0",
+  "schema": "failure-transfer-phase3-3e/1.0",
+  "secondary": [
+    "within-family difference",
+    "n-gram-only model",
+    "augmented-model alarm policy"
+  ],
+  "sequence_input": {
+    "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+    "manifest": "manifests/phase3_sequence_table_manifest.json",
+    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "path": "manifests/phase3_sequence_table.parquet",
+    "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+  },
+  "status": "locally frozen exploratory protocol; not executed",
+  "stop_rule": "no other n, cap, frequency threshold, model class, or vocabulary after outcomes",
+  "study": "3E",
+  "title": "Richer anonymized sequence representation"
+}

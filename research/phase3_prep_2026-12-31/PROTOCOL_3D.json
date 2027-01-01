@@ -1,0 +1,28 @@
+{
+  "candidate_set": "unique calibrated risks plus nextafter candidates",
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "claim_boundary_extra": "report detection cost; make no savings claim",
+  "common_protocol": "COMMON.json",
+  "date": "2026-12-31",
+  "evaluation": [
+    "unused-source worst-family and aggregate FPR",
+    "target all-run and mixed-run FPR, recall, precision, and alert volume",
+    "paired comparison with original threshold",
+    "source and target score distributions with both thresholds"
+  ],
+  "feasibility": "each source calibration family has at least 50 successful runs",
+  "fpr_ceiling": 0.1,
+  "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
+  "no_alert_policy": "report explicitly if selected threshold produces no target alerts",
+  "no_ceiling_sweep": true,
+  "primary_weighting": "equal unit, then equal run within each source family",
+  "report_null_and_unfavorable_results": true,
+  "runtime_estimate": "5-20 minutes",
+  "schema": "failure-transfer-phase3-3d/1.0",
+  "secondary_weighting": "equal run within each source family",
+  "selection": "smallest threshold satisfying the ceiling in every source calibration family",
+  "status": "locally frozen exploratory protocol; not executed",
+  "study": "3D",
+  "title": "Source-only worst-family threshold",
+  "tolerance": 1e-12
+}

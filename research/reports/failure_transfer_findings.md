@@ -103,20 +103,18 @@ MCP service transfer ranges from 0.459 (Playwright) to 0.622 (Notion). SWE-Reben
 Three conclusions are supported:
 
 1. **Simple structural signatures are not strong run-specific failure predictors.** They miss the preregistered within-family bar in every family, before transfer is considered.
-2. **The limited signal does not port consistently.** General assistant is the only held-out family at 0.60; other families are near or below chance.
+2. **The limited signal does not port consistently.** General assistance is the only held-out family at 0.60; MCP and computer-use intervals include chance.
 3. **Alarm thresholds are highly deployment-specific.** Source-calibrated false-alarm rates range from 0.3% to 96.6% on new families.
 
-The strongest empirical contribution is diagnostic rather than methodological: large pooled scores can be almost entirely task difficulty, while content-free structural telemetry provides weak within-unit ranking and unusable cross-family calibration.
+The strongest empirical contribution is diagnostic rather than methodological: pooled and within-unit scores answer different questions, while content-free structural telemetry provides weak within-unit ranking and unusable cross-family calibration.
 
-## Short-paper decision
+Post-result descriptive checks retain every fitted score and threshold. Computer-use all-run pooled AUROC is 0.268 overall and 0.264/0.272 within the two recorded agents, so agent mixing does not explain the low aggregate. Among 313 truncated general-assistance traces, 185 fail (59.1%) versus 50.5% of retained complete runs (Pearson $\chi^2=9.02$, $p=.0027$), so truncation exclusion may bias that family estimate.
 
-Stop model development. Do not add a GNN, language-model monitor, semantic features, new thresholds, or post-hoc feature engineering.
+## Development decision
 
-A main-track short paper remains possible as a controlled negative result if framed narrowly:
+Stop model development for this frozen study. Do not add a GNN, language-model monitor, semantic features, new thresholds, or post-hoc feature engineering.
 
-> Across four heterogeneous families and 4,035 complete mixed units, content-free structural failure monitors do not achieve useful within-task prediction or portable calibration, despite beating trajectory length and producing apparently strong pooled difficulty signals.
-
-The paper should emphasize evaluation validity, the within-unit metric, the four-family transfer matrix, and threshold collapse. It should not present the linear detector as a proposed method.
+The reusable takeaway is the evaluation design: report within-unit ranking across repeated attempts, audit complete-family transfer, and test locked alarm thresholds under deployment shift. The linear detector is an evaluated baseline, not a proposed deployment method.
 
 ## Execution and validation
 
@@ -125,4 +123,5 @@ The paper should emphasize evaluation validity, the within-unit metric, the four
 - Attempt 3 ran unchanged in the background and wrote the only results artifact.
 - Frozen hashes, grouping invariants, and result provenance were verified after completion.
 - JSON contains no NaN/Infinity tokens.
-- Full validation: 262 tests passed; Ruff clean.
+- Current full validation: 302 tests passed; Ruff clean.
+- Post-result agent-stratified pooled AUROC groups unchanged prediction rows by the agent prefix in `unit_id`; truncation counts come from the frozen dataset manifest's `events_truncated` flag.

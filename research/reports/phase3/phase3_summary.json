@@ -1,0 +1,161 @@
+{
+  "3A": {
+    "computer_use": {
+      "drop_n_le_3_delta_wu_auroc": -0.02164041994750654,
+      "share_1_to_3": 0.15835641735918743
+    },
+    "general_assistant": {
+      "drop_n_le_3_delta_wu_auroc": -0.012343732894678827,
+      "share_1_to_3": 0.04017857142857143
+    },
+    "mcp": {
+      "drop_n_le_3_delta_wu_auroc": -0.021322645780346483,
+      "share_1_to_3": 0.10441725425134799
+    },
+    "swe": {
+      "drop_n_le_3_delta_wu_auroc": 0.0,
+      "share_1_to_3": 0.0007660040124019697
+    }
+  },
+  "3B": {
+    "computer_use": {
+      "alerts": 0,
+      "ci95": [
+        0.4291517857142857,
+        0.5720348526492595
+      ],
+      "wu_auroc": 0.5
+    },
+    "general_assistant": {
+      "alerts": 0,
+      "ci95": [
+        0.4774551411066234,
+        0.5170800463356697
+      ],
+      "wu_auroc": 0.4977578475336323
+    },
+    "mcp": {
+      "alerts": 0,
+      "ci95": [
+        0.4717600440186758,
+        0.522378613369467
+      ],
+      "wu_auroc": 0.4966867469879518
+    },
+    "swe": {
+      "alerts": 0,
+      "ci95": [
+        0.49008556725478936,
+        0.5122193859614442
+      ],
+      "wu_auroc": 0.5010361207147573
+    }
+  },
+  "3C": {
+    "general_assistant": {
+      "matched_control_mean": 0.5669524200164069,
+      "observed": 0.4712879409351928
+    },
+    "swe": {
+      "matched_control_mean": 0.5250983486307853,
+      "observed": 0.5218166418075605
+    }
+  },
+  "3D": {
+    "computer_use": {
+      "target_fpr_unchanged": 0.5314569536423841,
+      "target_fpr_worst_source": 0.41142384105960267,
+      "target_recall_unchanged": 0.18580375782881003,
+      "target_recall_worst_source": 0.1409185803757829
+    },
+    "general_assistant": {
+      "target_fpr_unchanged": 0.00468975468975469,
+      "target_fpr_worst_source": 0.0027056277056277055,
+      "target_recall_unchanged": 0.02157001414427157,
+      "target_recall_worst_source": 0.016973125884016973
+    },
+    "mcp": {
+      "target_fpr_unchanged": 0.002828054298642534,
+      "target_fpr_worst_source": 0.0022624434389140274,
+      "target_recall_unchanged": 0.06361097003555104,
+      "target_recall_worst_source": 0.06272219400711021
+    },
+    "swe": {
+      "target_fpr_unchanged": 0.9660979392865057,
+      "target_fpr_worst_source": 0.5772490582760913,
+      "target_recall_unchanged": 0.8729979844390022,
+      "target_recall_worst_source": 0.571270670336577
+    }
+  },
+  "3E": {
+    "computer_use": {
+      "augmented": 0.45166666666666666,
+      "ci95": [
+        -0.08445945945945946,
+        0.03481399929184737
+      ],
+      "difference": -0.02666666666666667,
+      "frozen": 0.47833333333333333
+    },
+    "general_assistant": {
+      "augmented": 0.5736259228876128,
+      "ci95": [
+        -0.053617177316333454,
+        1.0262725779911155e-05
+      ],
+      "difference": -0.02645611156685808,
+      "frozen": 0.6000820344544708
+    },
+    "mcp": {
+      "augmented": 0.5142805495300072,
+      "ci95": [
+        -0.05355082242514207,
+        0.021676851344036865
+      ],
+      "difference": -0.016268980477223426,
+      "frozen": 0.5305495300072307
+    },
+    "swe": {
+      "augmented": 0.5207400045854691,
+      "ci95": [
+        -0.016725640785133666,
+        0.0029122334249836583
+      ],
+      "difference": -0.006764434214218265,
+      "frozen": 0.5275044387996872
+    }
+  },
+  "conclusion": [
+    "full-sequence exposure at 75% does not explain weak ranking",
+    "observable fixed-call checkpoint ranking is at chance and usually produces no alarms",
+    "general-assistance lineage exclusion is unusually low relative to matched removals; SWE is not",
+    "worst-source thresholds reduce false alarms by sacrificing recall and do not yield portability",
+    "one fixed placeholder n-gram representation does not improve transfer in any family"
+  ],
+  "inputs": {
+    "3A": {
+      "path": "reports/phase3/3A/phase3a_exposure.json",
+      "sha256": "cd495217c4256cc88462fa3b4718d01e031f7a13f66ef46c2427a92f1daffc1f"
+    },
+    "3B": {
+      "path": "reports/phase3/3B/phase3b_checkpoint.json",
+      "sha256": "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc"
+    },
+    "3C": {
+      "path": "reports/phase3/3C/results.json",
+      "sha256": "b76daa10ad6b739e75ce75de6714d86c3c83c50e1eee55084e0d7ded57edc370"
+    },
+    "3D": {
+      "path": "reports/phase3/3D/phase3d_worst_source_threshold.json",
+      "sha256": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c"
+    },
+    "3E": {
+      "path": "reports/phase3/3E/results.json",
+      "sha256": "b5f8d63164afd79556bf37c6c5fc5d8d2582718abb771eeac4e898991f93bbfd"
+    }
+  },
+  "original_result_changed": false,
+  "phase3f_excluded": true,
+  "schema": "failure-transfer-phase3-summary/1.0",
+  "status": "post-result exploratory; original no_signal branch unchanged"
+}

@@ -1,0 +1,138 @@
+{
+  "attempt_log": {
+    "note": "not edited by this runner; owner appends the proposed entry",
+    "path": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+    "proposed_entry": {
+      "attempt": 3,
+      "date": "2026-12-31",
+      "kind": "3B",
+      "original_result_changed": false,
+      "outputs": {
+        "reports/phase3/3B/phase3b_checkpoint.json": "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc",
+        "reports/phase3/3B/phase3b_checkpoint.md": "b4a5223ba182be98f60902b38f0a54bba176aa82fb71a25a13fc0ae46c9065c4"
+      },
+      "runtime_seconds": 151.3,
+      "status": "completed",
+      "threads_per_worker": 1,
+      "workers": 8
+    },
+    "proposed_prior_entries": [
+      {
+        "attempt": 1,
+        "date": "2026-12-31",
+        "eligible_for_defect_rerun": true,
+        "error": "runner-added element-wise check of refit per-run raw scores against the frozen predictions file: 2 of 11200 general_assistant runs with |score| ~ 0.004 differed by ~1.3e-11 under one BLAS thread; every frozen results field passed the COMMON tolerance in all four folds",
+        "kind": "3B",
+        "outputs_written": false,
+        "remediation": "check unit credits (COMMON tolerance) and alarm decisions (exact) against the frozen predictions instead of element-wise raw scores; report the element-wise count; one thread and every protocol choice unchanged",
+        "stage": "frozen 75% reproduction gate (before any checkpoint fit)",
+        "status": "failed_before_results_write"
+      },
+      {
+        "attempt": 2,
+        "date": "2026-12-31",
+        "eligible_for_defect_rerun": true,
+        "error": "runner-added element-wise check of 12- vs 13-feature target raw scores at k=5 computer_use: max |diff| 1.7e-11 near zero; C, calibration, threshold, other coefficients, call_count coefficient (0) and target ranking all agreed",
+        "kind": "3B",
+        "outcomes_printed": false,
+        "outputs_written": false,
+        "remediation": "check target unit credits (COMMON tolerance) and alarm decisions (exact); report the element-wise count; every protocol choice unchanged",
+        "stage": "12-vs-13 convention verification (after checkpoint fits, before any analysis or write)",
+        "status": "failed_before_results_write"
+      }
+    ]
+  },
+  "code_sha256": {
+    "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
+    "scripts/run_phase3b_checkpoint.py": "07e687e414b0730348ec1758557ad66a87d92746dada6f5f3a16b006637b3782",
+    "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "src/trace_slicing/phase3_checkpoint.py": "5fcaf15dd0a79aa2f082a8aa7ced30b65b54d209753e35deea0d51a70e1c336e",
+    "src/trace_slicing/phase3_lineage_controls.py": "52eb32ed160c94309cfdd4ef6fa177a9366660f644d876b7aa4ce83672863fa8",
+    "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
+    "src/trace_slicing/structural_features.py": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+    "tests/test_phase3_checkpoint.py": "a150b4e5a44e85bbfeb7c6d79801b16d9ffc252d84e6d7223ca216070c00da15"
+  },
+  "common": {
+    "path": "phase3_prep_2026-12-31/COMMON.json",
+    "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+  },
+  "inputs_sha256": {
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "outputs_sha256": {
+    "phase3b_checkpoint.json": "36f86df9cd456ac316227a75525a6a06b7bb14fb58f47b73b63248e54b9e61dc",
+    "phase3b_checkpoint.md": "b4a5223ba182be98f60902b38f0a54bba176aa82fb71a25a13fc0ae46c9065c4"
+  },
+  "protocol": {
+    "path": "phase3_prep_2026-12-31/PROTOCOL_3B.json",
+    "sha256": "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128"
+  },
+  "runtime_seconds": 151.34173011779785,
+  "s0": {
+    "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "rebuilt_frozen_feature_logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+    "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+  },
+  "schema": "failure-transfer-phase3-3b-manifest/1.0",
+  "study": "3B",
+  "threads_per_worker": 1,
+  "workers": 8
+}

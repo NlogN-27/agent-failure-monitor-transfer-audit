@@ -1,0 +1,2744 @@
+{
+  "candidates": 150,
+  "claim_boundary": "This study cannot alter the original no_signal branch, primary feature set, thresholds, or claims. Results are post-result exploratory.",
+  "code_sha256": {
+    "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "scripts/run_phase3_preflight.py": "534f61bc5d9bc7b83487bca7d5db3551d5b5c970c23c3d5d84f7f0c9e15af039",
+    "scripts/run_phase3e_ngrams.py": "44b8d1d092ec9db56d8d039821f5c617f6380309198f6f9829073f45962244f5",
+    "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "src/trace_slicing/phase3_ngrams.py": "0bbace51a4daa4859b0d3b3ee3c114b18f400fd94993459b0f8c6bf48c370b39",
+    "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
+    "tests/test_phase3_ngrams.py": "7e727bda59b94419a931a130741577abfcb0d78fde9e1d62e0ef731b8087d74f"
+  },
+  "complete_case_runs_75": 105255,
+  "decision_wording": {
+    "improvement": "narrows the original negative result to the 13 summaries",
+    "null": "extends the evidence to one additional anonymized sequence representation"
+  },
+  "execute": false,
+  "feasibility": {
+    "rule": "vocabulary size >= 5 in every fold",
+    "sizes": {
+      "computer_use": 100,
+      "general_assistant": 101,
+      "mcp": 99,
+      "swe": 106
+    },
+    "status": "pass"
+  },
+  "frozen_counts": {
+    "all": {
+      "computer_use": {
+        "mixed_units": 150,
+        "runs": 2166
+      },
+      "general_assistant": {
+        "mixed_units": 1296,
+        "runs": 11513
+      },
+      "mcp": {
+        "mixed_units": 462,
+        "runs": 9652
+      },
+      "swe": {
+        "mixed_units": 2205,
+        "runs": 82245
+      }
+    },
+    "complete_75": {
+      "computer_use": {
+        "mixed_units": 150,
+        "runs": 2166
+      },
+      "general_assistant": {
+        "mixed_units": 1219,
+        "runs": 11200
+      },
+      "mcp": {
+        "mixed_units": 461,
+        "runs": 9644
+      },
+      "swe": {
+        "mixed_units": 2205,
+        "runs": 82245
+      }
+    }
+  },
+  "implementation_clarifications": "(fixed before any outcome-bearing output):\n\n1. Rows with a truncated trace or an unnamed call inside the 75% prefix get NaN\n   n-gram features. Those rows are already excluded by the frozen complete-case\n   rule, and the runner asserts that the augmented complete-case mask equals the\n   frozen one, so every comparison uses identical rows and units.\n2. Document frequency is an unweighted share of runs in each source family.\n3. Within-family secondary: the within-family reference of family F uses the\n   vocabulary of the transfer fold that holds out F (built from the other\n   families' source-fit runs only). The protocol's two-source-family rule cannot\n   be applied inside one family, and this choice reads no row of F.\n4. The n-gram-only secondary model is the frozen pairwise logistic with the same\n   C grid, selection, calibration and threshold on the vocabulary columns only,\n   on the frozen complete-case rows.\n5. Paired contrasts are task-cluster bootstraps of unit-credit differences on\n   identical units (``ftm.cluster_bootstrap``, 2000 resamples, seed 31415);\n   both one-sided p-values are reported. Holm is applied over the four primary\n   family contrasts, separately for each direction.\n6. Decision wording: a family is an ``improvement`` when the Holm-adjusted\n   p-value for (augmented - frozen <= 0) is at most 0.05; otherwise ``null``.\n   The study uses the protocol's improvement wording only if at least one family\n   is an improvement, and the null wording otherwise. Neither alters the original\n   ``no_signal`` branch.",
+  "inputs_sha256": {
+    "common": {
+      "path": "phase3_prep_2026-12-31/COMMON.json",
+      "sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666"
+    },
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "protocol_3e": {
+      "path": "phase3_prep_2026-12-31/PROTOCOL_3E.json",
+      "sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "s0_sequence_manifest": {
+      "path": "manifests/phase3_sequence_table_manifest.json",
+      "sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad"
+    },
+    "s0_sequence_table": {
+      "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+      "path": "manifests/phase3_sequence_table.parquet",
+      "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "model_scores": null,
+  "preflight": {
+    "inputs_checked": [
+      "dataset_manifest",
+      "environment_lock",
+      "failure_transfer_model",
+      "feature_table",
+      "feature_table_code",
+      "feature_table_manifest",
+      "frozen_runner",
+      "implementation_clarifications",
+      "predictions",
+      "predictions_manifest",
+      "preregistration",
+      "results",
+      "structural_features",
+      "target_assisted_baselines"
+    ],
+    "protocols": [
+      {
+        "model_refit": false,
+        "protocol_sha256": "58864bd361e94027a0d2e1184c58625e7df3d35bdddbe47bc5e22f6538e87673",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3A"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "d8d1103396fbfba4a5323fc6f2122f1f1830658b44b8dbee9fab67498fe2a128",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3B"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "44e4c9db0157c5580a2a0b0ca1353ef07dd31219f14f00a8c5ba73141030df54",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3C"
+      },
+      {
+        "model_refit": "reproduce and verify the four frozen scorers; do not change scorer or calibration map",
+        "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3D"
+      },
+      {
+        "model_refit": true,
+        "protocol_sha256": "5e14a11de50a50fee585b9b709666ace9311fa7ea626a922b3215f6e5b89f9f8",
+        "status": "locally frozen exploratory protocol; not executed",
+        "study": "3E"
+      }
+    ],
+    "software": {
+      "numpy": "2.2.6",
+      "pyarrow": "18.1.0",
+      "python": "3.12.14",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.15.1"
+    },
+    "status": "pass"
+  },
+  "progress": 75,
+  "s0": {
+    "counts": {
+      "max_final_call_count": 325,
+      "median_final_call_count": 50,
+      "rows": 105576,
+      "runs_with_unnamed_call": 13,
+      "total_calls": 5192957,
+      "truncated_runs": 313,
+      "unnamed_calls": 72,
+      "zero_call_runs": 258
+    },
+    "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+    "manifest_sha256": "2c7d33eddf34c33cd905cfb7e1bbd0eeca8bf6e1a002cc5a6ea21fc316a09dad",
+    "path": "manifests/phase3_sequence_table.parquet",
+    "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+  },
+  "schema": "failure-transfer-phase3-3e-results/1.0",
+  "status": "post-result exploratory",
+  "study": "3E",
+  "vocabulary": {
+    "computer_use": {
+      "document_frequency": {
+        "ngram:tool_1>tool_1": {
+          "general_assistant": 0.28578725577831693,
+          "mcp": 0.23731563421828908,
+          "swe": 0.3068785825951016
+        },
+        "ngram:tool_1>tool_1>tool_1": {
+          "general_assistant": 0.1644745243263951,
+          "mcp": 0.11740412979351032,
+          "swe": 0.2737015806843842
+        },
+        "ngram:tool_1>tool_1>tool_2": {
+          "general_assistant": 0.211084152726344,
+          "mcp": 0.14601769911504425,
+          "swe": 0.25852006253256904
+        },
+        "ngram:tool_1>tool_1>tool_3": {
+          "general_assistant": 0.03166900778955434,
+          "mcp": 0.04911504424778761,
+          "swe": 0.08596491228070176
+        },
+        "ngram:tool_1>tool_1>tool_4": {
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.01519174041297935,
+          "swe": 0.010144172311968038
+        },
+        "ngram:tool_1>tool_2": {
+          "general_assistant": 0.9736942919167412,
+          "mcp": 0.9284660766961652,
+          "swe": 0.9709918360257078
+        },
+        "ngram:tool_1>tool_2>tool_1": {
+          "general_assistant": 0.06435959647554591,
+          "mcp": 0.11946902654867257,
+          "swe": 0.2904811533784957
+        },
+        "ngram:tool_1>tool_2>tool_2": {
+          "general_assistant": 0.34286808836674754,
+          "mcp": 0.25619469026548675,
+          "swe": 0.7507729720340455
+        },
+        "ngram:tool_1>tool_2>tool_3": {
+          "general_assistant": 0.5613587025922615,
+          "mcp": 0.5514749262536873,
+          "swe": 0.5097272885183255
+        },
+        "ngram:tool_1>tool_3": {
+          "general_assistant": 0.06653045588047503,
+          "mcp": 0.12404129793510324,
+          "swe": 0.30887615077297204
+        },
+        "ngram:tool_1>tool_3>tool_1": {
+          "general_assistant": 0.00753415911122462,
+          "mcp": 0.01902654867256637,
+          "swe": 0.08693764113253431
+        },
+        "ngram:tool_1>tool_3>tool_3": {
+          "general_assistant": 0.03013663644489848,
+          "mcp": 0.055162241887905604,
+          "swe": 0.17595970123328122
+        },
+        "ngram:tool_1>tool_3>tool_4": {
+          "general_assistant": 0.024901034350657644,
+          "mcp": 0.03510324483775811,
+          "swe": 0.0065659197498697235
+        },
+        "ngram:tool_1>tool_4": {
+          "general_assistant": 0.028859660324351933,
+          "mcp": 0.050442477876106194,
+          "swe": 0.032013201320132016
+        },
+        "ngram:tool_1>tool_4>tool_4": {
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.01519174041297935,
+          "swe": 0.01420878929998263
+        },
+        "ngram:tool_1>tool_4>tool_5+": {
+          "general_assistant": 0.010854297024645639,
+          "mcp": 0.01047197640117994,
+          "swe": 0.0
+        },
+        "ngram:tool_1>tool_5+": {
+          "general_assistant": 0.05324990422679096,
+          "mcp": 0.023008849557522124,
+          "swe": 0.0
+        },
+        "ngram:tool_1>tool_5+>tool_5+": {
+          "general_assistant": 0.03945856212488826,
+          "mcp": 0.011061946902654867,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_1": {
+          "general_assistant": 0.08836674754182097,
+          "mcp": 0.17669616519174042,
+          "swe": 0.5240576689247872
+        },
+        "ngram:tool_2>tool_1>tool_1": {
+          "general_assistant": 0.046226535563784955,
+          "mcp": 0.06710914454277286,
+          "swe": 0.23903074517978112
+        },
+        "ngram:tool_2>tool_1>tool_2": {
+          "general_assistant": 0.011620482696973567,
+          "mcp": 0.037020648967551625,
+          "swe": 0.3736842105263158
+        },
+        "ngram:tool_2>tool_1>tool_3": {
+          "general_assistant": 0.029370450772570552,
+          "mcp": 0.0640117994100295,
+          "swe": 0.13678999478895257
+        },
+        "ngram:tool_2>tool_2": {
+          "general_assistant": 0.39381943557655474,
+          "mcp": 0.3233038348082596,
+          "swe": 0.8702622893868334
+        },
+        "ngram:tool_2>tool_2>tool_1": {
+          "general_assistant": 0.023368663006001787,
+          "mcp": 0.04896755162241888,
+          "swe": 0.3241792600312663
+        },
+        "ngram:tool_2>tool_2>tool_2": {
+          "general_assistant": 0.2845102796577704,
+          "mcp": 0.1980825958702065,
+          "swe": 0.8143651207225986
+        },
+        "ngram:tool_2>tool_2>tool_3": {
+          "general_assistant": 0.2693142638232665,
+          "mcp": 0.21047197640117993,
+          "swe": 0.7058016327948584
+        },
+        "ngram:tool_2>tool_2>tool_4": {
+          "general_assistant": 0.027454986591750736,
+          "mcp": 0.037020648967551625,
+          "swe": 0.031109953100573216
+        },
+        "ngram:tool_2>tool_2>tool_5+": {
+          "general_assistant": 0.029370450772570552,
+          "mcp": 0.02271386430678466,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_3": {
+          "general_assistant": 0.8256927595453964,
+          "mcp": 0.7351032448377581,
+          "swe": 0.7598923050199757
+        },
+        "ngram:tool_2>tool_3>tool_1": {
+          "general_assistant": 0.021836291661345934,
+          "mcp": 0.04542772861356932,
+          "swe": 0.5512767066180302
+        },
+        "ngram:tool_2>tool_3>tool_2": {
+          "general_assistant": 0.056570042140211975,
+          "mcp": 0.10250737463126844,
+          "swe": 0.6919402466562445
+        },
+        "ngram:tool_2>tool_3>tool_3": {
+          "general_assistant": 0.29370450772570555,
+          "mcp": 0.31150442477876106,
+          "swe": 0.6742921660587111
+        },
+        "ngram:tool_2>tool_3>tool_4": {
+          "general_assistant": 0.43072404546034987,
+          "mcp": 0.2597345132743363,
+          "swe": 0.04306062185165885
+        },
+        "ngram:tool_2>tool_4": {
+          "general_assistant": 0.05580385646788405,
+          "mcp": 0.08023598820058997,
+          "swe": 0.05725204099357304
+        },
+        "ngram:tool_2>tool_4>tool_2": {
+          "general_assistant": 0.004724811646022219,
+          "mcp": 0.02182890855457227,
+          "swe": 0.02192113948236929
+        },
+        "ngram:tool_2>tool_4>tool_4": {
+          "general_assistant": 0.023368663006001787,
+          "mcp": 0.029056047197640118,
+          "swe": 0.02499565746048289
+        },
+        "ngram:tool_2>tool_4>tool_5+": {
+          "general_assistant": 0.023240965393947134,
+          "mcp": 0.01607669616519174,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_5+": {
+          "general_assistant": 0.061039458562124886,
+          "mcp": 0.05103244837758112,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_5+>tool_5+": {
+          "general_assistant": 0.04494955944323841,
+          "mcp": 0.02831858407079646,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_1": {
+          "general_assistant": 0.040224747797216194,
+          "mcp": 0.09026548672566372,
+          "swe": 0.6966128191766545
+        },
+        "ngram:tool_3>tool_1>tool_1": {
+          "general_assistant": 0.01979312986847146,
+          "mcp": 0.029793510324483775,
+          "swe": 0.09327774882751433
+        },
+        "ngram:tool_3>tool_1>tool_2": {
+          "general_assistant": 0.0034478355254756736,
+          "mcp": 0.014601769911504425,
+          "swe": 0.5374848011116902
+        },
+        "ngram:tool_3>tool_1>tool_3": {
+          "general_assistant": 0.004214021197803601,
+          "mcp": 0.017404129793510324,
+          "swe": 0.19440680910196284
+        },
+        "ngram:tool_3>tool_1>tool_4": {
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.02448377581120944,
+          "swe": 0.010873718950842453
+        },
+        "ngram:tool_3>tool_2": {
+          "general_assistant": 0.08108798365470565,
+          "mcp": 0.17418879056047198,
+          "swe": 0.7675004342539518
+        },
+        "ngram:tool_3>tool_2>tool_1": {
+          "general_assistant": 0.003320137913421019,
+          "mcp": 0.01710914454277286,
+          "swe": 0.17543859649122806
+        },
+        "ngram:tool_3>tool_2>tool_2": {
+          "general_assistant": 0.039203166900778956,
+          "mcp": 0.0887905604719764,
+          "swe": 0.6896126454750738
+        },
+        "ngram:tool_3>tool_2>tool_3": {
+          "general_assistant": 0.014940620610394586,
+          "mcp": 0.06091445427728614,
+          "swe": 0.6681257599444155
+        },
+        "ngram:tool_3>tool_2>tool_4": {
+          "general_assistant": 0.022985570169837825,
+          "mcp": 0.029056047197640118,
+          "swe": 0.009727288518325517
+        },
+        "ngram:tool_3>tool_3": {
+          "general_assistant": 0.351934618822628,
+          "mcp": 0.39557522123893807,
+          "swe": 0.7172311968038909
+        },
+        "ngram:tool_3>tool_3>tool_1": {
+          "general_assistant": 0.011109692248754948,
+          "mcp": 0.030678466076696165,
+          "swe": 0.22009727288518324
+        },
+        "ngram:tool_3>tool_3>tool_2": {
+          "general_assistant": 0.021325501213127315,
+          "mcp": 0.07684365781710914,
+          "swe": 0.674726420010422
+        },
+        "ngram:tool_3>tool_3>tool_3": {
+          "general_assistant": 0.25041501723917764,
+          "mcp": 0.3042772861356932,
+          "swe": 0.6967691505992705
+        },
+        "ngram:tool_3>tool_3>tool_4": {
+          "general_assistant": 0.23355893244796322,
+          "mcp": 0.20176991150442478,
+          "swe": 0.017022754907069653
+        },
+        "ngram:tool_3>tool_3>tool_5+": {
+          "general_assistant": 0.03179670540160899,
+          "mcp": 0.030530973451327433,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_4": {
+          "general_assistant": 0.6838207125526753,
+          "mcp": 0.48392330383480825,
+          "swe": 0.05930171964564877
+        },
+        "ngram:tool_3>tool_4>tool_1": {
+          "general_assistant": 0.011748180309028222,
+          "mcp": 0.01784660766961652,
+          "swe": 0.009119332985930172
+        },
+        "ngram:tool_3>tool_4>tool_2": {
+          "general_assistant": 0.015706806282722512,
+          "mcp": 0.027876106194690265,
+          "swe": 0.016988014590932778
+        },
+        "ngram:tool_3>tool_4>tool_3": {
+          "general_assistant": 0.040097050185161534,
+          "mcp": 0.07890855457227139,
+          "swe": 0.006861212437033177
+        },
+        "ngram:tool_3>tool_4>tool_4": {
+          "general_assistant": 0.22691865662112118,
+          "mcp": 0.20766961651917404,
+          "swe": 0.03852701059579642
+        },
+        "ngram:tool_3>tool_4>tool_5+": {
+          "general_assistant": 0.3639381943557655,
+          "mcp": 0.14277286135693215,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+": {
+          "general_assistant": 0.07508619588813689,
+          "mcp": 0.06755162241887906,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+>tool_5+": {
+          "general_assistant": 0.06065636572596093,
+          "mcp": 0.03672566371681416,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_1": {
+          "general_assistant": 0.02260247733367386,
+          "mcp": 0.04513274336283186,
+          "swe": 0.0324127149557061
+        },
+        "ngram:tool_4>tool_1>tool_1": {
+          "general_assistant": 0.011365087472864258,
+          "mcp": 0.011946902654867256,
+          "swe": 0.015355219732499566
+        },
+        "ngram:tool_4>tool_1>tool_4": {
+          "general_assistant": 0.0025539522410930916,
+          "mcp": 0.011209439528023599,
+          "swe": 0.012089630015633143
+        },
+        "ngram:tool_4>tool_2": {
+          "general_assistant": 0.032562891073936916,
+          "mcp": 0.06858407079646017,
+          "swe": 0.0665450755601876
+        },
+        "ngram:tool_4>tool_2>tool_2": {
+          "general_assistant": 0.01672838717915975,
+          "mcp": 0.030678466076696165,
+          "swe": 0.042001042209484106
+        },
+        "ngram:tool_4>tool_2>tool_3": {
+          "general_assistant": 0.0031924403013663645,
+          "mcp": 0.012389380530973451,
+          "swe": 0.02610734757686295
+        },
+        "ngram:tool_4>tool_2>tool_4": {
+          "general_assistant": 0.003320137913421019,
+          "mcp": 0.012979351032448377,
+          "swe": 0.017700191071738754
+        },
+        "ngram:tool_4>tool_3": {
+          "general_assistant": 0.0612948537862342,
+          "mcp": 0.11342182890855457,
+          "swe": 0.03470557582073997
+        },
+        "ngram:tool_4>tool_3>tool_3": {
+          "general_assistant": 0.029115055548461242,
+          "mcp": 0.06533923303834809,
+          "swe": 0.013583463609518847
+        },
+        "ngram:tool_4>tool_3>tool_4": {
+          "general_assistant": 0.012386668369301494,
+          "mcp": 0.026253687315634218,
+          "swe": 0.002466562445718256
+        },
+        "ngram:tool_4>tool_3>tool_5+": {
+          "general_assistant": 0.017111480015323713,
+          "mcp": 0.019174041297935103,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_4": {
+          "general_assistant": 0.2776146086068191,
+          "mcp": 0.25265486725663716,
+          "swe": 0.06595449018586069
+        },
+        "ngram:tool_4>tool_4>tool_1": {
+          "general_assistant": 0.007278763887115311,
+          "mcp": 0.012536873156342183,
+          "swe": 0.01961090845926698
+        },
+        "ngram:tool_4>tool_4>tool_2": {
+          "general_assistant": 0.010854297024645639,
+          "mcp": 0.01887905604719764,
+          "swe": 0.043963870071217645
+        },
+        "ngram:tool_4>tool_4>tool_3": {
+          "general_assistant": 0.018771548972034223,
+          "mcp": 0.03893805309734513,
+          "swe": 0.008997741879451102
+        },
+        "ngram:tool_4>tool_4>tool_4": {
+          "general_assistant": 0.17660579747158728,
+          "mcp": 0.18259587020648968,
+          "swe": 0.04160152857391002
+        },
+        "ngram:tool_4>tool_4>tool_5+": {
+          "general_assistant": 0.1799259353850083,
+          "mcp": 0.0952802359882006,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+": {
+          "general_assistant": 0.5631464691610267,
+          "mcp": 0.25442477876106195,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_3": {
+          "general_assistant": 0.01340824926573873,
+          "mcp": 0.01976401179941003,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_4": {
+          "general_assistant": 0.03039203166900779,
+          "mcp": 0.034513274336283185,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_5+": {
+          "general_assistant": 0.4926573873068574,
+          "mcp": 0.1789085545722714,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_1": {
+          "general_assistant": 0.06499808453581918,
+          "mcp": 0.027728613569321534,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2": {
+          "general_assistant": 0.07125526752649726,
+          "mcp": 0.05486725663716814,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_2": {
+          "general_assistant": 0.031030519729281062,
+          "mcp": 0.02064896755162242,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_5+": {
+          "general_assistant": 0.025539522410930916,
+          "mcp": 0.02064896755162242,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3": {
+          "general_assistant": 0.07598007917251948,
+          "mcp": 0.06032448377581121,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3>tool_3": {
+          "general_assistant": 0.02949814838462521,
+          "mcp": 0.025221238938053097,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3>tool_5+": {
+          "general_assistant": 0.02949814838462521,
+          "mcp": 0.025073746312684365,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4": {
+          "general_assistant": 0.0781509385774486,
+          "mcp": 0.06858407079646017,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4>tool_4": {
+          "general_assistant": 0.03243519346188226,
+          "mcp": 0.02831858407079646,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4>tool_5+": {
+          "general_assistant": 0.03728770271995914,
+          "mcp": 0.03377581120943953,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+": {
+          "general_assistant": 0.5616140978163708,
+          "mcp": 0.22654867256637168,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_1": {
+          "general_assistant": 0.053888392287064234,
+          "mcp": 0.014011799410029498,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_2": {
+          "general_assistant": 0.058740901545141104,
+          "mcp": 0.024926253687315634,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_3": {
+          "general_assistant": 0.05631464691610267,
+          "mcp": 0.03185840707964602,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_4": {
+          "general_assistant": 0.048908185416932703,
+          "mcp": 0.03392330383480826,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_5+": {
+          "general_assistant": 0.49610522283233305,
+          "mcp": 0.18230088495575222,
+          "swe": 0.0
+        }
+      },
+      "names": [
+        "ngram:tool_1>tool_1",
+        "ngram:tool_1>tool_2",
+        "ngram:tool_1>tool_3",
+        "ngram:tool_1>tool_4",
+        "ngram:tool_1>tool_5+",
+        "ngram:tool_2>tool_1",
+        "ngram:tool_2>tool_2",
+        "ngram:tool_2>tool_3",
+        "ngram:tool_2>tool_4",
+        "ngram:tool_2>tool_5+",
+        "ngram:tool_3>tool_1",
+        "ngram:tool_3>tool_2",
+        "ngram:tool_3>tool_3",
+        "ngram:tool_3>tool_4",
+        "ngram:tool_3>tool_5+",
+        "ngram:tool_4>tool_1",
+        "ngram:tool_4>tool_2",
+        "ngram:tool_4>tool_3",
+        "ngram:tool_4>tool_4",
+        "ngram:tool_4>tool_5+",
+        "ngram:tool_5+>tool_1",
+        "ngram:tool_5+>tool_2",
+        "ngram:tool_5+>tool_3",
+        "ngram:tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+",
+        "ngram:tool_1>tool_1>tool_1",
+        "ngram:tool_1>tool_1>tool_2",
+        "ngram:tool_1>tool_1>tool_3",
+        "ngram:tool_1>tool_1>tool_4",
+        "ngram:tool_1>tool_2>tool_1",
+        "ngram:tool_1>tool_2>tool_2",
+        "ngram:tool_1>tool_2>tool_3",
+        "ngram:tool_1>tool_3>tool_1",
+        "ngram:tool_1>tool_3>tool_3",
+        "ngram:tool_1>tool_3>tool_4",
+        "ngram:tool_1>tool_4>tool_4",
+        "ngram:tool_1>tool_4>tool_5+",
+        "ngram:tool_1>tool_5+>tool_5+",
+        "ngram:tool_2>tool_1>tool_1",
+        "ngram:tool_2>tool_1>tool_2",
+        "ngram:tool_2>tool_1>tool_3",
+        "ngram:tool_2>tool_2>tool_1",
+        "ngram:tool_2>tool_2>tool_2",
+        "ngram:tool_2>tool_2>tool_3",
+        "ngram:tool_2>tool_2>tool_4",
+        "ngram:tool_2>tool_2>tool_5+",
+        "ngram:tool_2>tool_3>tool_1",
+        "ngram:tool_2>tool_3>tool_2",
+        "ngram:tool_2>tool_3>tool_3",
+        "ngram:tool_2>tool_3>tool_4",
+        "ngram:tool_2>tool_4>tool_2",
+        "ngram:tool_2>tool_4>tool_4",
+        "ngram:tool_2>tool_4>tool_5+",
+        "ngram:tool_2>tool_5+>tool_5+",
+        "ngram:tool_3>tool_1>tool_1",
+        "ngram:tool_3>tool_1>tool_2",
+        "ngram:tool_3>tool_1>tool_3",
+        "ngram:tool_3>tool_1>tool_4",
+        "ngram:tool_3>tool_2>tool_1",
+        "ngram:tool_3>tool_2>tool_2",
+        "ngram:tool_3>tool_2>tool_3",
+        "ngram:tool_3>tool_2>tool_4",
+        "ngram:tool_3>tool_3>tool_1",
+        "ngram:tool_3>tool_3>tool_2",
+        "ngram:tool_3>tool_3>tool_3",
+        "ngram:tool_3>tool_3>tool_4",
+        "ngram:tool_3>tool_3>tool_5+",
+        "ngram:tool_3>tool_4>tool_1",
+        "ngram:tool_3>tool_4>tool_2",
+        "ngram:tool_3>tool_4>tool_3",
+        "ngram:tool_3>tool_4>tool_4",
+        "ngram:tool_3>tool_4>tool_5+",
+        "ngram:tool_3>tool_5+>tool_5+",
+        "ngram:tool_4>tool_1>tool_1",
+        "ngram:tool_4>tool_1>tool_4",
+        "ngram:tool_4>tool_2>tool_2",
+        "ngram:tool_4>tool_2>tool_3",
+        "ngram:tool_4>tool_2>tool_4",
+        "ngram:tool_4>tool_3>tool_3",
+        "ngram:tool_4>tool_3>tool_4",
+        "ngram:tool_4>tool_3>tool_5+",
+        "ngram:tool_4>tool_4>tool_1",
+        "ngram:tool_4>tool_4>tool_2",
+        "ngram:tool_4>tool_4>tool_3",
+        "ngram:tool_4>tool_4>tool_4",
+        "ngram:tool_4>tool_4>tool_5+",
+        "ngram:tool_4>tool_5+>tool_3",
+        "ngram:tool_4>tool_5+>tool_4",
+        "ngram:tool_4>tool_5+>tool_5+",
+        "ngram:tool_5+>tool_2>tool_2",
+        "ngram:tool_5+>tool_2>tool_5+",
+        "ngram:tool_5+>tool_3>tool_3",
+        "ngram:tool_5+>tool_3>tool_5+",
+        "ngram:tool_5+>tool_4>tool_4",
+        "ngram:tool_5+>tool_4>tool_5+",
+        "ngram:tool_5+>tool_5+>tool_1",
+        "ngram:tool_5+>tool_5+>tool_2",
+        "ngram:tool_5+>tool_5+>tool_3",
+        "ngram:tool_5+>tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+>tool_5+"
+      ],
+      "size": 100,
+      "size_by_order": {
+        "2": 25,
+        "3": 75
+      },
+      "source_families": [
+        "general_assistant",
+        "mcp",
+        "swe"
+      ],
+      "source_fit_runs": {
+        "general_assistant": 7831,
+        "mcp": 6780,
+        "swe": 57570
+      }
+    },
+    "general_assistant": {
+      "document_frequency": {
+        "ngram:tool_1>tool_1": {
+          "computer_use": 0.4861111111111111,
+          "mcp": 0.23731563421828908,
+          "swe": 0.3068785825951016
+        },
+        "ngram:tool_1>tool_1>tool_1": {
+          "computer_use": 0.3326719576719577,
+          "mcp": 0.11740412979351032,
+          "swe": 0.2737015806843842
+        },
+        "ngram:tool_1>tool_1>tool_2": {
+          "computer_use": 0.2976190476190476,
+          "mcp": 0.14601769911504425,
+          "swe": 0.25852006253256904
+        },
+        "ngram:tool_1>tool_1>tool_3": {
+          "computer_use": 0.10714285714285714,
+          "mcp": 0.04911504424778761,
+          "swe": 0.08596491228070176
+        },
+        "ngram:tool_1>tool_1>tool_4": {
+          "computer_use": 0.05026455026455026,
+          "mcp": 0.01519174041297935,
+          "swe": 0.010144172311968038
+        },
+        "ngram:tool_1>tool_2": {
+          "computer_use": 0.8108465608465608,
+          "mcp": 0.9284660766961652,
+          "swe": 0.9709918360257078
+        },
+        "ngram:tool_1>tool_2>tool_1": {
+          "computer_use": 0.2566137566137566,
+          "mcp": 0.11946902654867257,
+          "swe": 0.2904811533784957
+        },
+        "ngram:tool_1>tool_2>tool_2": {
+          "computer_use": 0.3492063492063492,
+          "mcp": 0.25619469026548675,
+          "swe": 0.7507729720340455
+        },
+        "ngram:tool_1>tool_2>tool_3": {
+          "computer_use": 0.3055555555555556,
+          "mcp": 0.5514749262536873,
+          "swe": 0.5097272885183255
+        },
+        "ngram:tool_1>tool_2>tool_4": {
+          "computer_use": 0.021825396825396824,
+          "mcp": 0.007079646017699115,
+          "swe": 0.01367031439986104
+        },
+        "ngram:tool_1>tool_3": {
+          "computer_use": 0.21626984126984128,
+          "mcp": 0.12404129793510324,
+          "swe": 0.30887615077297204
+        },
+        "ngram:tool_1>tool_3>tool_1": {
+          "computer_use": 0.07936507936507936,
+          "mcp": 0.01902654867256637,
+          "swe": 0.08693764113253431
+        },
+        "ngram:tool_1>tool_3>tool_2": {
+          "computer_use": 0.036375661375661374,
+          "mcp": 0.00855457227138643,
+          "swe": 0.15395171096056975
+        },
+        "ngram:tool_1>tool_3>tool_3": {
+          "computer_use": 0.07407407407407407,
+          "mcp": 0.055162241887905604,
+          "swe": 0.17595970123328122
+        },
+        "ngram:tool_1>tool_3>tool_4": {
+          "computer_use": 0.028439153439153438,
+          "mcp": 0.03510324483775811,
+          "swe": 0.0065659197498697235
+        },
+        "ngram:tool_1>tool_4": {
+          "computer_use": 0.083994708994709,
+          "mcp": 0.050442477876106194,
+          "swe": 0.032013201320132016
+        },
+        "ngram:tool_1>tool_4>tool_1": {
+          "computer_use": 0.032407407407407406,
+          "mcp": 0.012684365781710914,
+          "swe": 0.007712350182386659
+        },
+        "ngram:tool_1>tool_4>tool_2": {
+          "computer_use": 0.011243386243386243,
+          "mcp": 0.00663716814159292,
+          "swe": 0.01222859128018065
+        },
+        "ngram:tool_1>tool_4>tool_4": {
+          "computer_use": 0.027116402116402115,
+          "mcp": 0.01519174041297935,
+          "swe": 0.01420878929998263
+        },
+        "ngram:tool_1>tool_5+": {
+          "computer_use": 0.042328042328042326,
+          "mcp": 0.023008849557522124,
+          "swe": 0.0
+        },
+        "ngram:tool_1>tool_5+>tool_5+": {
+          "computer_use": 0.017195767195767195,
+          "mcp": 0.011061946902654867,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_1": {
+          "computer_use": 0.35648148148148145,
+          "mcp": 0.17669616519174042,
+          "swe": 0.5240576689247872
+        },
+        "ngram:tool_2>tool_1>tool_1": {
+          "computer_use": 0.19444444444444445,
+          "mcp": 0.06710914454277286,
+          "swe": 0.23903074517978112
+        },
+        "ngram:tool_2>tool_1>tool_2": {
+          "computer_use": 0.11574074074074074,
+          "mcp": 0.037020648967551625,
+          "swe": 0.3736842105263158
+        },
+        "ngram:tool_2>tool_1>tool_3": {
+          "computer_use": 0.09788359788359788,
+          "mcp": 0.0640117994100295,
+          "swe": 0.13678999478895257
+        },
+        "ngram:tool_2>tool_2": {
+          "computer_use": 0.4166666666666667,
+          "mcp": 0.3233038348082596,
+          "swe": 0.8702622893868334
+        },
+        "ngram:tool_2>tool_2>tool_1": {
+          "computer_use": 0.14616402116402116,
+          "mcp": 0.04896755162241888,
+          "swe": 0.3241792600312663
+        },
+        "ngram:tool_2>tool_2>tool_2": {
+          "computer_use": 0.24074074074074073,
+          "mcp": 0.1980825958702065,
+          "swe": 0.8143651207225986
+        },
+        "ngram:tool_2>tool_2>tool_3": {
+          "computer_use": 0.18716931216931218,
+          "mcp": 0.21047197640117993,
+          "swe": 0.7058016327948584
+        },
+        "ngram:tool_2>tool_2>tool_4": {
+          "computer_use": 0.03571428571428571,
+          "mcp": 0.037020648967551625,
+          "swe": 0.031109953100573216
+        },
+        "ngram:tool_2>tool_2>tool_5+": {
+          "computer_use": 0.01521164021164021,
+          "mcp": 0.02271386430678466,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_3": {
+          "computer_use": 0.460978835978836,
+          "mcp": 0.7351032448377581,
+          "swe": 0.7598923050199757
+        },
+        "ngram:tool_2>tool_3>tool_1": {
+          "computer_use": 0.08531746031746032,
+          "mcp": 0.04542772861356932,
+          "swe": 0.5512767066180302
+        },
+        "ngram:tool_2>tool_3>tool_2": {
+          "computer_use": 0.14351851851851852,
+          "mcp": 0.10250737463126844,
+          "swe": 0.6919402466562445
+        },
+        "ngram:tool_2>tool_3>tool_3": {
+          "computer_use": 0.1527777777777778,
+          "mcp": 0.31150442477876106,
+          "swe": 0.6742921660587111
+        },
+        "ngram:tool_2>tool_3>tool_4": {
+          "computer_use": 0.10052910052910052,
+          "mcp": 0.2597345132743363,
+          "swe": 0.04306062185165885
+        },
+        "ngram:tool_2>tool_4": {
+          "computer_use": 0.0958994708994709,
+          "mcp": 0.08023598820058997,
+          "swe": 0.05725204099357304
+        },
+        "ngram:tool_2>tool_4>tool_2": {
+          "computer_use": 0.03835978835978836,
+          "mcp": 0.02182890855457227,
+          "swe": 0.02192113948236929
+        },
+        "ngram:tool_2>tool_4>tool_3": {
+          "computer_use": 0.013227513227513227,
+          "mcp": 0.005604719764011799,
+          "swe": 0.02014938335938857
+        },
+        "ngram:tool_2>tool_4>tool_4": {
+          "computer_use": 0.02976190476190476,
+          "mcp": 0.029056047197640118,
+          "swe": 0.02499565746048289
+        },
+        "ngram:tool_2>tool_5+": {
+          "computer_use": 0.037698412698412696,
+          "mcp": 0.05103244837758112,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_5+>tool_2": {
+          "computer_use": 0.011904761904761904,
+          "mcp": 0.01799410029498525,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_5+>tool_5+": {
+          "computer_use": 0.011243386243386243,
+          "mcp": 0.02831858407079646,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_1": {
+          "computer_use": 0.19973544973544974,
+          "mcp": 0.09026548672566372,
+          "swe": 0.6966128191766545
+        },
+        "ngram:tool_3>tool_1>tool_1": {
+          "computer_use": 0.10317460317460317,
+          "mcp": 0.029793510324483775,
+          "swe": 0.09327774882751433
+        },
+        "ngram:tool_3>tool_1>tool_2": {
+          "computer_use": 0.0582010582010582,
+          "mcp": 0.014601769911504425,
+          "swe": 0.5374848011116902
+        },
+        "ngram:tool_3>tool_1>tool_3": {
+          "computer_use": 0.04365079365079365,
+          "mcp": 0.017404129793510324,
+          "swe": 0.19440680910196284
+        },
+        "ngram:tool_3>tool_1>tool_4": {
+          "computer_use": 0.021825396825396824,
+          "mcp": 0.02448377581120944,
+          "swe": 0.010873718950842453
+        },
+        "ngram:tool_3>tool_2": {
+          "computer_use": 0.2175925925925926,
+          "mcp": 0.17418879056047198,
+          "swe": 0.7675004342539518
+        },
+        "ngram:tool_3>tool_2>tool_1": {
+          "computer_use": 0.042328042328042326,
+          "mcp": 0.01710914454277286,
+          "swe": 0.17543859649122806
+        },
+        "ngram:tool_3>tool_2>tool_2": {
+          "computer_use": 0.10515873015873016,
+          "mcp": 0.0887905604719764,
+          "swe": 0.6896126454750738
+        },
+        "ngram:tool_3>tool_2>tool_3": {
+          "computer_use": 0.06481481481481481,
+          "mcp": 0.06091445427728614,
+          "swe": 0.6681257599444155
+        },
+        "ngram:tool_3>tool_2>tool_4": {
+          "computer_use": 0.03902116402116402,
+          "mcp": 0.029056047197640118,
+          "swe": 0.009727288518325517
+        },
+        "ngram:tool_3>tool_3": {
+          "computer_use": 0.22883597883597884,
+          "mcp": 0.39557522123893807,
+          "swe": 0.7172311968038909
+        },
+        "ngram:tool_3>tool_3>tool_1": {
+          "computer_use": 0.06812169312169312,
+          "mcp": 0.030678466076696165,
+          "swe": 0.22009727288518324
+        },
+        "ngram:tool_3>tool_3>tool_2": {
+          "computer_use": 0.06084656084656084,
+          "mcp": 0.07684365781710914,
+          "swe": 0.674726420010422
+        },
+        "ngram:tool_3>tool_3>tool_3": {
+          "computer_use": 0.11574074074074074,
+          "mcp": 0.3042772861356932,
+          "swe": 0.6967691505992705
+        },
+        "ngram:tool_3>tool_3>tool_4": {
+          "computer_use": 0.0701058201058201,
+          "mcp": 0.20176991150442478,
+          "swe": 0.017022754907069653
+        },
+        "ngram:tool_3>tool_3>tool_5+": {
+          "computer_use": 0.016534391534391533,
+          "mcp": 0.030530973451327433,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_4": {
+          "computer_use": 0.18584656084656084,
+          "mcp": 0.48392330383480825,
+          "swe": 0.05930171964564877
+        },
+        "ngram:tool_3>tool_4>tool_1": {
+          "computer_use": 0.036375661375661374,
+          "mcp": 0.01784660766961652,
+          "swe": 0.009119332985930172
+        },
+        "ngram:tool_3>tool_4>tool_2": {
+          "computer_use": 0.04034391534391534,
+          "mcp": 0.027876106194690265,
+          "swe": 0.016988014590932778
+        },
+        "ngram:tool_3>tool_4>tool_3": {
+          "computer_use": 0.05092592592592592,
+          "mcp": 0.07890855457227139,
+          "swe": 0.006861212437033177
+        },
+        "ngram:tool_3>tool_4>tool_4": {
+          "computer_use": 0.0582010582010582,
+          "mcp": 0.20766961651917404,
+          "swe": 0.03852701059579642
+        },
+        "ngram:tool_3>tool_4>tool_5+": {
+          "computer_use": 0.02447089947089947,
+          "mcp": 0.14277286135693215,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+": {
+          "computer_use": 0.03505291005291005,
+          "mcp": 0.06755162241887906,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+>tool_5+": {
+          "computer_use": 0.011904761904761904,
+          "mcp": 0.03672566371681416,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_1": {
+          "computer_use": 0.09523809523809523,
+          "mcp": 0.04513274336283186,
+          "swe": 0.0324127149557061
+        },
+        "ngram:tool_4>tool_1>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "mcp": 0.011946902654867256,
+          "swe": 0.015355219732499566
+        },
+        "ngram:tool_4>tool_1>tool_2": {
+          "computer_use": 0.01984126984126984,
+          "mcp": 0.012684365781710914,
+          "swe": 0.009049852353656419
+        },
+        "ngram:tool_4>tool_1>tool_4": {
+          "computer_use": 0.017195767195767195,
+          "mcp": 0.011209439528023599,
+          "swe": 0.012089630015633143
+        },
+        "ngram:tool_4>tool_2": {
+          "computer_use": 0.09523809523809523,
+          "mcp": 0.06858407079646017,
+          "swe": 0.0665450755601876
+        },
+        "ngram:tool_4>tool_2>tool_2": {
+          "computer_use": 0.04828042328042328,
+          "mcp": 0.030678466076696165,
+          "swe": 0.042001042209484106
+        },
+        "ngram:tool_4>tool_2>tool_3": {
+          "computer_use": 0.025793650793650792,
+          "mcp": 0.012389380530973451,
+          "swe": 0.02610734757686295
+        },
+        "ngram:tool_4>tool_2>tool_4": {
+          "computer_use": 0.021164021164021163,
+          "mcp": 0.012979351032448377,
+          "swe": 0.017700191071738754
+        },
+        "ngram:tool_4>tool_3": {
+          "computer_use": 0.09986772486772487,
+          "mcp": 0.11342182890855457,
+          "swe": 0.03470557582073997
+        },
+        "ngram:tool_4>tool_3>tool_2": {
+          "computer_use": 0.018518518518518517,
+          "mcp": 0.007374631268436578,
+          "swe": 0.01730067743616467
+        },
+        "ngram:tool_4>tool_3>tool_3": {
+          "computer_use": 0.03968253968253968,
+          "mcp": 0.06533923303834809,
+          "swe": 0.013583463609518847
+        },
+        "ngram:tool_4>tool_3>tool_4": {
+          "computer_use": 0.032407407407407406,
+          "mcp": 0.026253687315634218,
+          "swe": 0.002466562445718256
+        },
+        "ngram:tool_4>tool_4": {
+          "computer_use": 0.10185185185185185,
+          "mcp": 0.25265486725663716,
+          "swe": 0.06595449018586069
+        },
+        "ngram:tool_4>tool_4>tool_1": {
+          "computer_use": 0.022486772486772486,
+          "mcp": 0.012536873156342183,
+          "swe": 0.01961090845926698
+        },
+        "ngram:tool_4>tool_4>tool_2": {
+          "computer_use": 0.027116402116402115,
+          "mcp": 0.01887905604719764,
+          "swe": 0.043963870071217645
+        },
+        "ngram:tool_4>tool_4>tool_3": {
+          "computer_use": 0.037698412698412696,
+          "mcp": 0.03893805309734513,
+          "swe": 0.008997741879451102
+        },
+        "ngram:tool_4>tool_4>tool_4": {
+          "computer_use": 0.04563492063492063,
+          "mcp": 0.18259587020648968,
+          "swe": 0.04160152857391002
+        },
+        "ngram:tool_4>tool_4>tool_5+": {
+          "computer_use": 0.021164021164021163,
+          "mcp": 0.0952802359882006,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+": {
+          "computer_use": 0.05489417989417989,
+          "mcp": 0.25442477876106195,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_2": {
+          "computer_use": 0.01455026455026455,
+          "mcp": 0.015781710914454277,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "mcp": 0.034513274336283185,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_5+": {
+          "computer_use": 0.01455026455026455,
+          "mcp": 0.1789085545722714,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "mcp": 0.027728613569321534,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2": {
+          "computer_use": 0.037698412698412696,
+          "mcp": 0.05486725663716814,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_2": {
+          "computer_use": 0.017195767195767195,
+          "mcp": 0.02064896755162242,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_5+": {
+          "computer_use": 0.010582010582010581,
+          "mcp": 0.02064896755162242,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3": {
+          "computer_use": 0.02976190476190476,
+          "mcp": 0.06032448377581121,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3>tool_3": {
+          "computer_use": 0.01521164021164021,
+          "mcp": 0.025221238938053097,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4": {
+          "computer_use": 0.025793650793650792,
+          "mcp": 0.06858407079646017,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "mcp": 0.02831858407079646,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+": {
+          "computer_use": 0.04563492063492063,
+          "mcp": 0.22654867256637168,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_1": {
+          "computer_use": 0.017195767195767195,
+          "mcp": 0.014011799410029498,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_3": {
+          "computer_use": 0.010582010582010581,
+          "mcp": 0.03185840707964602,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_5+": {
+          "computer_use": 0.02513227513227513,
+          "mcp": 0.18230088495575222,
+          "swe": 0.0
+        }
+      },
+      "names": [
+        "ngram:tool_1>tool_1",
+        "ngram:tool_1>tool_2",
+        "ngram:tool_1>tool_3",
+        "ngram:tool_1>tool_4",
+        "ngram:tool_1>tool_5+",
+        "ngram:tool_2>tool_1",
+        "ngram:tool_2>tool_2",
+        "ngram:tool_2>tool_3",
+        "ngram:tool_2>tool_4",
+        "ngram:tool_2>tool_5+",
+        "ngram:tool_3>tool_1",
+        "ngram:tool_3>tool_2",
+        "ngram:tool_3>tool_3",
+        "ngram:tool_3>tool_4",
+        "ngram:tool_3>tool_5+",
+        "ngram:tool_4>tool_1",
+        "ngram:tool_4>tool_2",
+        "ngram:tool_4>tool_3",
+        "ngram:tool_4>tool_4",
+        "ngram:tool_4>tool_5+",
+        "ngram:tool_5+>tool_1",
+        "ngram:tool_5+>tool_2",
+        "ngram:tool_5+>tool_3",
+        "ngram:tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+",
+        "ngram:tool_1>tool_1>tool_1",
+        "ngram:tool_1>tool_1>tool_2",
+        "ngram:tool_1>tool_1>tool_3",
+        "ngram:tool_1>tool_1>tool_4",
+        "ngram:tool_1>tool_2>tool_1",
+        "ngram:tool_1>tool_2>tool_2",
+        "ngram:tool_1>tool_2>tool_3",
+        "ngram:tool_1>tool_2>tool_4",
+        "ngram:tool_1>tool_3>tool_1",
+        "ngram:tool_1>tool_3>tool_2",
+        "ngram:tool_1>tool_3>tool_3",
+        "ngram:tool_1>tool_3>tool_4",
+        "ngram:tool_1>tool_4>tool_1",
+        "ngram:tool_1>tool_4>tool_2",
+        "ngram:tool_1>tool_4>tool_4",
+        "ngram:tool_1>tool_5+>tool_5+",
+        "ngram:tool_2>tool_1>tool_1",
+        "ngram:tool_2>tool_1>tool_2",
+        "ngram:tool_2>tool_1>tool_3",
+        "ngram:tool_2>tool_2>tool_1",
+        "ngram:tool_2>tool_2>tool_2",
+        "ngram:tool_2>tool_2>tool_3",
+        "ngram:tool_2>tool_2>tool_4",
+        "ngram:tool_2>tool_2>tool_5+",
+        "ngram:tool_2>tool_3>tool_1",
+        "ngram:tool_2>tool_3>tool_2",
+        "ngram:tool_2>tool_3>tool_3",
+        "ngram:tool_2>tool_3>tool_4",
+        "ngram:tool_2>tool_4>tool_2",
+        "ngram:tool_2>tool_4>tool_3",
+        "ngram:tool_2>tool_4>tool_4",
+        "ngram:tool_2>tool_5+>tool_2",
+        "ngram:tool_2>tool_5+>tool_5+",
+        "ngram:tool_3>tool_1>tool_1",
+        "ngram:tool_3>tool_1>tool_2",
+        "ngram:tool_3>tool_1>tool_3",
+        "ngram:tool_3>tool_1>tool_4",
+        "ngram:tool_3>tool_2>tool_1",
+        "ngram:tool_3>tool_2>tool_2",
+        "ngram:tool_3>tool_2>tool_3",
+        "ngram:tool_3>tool_2>tool_4",
+        "ngram:tool_3>tool_3>tool_1",
+        "ngram:tool_3>tool_3>tool_2",
+        "ngram:tool_3>tool_3>tool_3",
+        "ngram:tool_3>tool_3>tool_4",
+        "ngram:tool_3>tool_3>tool_5+",
+        "ngram:tool_3>tool_4>tool_1",
+        "ngram:tool_3>tool_4>tool_2",
+        "ngram:tool_3>tool_4>tool_3",
+        "ngram:tool_3>tool_4>tool_4",
+        "ngram:tool_3>tool_4>tool_5+",
+        "ngram:tool_3>tool_5+>tool_5+",
+        "ngram:tool_4>tool_1>tool_1",
+        "ngram:tool_4>tool_1>tool_2",
+        "ngram:tool_4>tool_1>tool_4",
+        "ngram:tool_4>tool_2>tool_2",
+        "ngram:tool_4>tool_2>tool_3",
+        "ngram:tool_4>tool_2>tool_4",
+        "ngram:tool_4>tool_3>tool_2",
+        "ngram:tool_4>tool_3>tool_3",
+        "ngram:tool_4>tool_3>tool_4",
+        "ngram:tool_4>tool_4>tool_1",
+        "ngram:tool_4>tool_4>tool_2",
+        "ngram:tool_4>tool_4>tool_3",
+        "ngram:tool_4>tool_4>tool_4",
+        "ngram:tool_4>tool_4>tool_5+",
+        "ngram:tool_4>tool_5+>tool_2",
+        "ngram:tool_4>tool_5+>tool_4",
+        "ngram:tool_4>tool_5+>tool_5+",
+        "ngram:tool_5+>tool_2>tool_2",
+        "ngram:tool_5+>tool_2>tool_5+",
+        "ngram:tool_5+>tool_3>tool_3",
+        "ngram:tool_5+>tool_4>tool_4",
+        "ngram:tool_5+>tool_5+>tool_1",
+        "ngram:tool_5+>tool_5+>tool_3",
+        "ngram:tool_5+>tool_5+>tool_5+"
+      ],
+      "size": 101,
+      "size_by_order": {
+        "2": 25,
+        "3": 76
+      },
+      "source_families": [
+        "computer_use",
+        "mcp",
+        "swe"
+      ],
+      "source_fit_runs": {
+        "computer_use": 1512,
+        "mcp": 6780,
+        "swe": 57570
+      }
+    },
+    "mcp": {
+      "document_frequency": {
+        "ngram:tool_1>tool_1": {
+          "computer_use": 0.4861111111111111,
+          "general_assistant": 0.28578725577831693,
+          "swe": 0.3068785825951016
+        },
+        "ngram:tool_1>tool_1>tool_1": {
+          "computer_use": 0.3326719576719577,
+          "general_assistant": 0.1644745243263951,
+          "swe": 0.2737015806843842
+        },
+        "ngram:tool_1>tool_1>tool_2": {
+          "computer_use": 0.2976190476190476,
+          "general_assistant": 0.211084152726344,
+          "swe": 0.25852006253256904
+        },
+        "ngram:tool_1>tool_1>tool_3": {
+          "computer_use": 0.10714285714285714,
+          "general_assistant": 0.03166900778955434,
+          "swe": 0.08596491228070176
+        },
+        "ngram:tool_1>tool_1>tool_4": {
+          "computer_use": 0.05026455026455026,
+          "general_assistant": 0.012514365981356149,
+          "swe": 0.010144172311968038
+        },
+        "ngram:tool_1>tool_1>tool_5+": {
+          "computer_use": 0.017857142857142856,
+          "general_assistant": 0.019920827480526114,
+          "swe": 0.0
+        },
+        "ngram:tool_1>tool_2": {
+          "computer_use": 0.8108465608465608,
+          "general_assistant": 0.9736942919167412,
+          "swe": 0.9709918360257078
+        },
+        "ngram:tool_1>tool_2>tool_1": {
+          "computer_use": 0.2566137566137566,
+          "general_assistant": 0.06435959647554591,
+          "swe": 0.2904811533784957
+        },
+        "ngram:tool_1>tool_2>tool_2": {
+          "computer_use": 0.3492063492063492,
+          "general_assistant": 0.34286808836674754,
+          "swe": 0.7507729720340455
+        },
+        "ngram:tool_1>tool_2>tool_3": {
+          "computer_use": 0.3055555555555556,
+          "general_assistant": 0.5613587025922615,
+          "swe": 0.5097272885183255
+        },
+        "ngram:tool_1>tool_2>tool_4": {
+          "computer_use": 0.021825396825396824,
+          "general_assistant": 0.0012769761205465458,
+          "swe": 0.01367031439986104
+        },
+        "ngram:tool_1>tool_3": {
+          "computer_use": 0.21626984126984128,
+          "general_assistant": 0.06653045588047503,
+          "swe": 0.30887615077297204
+        },
+        "ngram:tool_1>tool_3>tool_1": {
+          "computer_use": 0.07936507936507936,
+          "general_assistant": 0.00753415911122462,
+          "swe": 0.08693764113253431
+        },
+        "ngram:tool_1>tool_3>tool_2": {
+          "computer_use": 0.036375661375661374,
+          "general_assistant": 0.002681649853147746,
+          "swe": 0.15395171096056975
+        },
+        "ngram:tool_1>tool_3>tool_3": {
+          "computer_use": 0.07407407407407407,
+          "general_assistant": 0.03013663644489848,
+          "swe": 0.17595970123328122
+        },
+        "ngram:tool_1>tool_3>tool_4": {
+          "computer_use": 0.028439153439153438,
+          "general_assistant": 0.024901034350657644,
+          "swe": 0.0065659197498697235
+        },
+        "ngram:tool_1>tool_4": {
+          "computer_use": 0.083994708994709,
+          "general_assistant": 0.028859660324351933,
+          "swe": 0.032013201320132016
+        },
+        "ngram:tool_1>tool_4>tool_2": {
+          "computer_use": 0.011243386243386243,
+          "general_assistant": 0.0012769761205465458,
+          "swe": 0.01222859128018065
+        },
+        "ngram:tool_1>tool_4>tool_4": {
+          "computer_use": 0.027116402116402115,
+          "general_assistant": 0.012514365981356149,
+          "swe": 0.01420878929998263
+        },
+        "ngram:tool_1>tool_5+": {
+          "computer_use": 0.042328042328042326,
+          "general_assistant": 0.05324990422679096,
+          "swe": 0.0
+        },
+        "ngram:tool_1>tool_5+>tool_5+": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.03945856212488826,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_1": {
+          "computer_use": 0.35648148148148145,
+          "general_assistant": 0.08836674754182097,
+          "swe": 0.5240576689247872
+        },
+        "ngram:tool_2>tool_1>tool_1": {
+          "computer_use": 0.19444444444444445,
+          "general_assistant": 0.046226535563784955,
+          "swe": 0.23903074517978112
+        },
+        "ngram:tool_2>tool_1>tool_2": {
+          "computer_use": 0.11574074074074074,
+          "general_assistant": 0.011620482696973567,
+          "swe": 0.3736842105263158
+        },
+        "ngram:tool_2>tool_1>tool_3": {
+          "computer_use": 0.09788359788359788,
+          "general_assistant": 0.029370450772570552,
+          "swe": 0.13678999478895257
+        },
+        "ngram:tool_2>tool_2": {
+          "computer_use": 0.4166666666666667,
+          "general_assistant": 0.39381943557655474,
+          "swe": 0.8702622893868334
+        },
+        "ngram:tool_2>tool_2>tool_1": {
+          "computer_use": 0.14616402116402116,
+          "general_assistant": 0.023368663006001787,
+          "swe": 0.3241792600312663
+        },
+        "ngram:tool_2>tool_2>tool_2": {
+          "computer_use": 0.24074074074074073,
+          "general_assistant": 0.2845102796577704,
+          "swe": 0.8143651207225986
+        },
+        "ngram:tool_2>tool_2>tool_3": {
+          "computer_use": 0.18716931216931218,
+          "general_assistant": 0.2693142638232665,
+          "swe": 0.7058016327948584
+        },
+        "ngram:tool_2>tool_2>tool_4": {
+          "computer_use": 0.03571428571428571,
+          "general_assistant": 0.027454986591750736,
+          "swe": 0.031109953100573216
+        },
+        "ngram:tool_2>tool_2>tool_5+": {
+          "computer_use": 0.01521164021164021,
+          "general_assistant": 0.029370450772570552,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_3": {
+          "computer_use": 0.460978835978836,
+          "general_assistant": 0.8256927595453964,
+          "swe": 0.7598923050199757
+        },
+        "ngram:tool_2>tool_3>tool_1": {
+          "computer_use": 0.08531746031746032,
+          "general_assistant": 0.021836291661345934,
+          "swe": 0.5512767066180302
+        },
+        "ngram:tool_2>tool_3>tool_2": {
+          "computer_use": 0.14351851851851852,
+          "general_assistant": 0.056570042140211975,
+          "swe": 0.6919402466562445
+        },
+        "ngram:tool_2>tool_3>tool_3": {
+          "computer_use": 0.1527777777777778,
+          "general_assistant": 0.29370450772570555,
+          "swe": 0.6742921660587111
+        },
+        "ngram:tool_2>tool_3>tool_4": {
+          "computer_use": 0.10052910052910052,
+          "general_assistant": 0.43072404546034987,
+          "swe": 0.04306062185165885
+        },
+        "ngram:tool_2>tool_4": {
+          "computer_use": 0.0958994708994709,
+          "general_assistant": 0.05580385646788405,
+          "swe": 0.05725204099357304
+        },
+        "ngram:tool_2>tool_4>tool_2": {
+          "computer_use": 0.03835978835978836,
+          "general_assistant": 0.004724811646022219,
+          "swe": 0.02192113948236929
+        },
+        "ngram:tool_2>tool_4>tool_3": {
+          "computer_use": 0.013227513227513227,
+          "general_assistant": 0.0017877665687651642,
+          "swe": 0.02014938335938857
+        },
+        "ngram:tool_2>tool_4>tool_4": {
+          "computer_use": 0.02976190476190476,
+          "general_assistant": 0.023368663006001787,
+          "swe": 0.02499565746048289
+        },
+        "ngram:tool_2>tool_5+": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.061039458562124886,
+          "swe": 0.0
+        },
+        "ngram:tool_2>tool_5+>tool_5+": {
+          "computer_use": 0.011243386243386243,
+          "general_assistant": 0.04494955944323841,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_1": {
+          "computer_use": 0.19973544973544974,
+          "general_assistant": 0.040224747797216194,
+          "swe": 0.6966128191766545
+        },
+        "ngram:tool_3>tool_1>tool_1": {
+          "computer_use": 0.10317460317460317,
+          "general_assistant": 0.01979312986847146,
+          "swe": 0.09327774882751433
+        },
+        "ngram:tool_3>tool_1>tool_2": {
+          "computer_use": 0.0582010582010582,
+          "general_assistant": 0.0034478355254756736,
+          "swe": 0.5374848011116902
+        },
+        "ngram:tool_3>tool_1>tool_3": {
+          "computer_use": 0.04365079365079365,
+          "general_assistant": 0.004214021197803601,
+          "swe": 0.19440680910196284
+        },
+        "ngram:tool_3>tool_1>tool_4": {
+          "computer_use": 0.021825396825396824,
+          "general_assistant": 0.012514365981356149,
+          "swe": 0.010873718950842453
+        },
+        "ngram:tool_3>tool_2": {
+          "computer_use": 0.2175925925925926,
+          "general_assistant": 0.08108798365470565,
+          "swe": 0.7675004342539518
+        },
+        "ngram:tool_3>tool_2>tool_1": {
+          "computer_use": 0.042328042328042326,
+          "general_assistant": 0.003320137913421019,
+          "swe": 0.17543859649122806
+        },
+        "ngram:tool_3>tool_2>tool_2": {
+          "computer_use": 0.10515873015873016,
+          "general_assistant": 0.039203166900778956,
+          "swe": 0.6896126454750738
+        },
+        "ngram:tool_3>tool_2>tool_3": {
+          "computer_use": 0.06481481481481481,
+          "general_assistant": 0.014940620610394586,
+          "swe": 0.6681257599444155
+        },
+        "ngram:tool_3>tool_2>tool_4": {
+          "computer_use": 0.03902116402116402,
+          "general_assistant": 0.022985570169837825,
+          "swe": 0.009727288518325517
+        },
+        "ngram:tool_3>tool_3": {
+          "computer_use": 0.22883597883597884,
+          "general_assistant": 0.351934618822628,
+          "swe": 0.7172311968038909
+        },
+        "ngram:tool_3>tool_3>tool_1": {
+          "computer_use": 0.06812169312169312,
+          "general_assistant": 0.011109692248754948,
+          "swe": 0.22009727288518324
+        },
+        "ngram:tool_3>tool_3>tool_2": {
+          "computer_use": 0.06084656084656084,
+          "general_assistant": 0.021325501213127315,
+          "swe": 0.674726420010422
+        },
+        "ngram:tool_3>tool_3>tool_3": {
+          "computer_use": 0.11574074074074074,
+          "general_assistant": 0.25041501723917764,
+          "swe": 0.6967691505992705
+        },
+        "ngram:tool_3>tool_3>tool_4": {
+          "computer_use": 0.0701058201058201,
+          "general_assistant": 0.23355893244796322,
+          "swe": 0.017022754907069653
+        },
+        "ngram:tool_3>tool_3>tool_5+": {
+          "computer_use": 0.016534391534391533,
+          "general_assistant": 0.03179670540160899,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_4": {
+          "computer_use": 0.18584656084656084,
+          "general_assistant": 0.6838207125526753,
+          "swe": 0.05930171964564877
+        },
+        "ngram:tool_3>tool_4>tool_1": {
+          "computer_use": 0.036375661375661374,
+          "general_assistant": 0.011748180309028222,
+          "swe": 0.009119332985930172
+        },
+        "ngram:tool_3>tool_4>tool_2": {
+          "computer_use": 0.04034391534391534,
+          "general_assistant": 0.015706806282722512,
+          "swe": 0.016988014590932778
+        },
+        "ngram:tool_3>tool_4>tool_3": {
+          "computer_use": 0.05092592592592592,
+          "general_assistant": 0.040097050185161534,
+          "swe": 0.006861212437033177
+        },
+        "ngram:tool_3>tool_4>tool_4": {
+          "computer_use": 0.0582010582010582,
+          "general_assistant": 0.22691865662112118,
+          "swe": 0.03852701059579642
+        },
+        "ngram:tool_3>tool_4>tool_5+": {
+          "computer_use": 0.02447089947089947,
+          "general_assistant": 0.3639381943557655,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+": {
+          "computer_use": 0.03505291005291005,
+          "general_assistant": 0.07508619588813689,
+          "swe": 0.0
+        },
+        "ngram:tool_3>tool_5+>tool_5+": {
+          "computer_use": 0.011904761904761904,
+          "general_assistant": 0.06065636572596093,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_1": {
+          "computer_use": 0.09523809523809523,
+          "general_assistant": 0.02260247733367386,
+          "swe": 0.0324127149557061
+        },
+        "ngram:tool_4>tool_1>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "general_assistant": 0.011365087472864258,
+          "swe": 0.015355219732499566
+        },
+        "ngram:tool_4>tool_1>tool_4": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.0025539522410930916,
+          "swe": 0.012089630015633143
+        },
+        "ngram:tool_4>tool_2": {
+          "computer_use": 0.09523809523809523,
+          "general_assistant": 0.032562891073936916,
+          "swe": 0.0665450755601876
+        },
+        "ngram:tool_4>tool_2>tool_2": {
+          "computer_use": 0.04828042328042328,
+          "general_assistant": 0.01672838717915975,
+          "swe": 0.042001042209484106
+        },
+        "ngram:tool_4>tool_2>tool_3": {
+          "computer_use": 0.025793650793650792,
+          "general_assistant": 0.0031924403013663645,
+          "swe": 0.02610734757686295
+        },
+        "ngram:tool_4>tool_2>tool_4": {
+          "computer_use": 0.021164021164021163,
+          "general_assistant": 0.003320137913421019,
+          "swe": 0.017700191071738754
+        },
+        "ngram:tool_4>tool_3": {
+          "computer_use": 0.09986772486772487,
+          "general_assistant": 0.0612948537862342,
+          "swe": 0.03470557582073997
+        },
+        "ngram:tool_4>tool_3>tool_2": {
+          "computer_use": 0.018518518518518517,
+          "general_assistant": 0.0019154641808198187,
+          "swe": 0.01730067743616467
+        },
+        "ngram:tool_4>tool_3>tool_3": {
+          "computer_use": 0.03968253968253968,
+          "general_assistant": 0.029115055548461242,
+          "swe": 0.013583463609518847
+        },
+        "ngram:tool_4>tool_3>tool_4": {
+          "computer_use": 0.032407407407407406,
+          "general_assistant": 0.012386668369301494,
+          "swe": 0.002466562445718256
+        },
+        "ngram:tool_4>tool_4": {
+          "computer_use": 0.10185185185185185,
+          "general_assistant": 0.2776146086068191,
+          "swe": 0.06595449018586069
+        },
+        "ngram:tool_4>tool_4>tool_1": {
+          "computer_use": 0.022486772486772486,
+          "general_assistant": 0.007278763887115311,
+          "swe": 0.01961090845926698
+        },
+        "ngram:tool_4>tool_4>tool_2": {
+          "computer_use": 0.027116402116402115,
+          "general_assistant": 0.010854297024645639,
+          "swe": 0.043963870071217645
+        },
+        "ngram:tool_4>tool_4>tool_3": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.018771548972034223,
+          "swe": 0.008997741879451102
+        },
+        "ngram:tool_4>tool_4>tool_4": {
+          "computer_use": 0.04563492063492063,
+          "general_assistant": 0.17660579747158728,
+          "swe": 0.04160152857391002
+        },
+        "ngram:tool_4>tool_4>tool_5+": {
+          "computer_use": 0.021164021164021163,
+          "general_assistant": 0.1799259353850083,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+": {
+          "computer_use": 0.05489417989417989,
+          "general_assistant": 0.5631464691610267,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "general_assistant": 0.03039203166900779,
+          "swe": 0.0
+        },
+        "ngram:tool_4>tool_5+>tool_5+": {
+          "computer_use": 0.01455026455026455,
+          "general_assistant": 0.4926573873068574,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "general_assistant": 0.06499808453581918,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_1>tool_1": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.020431617928744733,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.07125526752649726,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_2": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.031030519729281062,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_2>tool_5+": {
+          "computer_use": 0.010582010582010581,
+          "general_assistant": 0.025539522410930916,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3": {
+          "computer_use": 0.02976190476190476,
+          "general_assistant": 0.07598007917251948,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_3>tool_3": {
+          "computer_use": 0.01521164021164021,
+          "general_assistant": 0.02949814838462521,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4": {
+          "computer_use": 0.025793650793650792,
+          "general_assistant": 0.0781509385774486,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_4>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "general_assistant": 0.03243519346188226,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+": {
+          "computer_use": 0.04563492063492063,
+          "general_assistant": 0.5616140978163708,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_1": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.053888392287064234,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_3": {
+          "computer_use": 0.010582010582010581,
+          "general_assistant": 0.05631464691610267,
+          "swe": 0.0
+        },
+        "ngram:tool_5+>tool_5+>tool_5+": {
+          "computer_use": 0.02513227513227513,
+          "general_assistant": 0.49610522283233305,
+          "swe": 0.0
+        }
+      },
+      "names": [
+        "ngram:tool_1>tool_1",
+        "ngram:tool_1>tool_2",
+        "ngram:tool_1>tool_3",
+        "ngram:tool_1>tool_4",
+        "ngram:tool_1>tool_5+",
+        "ngram:tool_2>tool_1",
+        "ngram:tool_2>tool_2",
+        "ngram:tool_2>tool_3",
+        "ngram:tool_2>tool_4",
+        "ngram:tool_2>tool_5+",
+        "ngram:tool_3>tool_1",
+        "ngram:tool_3>tool_2",
+        "ngram:tool_3>tool_3",
+        "ngram:tool_3>tool_4",
+        "ngram:tool_3>tool_5+",
+        "ngram:tool_4>tool_1",
+        "ngram:tool_4>tool_2",
+        "ngram:tool_4>tool_3",
+        "ngram:tool_4>tool_4",
+        "ngram:tool_4>tool_5+",
+        "ngram:tool_5+>tool_1",
+        "ngram:tool_5+>tool_2",
+        "ngram:tool_5+>tool_3",
+        "ngram:tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+",
+        "ngram:tool_1>tool_1>tool_1",
+        "ngram:tool_1>tool_1>tool_2",
+        "ngram:tool_1>tool_1>tool_3",
+        "ngram:tool_1>tool_1>tool_4",
+        "ngram:tool_1>tool_1>tool_5+",
+        "ngram:tool_1>tool_2>tool_1",
+        "ngram:tool_1>tool_2>tool_2",
+        "ngram:tool_1>tool_2>tool_3",
+        "ngram:tool_1>tool_2>tool_4",
+        "ngram:tool_1>tool_3>tool_1",
+        "ngram:tool_1>tool_3>tool_2",
+        "ngram:tool_1>tool_3>tool_3",
+        "ngram:tool_1>tool_3>tool_4",
+        "ngram:tool_1>tool_4>tool_2",
+        "ngram:tool_1>tool_4>tool_4",
+        "ngram:tool_1>tool_5+>tool_5+",
+        "ngram:tool_2>tool_1>tool_1",
+        "ngram:tool_2>tool_1>tool_2",
+        "ngram:tool_2>tool_1>tool_3",
+        "ngram:tool_2>tool_2>tool_1",
+        "ngram:tool_2>tool_2>tool_2",
+        "ngram:tool_2>tool_2>tool_3",
+        "ngram:tool_2>tool_2>tool_4",
+        "ngram:tool_2>tool_2>tool_5+",
+        "ngram:tool_2>tool_3>tool_1",
+        "ngram:tool_2>tool_3>tool_2",
+        "ngram:tool_2>tool_3>tool_3",
+        "ngram:tool_2>tool_3>tool_4",
+        "ngram:tool_2>tool_4>tool_2",
+        "ngram:tool_2>tool_4>tool_3",
+        "ngram:tool_2>tool_4>tool_4",
+        "ngram:tool_2>tool_5+>tool_5+",
+        "ngram:tool_3>tool_1>tool_1",
+        "ngram:tool_3>tool_1>tool_2",
+        "ngram:tool_3>tool_1>tool_3",
+        "ngram:tool_3>tool_1>tool_4",
+        "ngram:tool_3>tool_2>tool_1",
+        "ngram:tool_3>tool_2>tool_2",
+        "ngram:tool_3>tool_2>tool_3",
+        "ngram:tool_3>tool_2>tool_4",
+        "ngram:tool_3>tool_3>tool_1",
+        "ngram:tool_3>tool_3>tool_2",
+        "ngram:tool_3>tool_3>tool_3",
+        "ngram:tool_3>tool_3>tool_4",
+        "ngram:tool_3>tool_3>tool_5+",
+        "ngram:tool_3>tool_4>tool_1",
+        "ngram:tool_3>tool_4>tool_2",
+        "ngram:tool_3>tool_4>tool_3",
+        "ngram:tool_3>tool_4>tool_4",
+        "ngram:tool_3>tool_4>tool_5+",
+        "ngram:tool_3>tool_5+>tool_5+",
+        "ngram:tool_4>tool_1>tool_1",
+        "ngram:tool_4>tool_1>tool_4",
+        "ngram:tool_4>tool_2>tool_2",
+        "ngram:tool_4>tool_2>tool_3",
+        "ngram:tool_4>tool_2>tool_4",
+        "ngram:tool_4>tool_3>tool_2",
+        "ngram:tool_4>tool_3>tool_3",
+        "ngram:tool_4>tool_3>tool_4",
+        "ngram:tool_4>tool_4>tool_1",
+        "ngram:tool_4>tool_4>tool_2",
+        "ngram:tool_4>tool_4>tool_3",
+        "ngram:tool_4>tool_4>tool_4",
+        "ngram:tool_4>tool_4>tool_5+",
+        "ngram:tool_4>tool_5+>tool_4",
+        "ngram:tool_4>tool_5+>tool_5+",
+        "ngram:tool_5+>tool_1>tool_1",
+        "ngram:tool_5+>tool_2>tool_2",
+        "ngram:tool_5+>tool_2>tool_5+",
+        "ngram:tool_5+>tool_3>tool_3",
+        "ngram:tool_5+>tool_4>tool_4",
+        "ngram:tool_5+>tool_5+>tool_1",
+        "ngram:tool_5+>tool_5+>tool_3",
+        "ngram:tool_5+>tool_5+>tool_5+"
+      ],
+      "size": 99,
+      "size_by_order": {
+        "2": 25,
+        "3": 74
+      },
+      "source_families": [
+        "computer_use",
+        "general_assistant",
+        "swe"
+      ],
+      "source_fit_runs": {
+        "computer_use": 1512,
+        "general_assistant": 7831,
+        "swe": 57570
+      }
+    },
+    "swe": {
+      "document_frequency": {
+        "ngram:tool_1>tool_1": {
+          "computer_use": 0.4861111111111111,
+          "general_assistant": 0.28578725577831693,
+          "mcp": 0.23731563421828908
+        },
+        "ngram:tool_1>tool_1>tool_1": {
+          "computer_use": 0.3326719576719577,
+          "general_assistant": 0.1644745243263951,
+          "mcp": 0.11740412979351032
+        },
+        "ngram:tool_1>tool_1>tool_2": {
+          "computer_use": 0.2976190476190476,
+          "general_assistant": 0.211084152726344,
+          "mcp": 0.14601769911504425
+        },
+        "ngram:tool_1>tool_1>tool_3": {
+          "computer_use": 0.10714285714285714,
+          "general_assistant": 0.03166900778955434,
+          "mcp": 0.04911504424778761
+        },
+        "ngram:tool_1>tool_1>tool_4": {
+          "computer_use": 0.05026455026455026,
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.01519174041297935
+        },
+        "ngram:tool_1>tool_1>tool_5+": {
+          "computer_use": 0.017857142857142856,
+          "general_assistant": 0.019920827480526114,
+          "mcp": 0.006194690265486726
+        },
+        "ngram:tool_1>tool_2": {
+          "computer_use": 0.8108465608465608,
+          "general_assistant": 0.9736942919167412,
+          "mcp": 0.9284660766961652
+        },
+        "ngram:tool_1>tool_2>tool_1": {
+          "computer_use": 0.2566137566137566,
+          "general_assistant": 0.06435959647554591,
+          "mcp": 0.11946902654867257
+        },
+        "ngram:tool_1>tool_2>tool_2": {
+          "computer_use": 0.3492063492063492,
+          "general_assistant": 0.34286808836674754,
+          "mcp": 0.25619469026548675
+        },
+        "ngram:tool_1>tool_2>tool_3": {
+          "computer_use": 0.3055555555555556,
+          "general_assistant": 0.5613587025922615,
+          "mcp": 0.5514749262536873
+        },
+        "ngram:tool_1>tool_3": {
+          "computer_use": 0.21626984126984128,
+          "general_assistant": 0.06653045588047503,
+          "mcp": 0.12404129793510324
+        },
+        "ngram:tool_1>tool_3>tool_1": {
+          "computer_use": 0.07936507936507936,
+          "general_assistant": 0.00753415911122462,
+          "mcp": 0.01902654867256637
+        },
+        "ngram:tool_1>tool_3>tool_3": {
+          "computer_use": 0.07407407407407407,
+          "general_assistant": 0.03013663644489848,
+          "mcp": 0.055162241887905604
+        },
+        "ngram:tool_1>tool_3>tool_4": {
+          "computer_use": 0.028439153439153438,
+          "general_assistant": 0.024901034350657644,
+          "mcp": 0.03510324483775811
+        },
+        "ngram:tool_1>tool_4": {
+          "computer_use": 0.083994708994709,
+          "general_assistant": 0.028859660324351933,
+          "mcp": 0.050442477876106194
+        },
+        "ngram:tool_1>tool_4>tool_1": {
+          "computer_use": 0.032407407407407406,
+          "general_assistant": 0.0030647426893117098,
+          "mcp": 0.012684365781710914
+        },
+        "ngram:tool_1>tool_4>tool_4": {
+          "computer_use": 0.027116402116402115,
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.01519174041297935
+        },
+        "ngram:tool_1>tool_4>tool_5+": {
+          "computer_use": 0.005952380952380952,
+          "general_assistant": 0.010854297024645639,
+          "mcp": 0.01047197640117994
+        },
+        "ngram:tool_1>tool_5+": {
+          "computer_use": 0.042328042328042326,
+          "general_assistant": 0.05324990422679096,
+          "mcp": 0.023008849557522124
+        },
+        "ngram:tool_1>tool_5+>tool_5+": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.03945856212488826,
+          "mcp": 0.011061946902654867
+        },
+        "ngram:tool_2>tool_1": {
+          "computer_use": 0.35648148148148145,
+          "general_assistant": 0.08836674754182097,
+          "mcp": 0.17669616519174042
+        },
+        "ngram:tool_2>tool_1>tool_1": {
+          "computer_use": 0.19444444444444445,
+          "general_assistant": 0.046226535563784955,
+          "mcp": 0.06710914454277286
+        },
+        "ngram:tool_2>tool_1>tool_2": {
+          "computer_use": 0.11574074074074074,
+          "general_assistant": 0.011620482696973567,
+          "mcp": 0.037020648967551625
+        },
+        "ngram:tool_2>tool_1>tool_3": {
+          "computer_use": 0.09788359788359788,
+          "general_assistant": 0.029370450772570552,
+          "mcp": 0.0640117994100295
+        },
+        "ngram:tool_2>tool_2": {
+          "computer_use": 0.4166666666666667,
+          "general_assistant": 0.39381943557655474,
+          "mcp": 0.3233038348082596
+        },
+        "ngram:tool_2>tool_2>tool_1": {
+          "computer_use": 0.14616402116402116,
+          "general_assistant": 0.023368663006001787,
+          "mcp": 0.04896755162241888
+        },
+        "ngram:tool_2>tool_2>tool_2": {
+          "computer_use": 0.24074074074074073,
+          "general_assistant": 0.2845102796577704,
+          "mcp": 0.1980825958702065
+        },
+        "ngram:tool_2>tool_2>tool_3": {
+          "computer_use": 0.18716931216931218,
+          "general_assistant": 0.2693142638232665,
+          "mcp": 0.21047197640117993
+        },
+        "ngram:tool_2>tool_2>tool_4": {
+          "computer_use": 0.03571428571428571,
+          "general_assistant": 0.027454986591750736,
+          "mcp": 0.037020648967551625
+        },
+        "ngram:tool_2>tool_2>tool_5+": {
+          "computer_use": 0.01521164021164021,
+          "general_assistant": 0.029370450772570552,
+          "mcp": 0.02271386430678466
+        },
+        "ngram:tool_2>tool_3": {
+          "computer_use": 0.460978835978836,
+          "general_assistant": 0.8256927595453964,
+          "mcp": 0.7351032448377581
+        },
+        "ngram:tool_2>tool_3>tool_1": {
+          "computer_use": 0.08531746031746032,
+          "general_assistant": 0.021836291661345934,
+          "mcp": 0.04542772861356932
+        },
+        "ngram:tool_2>tool_3>tool_2": {
+          "computer_use": 0.14351851851851852,
+          "general_assistant": 0.056570042140211975,
+          "mcp": 0.10250737463126844
+        },
+        "ngram:tool_2>tool_3>tool_3": {
+          "computer_use": 0.1527777777777778,
+          "general_assistant": 0.29370450772570555,
+          "mcp": 0.31150442477876106
+        },
+        "ngram:tool_2>tool_3>tool_4": {
+          "computer_use": 0.10052910052910052,
+          "general_assistant": 0.43072404546034987,
+          "mcp": 0.2597345132743363
+        },
+        "ngram:tool_2>tool_4": {
+          "computer_use": 0.0958994708994709,
+          "general_assistant": 0.05580385646788405,
+          "mcp": 0.08023598820058997
+        },
+        "ngram:tool_2>tool_4>tool_2": {
+          "computer_use": 0.03835978835978836,
+          "general_assistant": 0.004724811646022219,
+          "mcp": 0.02182890855457227
+        },
+        "ngram:tool_2>tool_4>tool_4": {
+          "computer_use": 0.02976190476190476,
+          "general_assistant": 0.023368663006001787,
+          "mcp": 0.029056047197640118
+        },
+        "ngram:tool_2>tool_4>tool_5+": {
+          "computer_use": 0.007275132275132275,
+          "general_assistant": 0.023240965393947134,
+          "mcp": 0.01607669616519174
+        },
+        "ngram:tool_2>tool_5+": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.061039458562124886,
+          "mcp": 0.05103244837758112
+        },
+        "ngram:tool_2>tool_5+>tool_2": {
+          "computer_use": 0.011904761904761904,
+          "general_assistant": 0.007023368663006002,
+          "mcp": 0.01799410029498525
+        },
+        "ngram:tool_2>tool_5+>tool_5+": {
+          "computer_use": 0.011243386243386243,
+          "general_assistant": 0.04494955944323841,
+          "mcp": 0.02831858407079646
+        },
+        "ngram:tool_3>tool_1": {
+          "computer_use": 0.19973544973544974,
+          "general_assistant": 0.040224747797216194,
+          "mcp": 0.09026548672566372
+        },
+        "ngram:tool_3>tool_1>tool_1": {
+          "computer_use": 0.10317460317460317,
+          "general_assistant": 0.01979312986847146,
+          "mcp": 0.029793510324483775
+        },
+        "ngram:tool_3>tool_1>tool_2": {
+          "computer_use": 0.0582010582010582,
+          "general_assistant": 0.0034478355254756736,
+          "mcp": 0.014601769911504425
+        },
+        "ngram:tool_3>tool_1>tool_3": {
+          "computer_use": 0.04365079365079365,
+          "general_assistant": 0.004214021197803601,
+          "mcp": 0.017404129793510324
+        },
+        "ngram:tool_3>tool_1>tool_4": {
+          "computer_use": 0.021825396825396824,
+          "general_assistant": 0.012514365981356149,
+          "mcp": 0.02448377581120944
+        },
+        "ngram:tool_3>tool_2": {
+          "computer_use": 0.2175925925925926,
+          "general_assistant": 0.08108798365470565,
+          "mcp": 0.17418879056047198
+        },
+        "ngram:tool_3>tool_2>tool_1": {
+          "computer_use": 0.042328042328042326,
+          "general_assistant": 0.003320137913421019,
+          "mcp": 0.01710914454277286
+        },
+        "ngram:tool_3>tool_2>tool_2": {
+          "computer_use": 0.10515873015873016,
+          "general_assistant": 0.039203166900778956,
+          "mcp": 0.0887905604719764
+        },
+        "ngram:tool_3>tool_2>tool_3": {
+          "computer_use": 0.06481481481481481,
+          "general_assistant": 0.014940620610394586,
+          "mcp": 0.06091445427728614
+        },
+        "ngram:tool_3>tool_2>tool_4": {
+          "computer_use": 0.03902116402116402,
+          "general_assistant": 0.022985570169837825,
+          "mcp": 0.029056047197640118
+        },
+        "ngram:tool_3>tool_3": {
+          "computer_use": 0.22883597883597884,
+          "general_assistant": 0.351934618822628,
+          "mcp": 0.39557522123893807
+        },
+        "ngram:tool_3>tool_3>tool_1": {
+          "computer_use": 0.06812169312169312,
+          "general_assistant": 0.011109692248754948,
+          "mcp": 0.030678466076696165
+        },
+        "ngram:tool_3>tool_3>tool_2": {
+          "computer_use": 0.06084656084656084,
+          "general_assistant": 0.021325501213127315,
+          "mcp": 0.07684365781710914
+        },
+        "ngram:tool_3>tool_3>tool_3": {
+          "computer_use": 0.11574074074074074,
+          "general_assistant": 0.25041501723917764,
+          "mcp": 0.3042772861356932
+        },
+        "ngram:tool_3>tool_3>tool_4": {
+          "computer_use": 0.0701058201058201,
+          "general_assistant": 0.23355893244796322,
+          "mcp": 0.20176991150442478
+        },
+        "ngram:tool_3>tool_3>tool_5+": {
+          "computer_use": 0.016534391534391533,
+          "general_assistant": 0.03179670540160899,
+          "mcp": 0.030530973451327433
+        },
+        "ngram:tool_3>tool_4": {
+          "computer_use": 0.18584656084656084,
+          "general_assistant": 0.6838207125526753,
+          "mcp": 0.48392330383480825
+        },
+        "ngram:tool_3>tool_4>tool_1": {
+          "computer_use": 0.036375661375661374,
+          "general_assistant": 0.011748180309028222,
+          "mcp": 0.01784660766961652
+        },
+        "ngram:tool_3>tool_4>tool_2": {
+          "computer_use": 0.04034391534391534,
+          "general_assistant": 0.015706806282722512,
+          "mcp": 0.027876106194690265
+        },
+        "ngram:tool_3>tool_4>tool_3": {
+          "computer_use": 0.05092592592592592,
+          "general_assistant": 0.040097050185161534,
+          "mcp": 0.07890855457227139
+        },
+        "ngram:tool_3>tool_4>tool_4": {
+          "computer_use": 0.0582010582010582,
+          "general_assistant": 0.22691865662112118,
+          "mcp": 0.20766961651917404
+        },
+        "ngram:tool_3>tool_4>tool_5+": {
+          "computer_use": 0.02447089947089947,
+          "general_assistant": 0.3639381943557655,
+          "mcp": 0.14277286135693215
+        },
+        "ngram:tool_3>tool_5+": {
+          "computer_use": 0.03505291005291005,
+          "general_assistant": 0.07508619588813689,
+          "mcp": 0.06755162241887906
+        },
+        "ngram:tool_3>tool_5+>tool_5+": {
+          "computer_use": 0.011904761904761904,
+          "general_assistant": 0.06065636572596093,
+          "mcp": 0.03672566371681416
+        },
+        "ngram:tool_4>tool_1": {
+          "computer_use": 0.09523809523809523,
+          "general_assistant": 0.02260247733367386,
+          "mcp": 0.04513274336283186
+        },
+        "ngram:tool_4>tool_1>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "general_assistant": 0.011365087472864258,
+          "mcp": 0.011946902654867256
+        },
+        "ngram:tool_4>tool_1>tool_2": {
+          "computer_use": 0.01984126984126984,
+          "general_assistant": 0.0015323713446558549,
+          "mcp": 0.012684365781710914
+        },
+        "ngram:tool_4>tool_1>tool_4": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.0025539522410930916,
+          "mcp": 0.011209439528023599
+        },
+        "ngram:tool_4>tool_2": {
+          "computer_use": 0.09523809523809523,
+          "general_assistant": 0.032562891073936916,
+          "mcp": 0.06858407079646017
+        },
+        "ngram:tool_4>tool_2>tool_2": {
+          "computer_use": 0.04828042328042328,
+          "general_assistant": 0.01672838717915975,
+          "mcp": 0.030678466076696165
+        },
+        "ngram:tool_4>tool_2>tool_3": {
+          "computer_use": 0.025793650793650792,
+          "general_assistant": 0.0031924403013663645,
+          "mcp": 0.012389380530973451
+        },
+        "ngram:tool_4>tool_2>tool_4": {
+          "computer_use": 0.021164021164021163,
+          "general_assistant": 0.003320137913421019,
+          "mcp": 0.012979351032448377
+        },
+        "ngram:tool_4>tool_3": {
+          "computer_use": 0.09986772486772487,
+          "general_assistant": 0.0612948537862342,
+          "mcp": 0.11342182890855457
+        },
+        "ngram:tool_4>tool_3>tool_3": {
+          "computer_use": 0.03968253968253968,
+          "general_assistant": 0.029115055548461242,
+          "mcp": 0.06533923303834809
+        },
+        "ngram:tool_4>tool_3>tool_4": {
+          "computer_use": 0.032407407407407406,
+          "general_assistant": 0.012386668369301494,
+          "mcp": 0.026253687315634218
+        },
+        "ngram:tool_4>tool_3>tool_5+": {
+          "computer_use": 0.009259259259259259,
+          "general_assistant": 0.017111480015323713,
+          "mcp": 0.019174041297935103
+        },
+        "ngram:tool_4>tool_4": {
+          "computer_use": 0.10185185185185185,
+          "general_assistant": 0.2776146086068191,
+          "mcp": 0.25265486725663716
+        },
+        "ngram:tool_4>tool_4>tool_1": {
+          "computer_use": 0.022486772486772486,
+          "general_assistant": 0.007278763887115311,
+          "mcp": 0.012536873156342183
+        },
+        "ngram:tool_4>tool_4>tool_2": {
+          "computer_use": 0.027116402116402115,
+          "general_assistant": 0.010854297024645639,
+          "mcp": 0.01887905604719764
+        },
+        "ngram:tool_4>tool_4>tool_3": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.018771548972034223,
+          "mcp": 0.03893805309734513
+        },
+        "ngram:tool_4>tool_4>tool_4": {
+          "computer_use": 0.04563492063492063,
+          "general_assistant": 0.17660579747158728,
+          "mcp": 0.18259587020648968
+        },
+        "ngram:tool_4>tool_4>tool_5+": {
+          "computer_use": 0.021164021164021163,
+          "general_assistant": 0.1799259353850083,
+          "mcp": 0.0952802359882006
+        },
+        "ngram:tool_4>tool_5+": {
+          "computer_use": 0.05489417989417989,
+          "general_assistant": 0.5631464691610267,
+          "mcp": 0.25442477876106195
+        },
+        "ngram:tool_4>tool_5+>tool_2": {
+          "computer_use": 0.01455026455026455,
+          "general_assistant": 0.008172647171497892,
+          "mcp": 0.015781710914454277
+        },
+        "ngram:tool_4>tool_5+>tool_3": {
+          "computer_use": 0.007936507936507936,
+          "general_assistant": 0.01340824926573873,
+          "mcp": 0.01976401179941003
+        },
+        "ngram:tool_4>tool_5+>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "general_assistant": 0.03039203166900779,
+          "mcp": 0.034513274336283185
+        },
+        "ngram:tool_4>tool_5+>tool_5+": {
+          "computer_use": 0.01455026455026455,
+          "general_assistant": 0.4926573873068574,
+          "mcp": 0.1789085545722714
+        },
+        "ngram:tool_5+>tool_1": {
+          "computer_use": 0.04431216931216931,
+          "general_assistant": 0.06499808453581918,
+          "mcp": 0.027728613569321534
+        },
+        "ngram:tool_5+>tool_1>tool_1": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.020431617928744733,
+          "mcp": 0.006932153392330383
+        },
+        "ngram:tool_5+>tool_2": {
+          "computer_use": 0.037698412698412696,
+          "general_assistant": 0.07125526752649726,
+          "mcp": 0.05486725663716814
+        },
+        "ngram:tool_5+>tool_2>tool_2": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.031030519729281062,
+          "mcp": 0.02064896755162242
+        },
+        "ngram:tool_5+>tool_2>tool_5+": {
+          "computer_use": 0.010582010582010581,
+          "general_assistant": 0.025539522410930916,
+          "mcp": 0.02064896755162242
+        },
+        "ngram:tool_5+>tool_3": {
+          "computer_use": 0.02976190476190476,
+          "general_assistant": 0.07598007917251948,
+          "mcp": 0.06032448377581121
+        },
+        "ngram:tool_5+>tool_3>tool_3": {
+          "computer_use": 0.01521164021164021,
+          "general_assistant": 0.02949814838462521,
+          "mcp": 0.025221238938053097
+        },
+        "ngram:tool_5+>tool_3>tool_5+": {
+          "computer_use": 0.007275132275132275,
+          "general_assistant": 0.02949814838462521,
+          "mcp": 0.025073746312684365
+        },
+        "ngram:tool_5+>tool_4": {
+          "computer_use": 0.025793650793650792,
+          "general_assistant": 0.0781509385774486,
+          "mcp": 0.06858407079646017
+        },
+        "ngram:tool_5+>tool_4>tool_4": {
+          "computer_use": 0.012566137566137565,
+          "general_assistant": 0.03243519346188226,
+          "mcp": 0.02831858407079646
+        },
+        "ngram:tool_5+>tool_4>tool_5+": {
+          "computer_use": 0.005291005291005291,
+          "general_assistant": 0.03728770271995914,
+          "mcp": 0.03377581120943953
+        },
+        "ngram:tool_5+>tool_5+": {
+          "computer_use": 0.04563492063492063,
+          "general_assistant": 0.5616140978163708,
+          "mcp": 0.22654867256637168
+        },
+        "ngram:tool_5+>tool_5+>tool_1": {
+          "computer_use": 0.017195767195767195,
+          "general_assistant": 0.053888392287064234,
+          "mcp": 0.014011799410029498
+        },
+        "ngram:tool_5+>tool_5+>tool_2": {
+          "computer_use": 0.009259259259259259,
+          "general_assistant": 0.058740901545141104,
+          "mcp": 0.024926253687315634
+        },
+        "ngram:tool_5+>tool_5+>tool_3": {
+          "computer_use": 0.010582010582010581,
+          "general_assistant": 0.05631464691610267,
+          "mcp": 0.03185840707964602
+        },
+        "ngram:tool_5+>tool_5+>tool_4": {
+          "computer_use": 0.008597883597883597,
+          "general_assistant": 0.048908185416932703,
+          "mcp": 0.03392330383480826
+        },
+        "ngram:tool_5+>tool_5+>tool_5+": {
+          "computer_use": 0.02513227513227513,
+          "general_assistant": 0.49610522283233305,
+          "mcp": 0.18230088495575222
+        }
+      },
+      "names": [
+        "ngram:tool_1>tool_1",
+        "ngram:tool_1>tool_2",
+        "ngram:tool_1>tool_3",
+        "ngram:tool_1>tool_4",
+        "ngram:tool_1>tool_5+",
+        "ngram:tool_2>tool_1",
+        "ngram:tool_2>tool_2",
+        "ngram:tool_2>tool_3",
+        "ngram:tool_2>tool_4",
+        "ngram:tool_2>tool_5+",
+        "ngram:tool_3>tool_1",
+        "ngram:tool_3>tool_2",
+        "ngram:tool_3>tool_3",
+        "ngram:tool_3>tool_4",
+        "ngram:tool_3>tool_5+",
+        "ngram:tool_4>tool_1",
+        "ngram:tool_4>tool_2",
+        "ngram:tool_4>tool_3",
+        "ngram:tool_4>tool_4",
+        "ngram:tool_4>tool_5+",
+        "ngram:tool_5+>tool_1",
+        "ngram:tool_5+>tool_2",
+        "ngram:tool_5+>tool_3",
+        "ngram:tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+",
+        "ngram:tool_1>tool_1>tool_1",
+        "ngram:tool_1>tool_1>tool_2",
+        "ngram:tool_1>tool_1>tool_3",
+        "ngram:tool_1>tool_1>tool_4",
+        "ngram:tool_1>tool_1>tool_5+",
+        "ngram:tool_1>tool_2>tool_1",
+        "ngram:tool_1>tool_2>tool_2",
+        "ngram:tool_1>tool_2>tool_3",
+        "ngram:tool_1>tool_3>tool_1",
+        "ngram:tool_1>tool_3>tool_3",
+        "ngram:tool_1>tool_3>tool_4",
+        "ngram:tool_1>tool_4>tool_1",
+        "ngram:tool_1>tool_4>tool_4",
+        "ngram:tool_1>tool_4>tool_5+",
+        "ngram:tool_1>tool_5+>tool_5+",
+        "ngram:tool_2>tool_1>tool_1",
+        "ngram:tool_2>tool_1>tool_2",
+        "ngram:tool_2>tool_1>tool_3",
+        "ngram:tool_2>tool_2>tool_1",
+        "ngram:tool_2>tool_2>tool_2",
+        "ngram:tool_2>tool_2>tool_3",
+        "ngram:tool_2>tool_2>tool_4",
+        "ngram:tool_2>tool_2>tool_5+",
+        "ngram:tool_2>tool_3>tool_1",
+        "ngram:tool_2>tool_3>tool_2",
+        "ngram:tool_2>tool_3>tool_3",
+        "ngram:tool_2>tool_3>tool_4",
+        "ngram:tool_2>tool_4>tool_2",
+        "ngram:tool_2>tool_4>tool_4",
+        "ngram:tool_2>tool_4>tool_5+",
+        "ngram:tool_2>tool_5+>tool_2",
+        "ngram:tool_2>tool_5+>tool_5+",
+        "ngram:tool_3>tool_1>tool_1",
+        "ngram:tool_3>tool_1>tool_2",
+        "ngram:tool_3>tool_1>tool_3",
+        "ngram:tool_3>tool_1>tool_4",
+        "ngram:tool_3>tool_2>tool_1",
+        "ngram:tool_3>tool_2>tool_2",
+        "ngram:tool_3>tool_2>tool_3",
+        "ngram:tool_3>tool_2>tool_4",
+        "ngram:tool_3>tool_3>tool_1",
+        "ngram:tool_3>tool_3>tool_2",
+        "ngram:tool_3>tool_3>tool_3",
+        "ngram:tool_3>tool_3>tool_4",
+        "ngram:tool_3>tool_3>tool_5+",
+        "ngram:tool_3>tool_4>tool_1",
+        "ngram:tool_3>tool_4>tool_2",
+        "ngram:tool_3>tool_4>tool_3",
+        "ngram:tool_3>tool_4>tool_4",
+        "ngram:tool_3>tool_4>tool_5+",
+        "ngram:tool_3>tool_5+>tool_5+",
+        "ngram:tool_4>tool_1>tool_1",
+        "ngram:tool_4>tool_1>tool_2",
+        "ngram:tool_4>tool_1>tool_4",
+        "ngram:tool_4>tool_2>tool_2",
+        "ngram:tool_4>tool_2>tool_3",
+        "ngram:tool_4>tool_2>tool_4",
+        "ngram:tool_4>tool_3>tool_3",
+        "ngram:tool_4>tool_3>tool_4",
+        "ngram:tool_4>tool_3>tool_5+",
+        "ngram:tool_4>tool_4>tool_1",
+        "ngram:tool_4>tool_4>tool_2",
+        "ngram:tool_4>tool_4>tool_3",
+        "ngram:tool_4>tool_4>tool_4",
+        "ngram:tool_4>tool_4>tool_5+",
+        "ngram:tool_4>tool_5+>tool_2",
+        "ngram:tool_4>tool_5+>tool_3",
+        "ngram:tool_4>tool_5+>tool_4",
+        "ngram:tool_4>tool_5+>tool_5+",
+        "ngram:tool_5+>tool_1>tool_1",
+        "ngram:tool_5+>tool_2>tool_2",
+        "ngram:tool_5+>tool_2>tool_5+",
+        "ngram:tool_5+>tool_3>tool_3",
+        "ngram:tool_5+>tool_3>tool_5+",
+        "ngram:tool_5+>tool_4>tool_4",
+        "ngram:tool_5+>tool_4>tool_5+",
+        "ngram:tool_5+>tool_5+>tool_1",
+        "ngram:tool_5+>tool_5+>tool_2",
+        "ngram:tool_5+>tool_5+>tool_3",
+        "ngram:tool_5+>tool_5+>tool_4",
+        "ngram:tool_5+>tool_5+>tool_5+"
+      ],
+      "size": 106,
+      "size_by_order": {
+        "2": 25,
+        "3": 81
+      },
+      "source_families": [
+        "computer_use",
+        "general_assistant",
+        "mcp"
+      ],
+      "source_fit_runs": {
+        "computer_use": 1512,
+        "general_assistant": 7831,
+        "mcp": 6780
+      }
+    }
+  }
+}

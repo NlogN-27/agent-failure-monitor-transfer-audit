@@ -6,8 +6,8 @@
     "within": "held-out family"
   },
   "code_sha256": {
-    "scripts/run_manuscript_analysis.py": "a0a34797da402725876efd7e18723ca84cf2bbfac096bb6f1eb49d01becae681",
-    "src/trace_slicing/manuscript_analysis.py": "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47"
+    "scripts/run_manuscript_analysis.py": "f7e2eb5761050c66535aea14e638232522726f0bbd0f5db7be99990de8e5f658",
+    "src/trace_slicing/manuscript_analysis.py": "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3"
   },
   "frozen_result_branch": "no_signal",
   "inputs": {
@@ -69,7 +69,7 @@
     "families_with_changed_verdict": [],
     "rule": "a family is calibrated when |FPR - 0.10| <= 0.05 (frozen criterion); weighting changes the interpretation if any family's verdict flips"
   },
-  "interpretation_text": "SWE: source 4.19% unweighted / 8.85% weighted; target 96.61% unweighted / 90.31% equal-unit; MCP: source 24.55% unweighted / 9.99% weighted; target 0.28% unweighted / 0.22% equal-unit; General assistant: source 29.99% unweighted / 9.99% weighted; target 0.47% unweighted / 0.66% equal-unit; Computer use: source 2.22% unweighted / 9.42% weighted; target 53.15% unweighted / 50.07% equal-unit. Equal-unit weighting does not change the calibration-collapse interpretation: no family's verdict under the frozen \u00b15 pp criterion flips, so the target false-alarm departures are not explained by prevalence or unit-mixture differences.",
+  "interpretation_text": "SWE: source 4.19% unweighted / 8.85% weighted; target 96.61% unweighted / 90.31% equal-unit; MCP: source 24.55% unweighted / 9.99% weighted; target 0.28% unweighted / 0.22% equal-unit; General assistant: source 29.99% unweighted / 9.99% weighted; target 0.47% unweighted / 0.66% equal-unit; Computer use: source 2.22% unweighted / 9.42% weighted; target 53.15% unweighted / 50.07% equal-unit. Equal-unit weighting does not change the calibration-collapse interpretation: no family's verdict under the frozen \u00b15 pp criterion flips. This check rules out the tested aggregate weighting explanation; prevalence, unit composition, and other dataset shifts may still contribute.",
   "method": [
     "Each outer fold is refitted with the unchanged ftm.outer_fold (primary pairwise linear model, frozen C grid and leave-one-source-family-out C selection); tree, pooled, ablation and shuffle analyses are not run.",
     "Before any output is written, C, the C-selection table, coefficients, calibration slope/intercept/fallback, threshold, source row counts, isolation stages, target ranking, all-run and mixed-unit operating metrics, source-calibration metrics, source-eval ranking, primary_metrics entries and the frozen transfer AUROC bootstrap must equal failure_transfer_results.json within the stated tolerance.",
@@ -619,7 +619,7 @@
   "predictions_manifest_sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec",
   "runtime_seconds": 82.6,
   "schema": "calibration-weighting-audit/0.1",
-  "scope": "manuscript-only descriptive analysis of the frozen 75% primary pairwise model; not a new prediction experiment; frozen branch unchanged",
+  "scope": "post-result descriptive analysis of the frozen 75% primary pairwise model; not a new prediction experiment; frozen branch unchanged",
   "software": {
     "numpy": "2.2.6",
     "pyarrow": "18.1.0",

@@ -1,0 +1,360 @@
+{
+  "definitions": {
+    "additional_fpr_weighting": "equal unit; equal run within unit",
+    "comparison": ">= for AUROC and gain; absolute target-FPR deviation <= tolerance",
+    "family_order": [
+      "swe",
+      "mcp",
+      "general_assistant",
+      "computer_use"
+    ],
+    "frozen_fpr_weighting": "deployment; every target run counts once",
+    "minimum_transfer_minus_call_count": 0.05,
+    "nonzero_target_fpr_band": [
+      0.05,
+      0.2
+    ],
+    "portable_family_count": 3,
+    "target_fpr": 0.1
+  },
+  "frozen_result_branch": "no_signal",
+  "inputs": {
+    "operating_audit_path": "reports/calibration_weighting_audit.json",
+    "operating_audit_sha256": "5d2c850f0f965633fcfb2c64844065e61f7283eafb948a7643ae94912deb8e6f",
+    "results_path": "reports/failure_transfer_results.json",
+    "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
+    "script_path": "scripts/report_decision_threshold_sensitivity.py",
+    "script_sha256": "3b1fa90d1efe2eac42baf2a0fc492c4b29f18764c1de496d453afd44b3ed4daf"
+  },
+  "joint_portability_grid_by_weighting": {
+    "deployment": [
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [
+          "mcp",
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 2,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [
+          "mcp",
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 2,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      }
+    ],
+    "equal_unit": [
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [
+          "mcp",
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 2,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [
+          "mcp",
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 2,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.5
+      },
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.55
+      },
+      {
+        "families_meeting_all_conditions": [],
+        "fpr_tolerance": 0.05,
+        "n_families_meeting_all_conditions": 0,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.1,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      },
+      {
+        "families_meeting_all_conditions": [
+          "general_assistant"
+        ],
+        "fpr_tolerance": 0.2,
+        "n_families_meeting_all_conditions": 1,
+        "portable_at_three_family_rule": false,
+        "transfer_criterion": 0.6
+      }
+    ]
+  },
+  "maximum_joint_family_count": 2,
+  "nonzero_target_fpr_band_by_weighting": {
+    "deployment": {
+      "band": [
+        0.05,
+        0.2
+      ],
+      "families_meeting": [],
+      "n_families_meeting": 0
+    },
+    "equal_unit": {
+      "band": [
+        0.05,
+        0.2
+      ],
+      "families_meeting": [],
+      "n_families_meeting": 0
+    }
+  },
+  "reading": "Changing the within-family bar changes how many families meet that single condition. Across both FPR weightings, at most 2 families meet transfer, gain, and alarm conditions jointly, below the required three. The direct 5-20% target-FPR band admits at most 0 families. The wider additive bands include zero and admit near-silent alarms. The frozen no_signal branch is unchanged.",
+  "schema": "failure-transfer-decision-threshold-sensitivity/1.2",
+  "status": "post-result descriptive; no fitting, recalibration, or threshold selection",
+  "target_fpr_tolerance_by_weighting": {
+    "deployment": [
+      {
+        "families_meeting": [],
+        "n_families_meeting": 0,
+        "tolerance": 0.05
+      },
+      {
+        "families_meeting": [
+          "mcp",
+          "general_assistant"
+        ],
+        "n_families_meeting": 2,
+        "tolerance": 0.1
+      },
+      {
+        "families_meeting": [
+          "mcp",
+          "general_assistant"
+        ],
+        "n_families_meeting": 2,
+        "tolerance": 0.2
+      }
+    ],
+    "equal_unit": [
+      {
+        "families_meeting": [],
+        "n_families_meeting": 0,
+        "tolerance": 0.05
+      },
+      {
+        "families_meeting": [
+          "mcp",
+          "general_assistant"
+        ],
+        "n_families_meeting": 2,
+        "tolerance": 0.1
+      },
+      {
+        "families_meeting": [
+          "mcp",
+          "general_assistant"
+        ],
+        "n_families_meeting": 2,
+        "tolerance": 0.2
+      }
+    ]
+  },
+  "transfer_criterion": [
+    {
+      "criterion": 0.5,
+      "families_meeting": [
+        "swe",
+        "mcp",
+        "general_assistant"
+      ],
+      "n_families_meeting": 3
+    },
+    {
+      "criterion": 0.55,
+      "families_meeting": [
+        "general_assistant"
+      ],
+      "n_families_meeting": 1
+    },
+    {
+      "criterion": 0.6,
+      "families_meeting": [
+        "general_assistant"
+      ],
+      "n_families_meeting": 1
+    }
+  ],
+  "transfer_gain_criterion": {
+    "criterion": 0.05,
+    "families_meeting": [
+      "swe",
+      "mcp",
+      "general_assistant",
+      "computer_use"
+    ],
+    "n_families_meeting": 4
+  },
+  "values": {
+    "computer_use": {
+      "call_count_wu_auroc": 0.42333333333333334,
+      "target_deployment_fpr": 0.5314569536423841,
+      "target_deployment_fpr_deviation": 0.4314569536423841,
+      "target_equal_unit_fpr": 0.500709219858156,
+      "target_equal_unit_fpr_deviation": 0.400709219858156,
+      "transfer_minus_call_count": 0.05499999999999999,
+      "transfer_wu_auroc": 0.47833333333333333,
+      "within_wu_auroc": 0.5816666666666667
+    },
+    "general_assistant": {
+      "call_count_wu_auroc": 0.3638228055783429,
+      "target_deployment_fpr": 0.00468975468975469,
+      "target_deployment_fpr_deviation": 0.09531024531024532,
+      "target_equal_unit_fpr": 0.006570126039152587,
+      "target_equal_unit_fpr_deviation": 0.09342987396084741,
+      "transfer_minus_call_count": 0.23625922887612794,
+      "transfer_wu_auroc": 0.6000820344544708,
+      "within_wu_auroc": 0.6304347826086957
+    },
+    "mcp": {
+      "call_count_wu_auroc": 0.4238069414316703,
+      "target_deployment_fpr": 0.002828054298642534,
+      "target_deployment_fpr_deviation": 0.09717194570135747,
+      "target_equal_unit_fpr": 0.002178649237472767,
+      "target_equal_unit_fpr_deviation": 0.09782135076252724,
+      "transfer_minus_call_count": 0.1067425885755604,
+      "transfer_wu_auroc": 0.5305495300072307,
+      "within_wu_auroc": 0.6024945770065075
+    },
+    "swe": {
+      "call_count_wu_auroc": 0.4638525478258188,
+      "target_deployment_fpr": 0.9660979392865057,
+      "target_deployment_fpr_deviation": 0.8660979392865057,
+      "target_equal_unit_fpr": 0.9031007058754315,
+      "target_equal_unit_fpr_deviation": 0.8031007058754315,
+      "transfer_minus_call_count": 0.06365189097386842,
+      "transfer_wu_auroc": 0.5275044387996872,
+      "within_wu_auroc": 0.5497605586667003
+    }
+  },
+  "within_family_criterion": [
+    {
+      "criterion": 0.55,
+      "families_meeting": [
+        "mcp",
+        "general_assistant",
+        "computer_use"
+      ],
+      "n_families_meeting": 3
+    },
+    {
+      "criterion": 0.6,
+      "families_meeting": [
+        "mcp",
+        "general_assistant"
+      ],
+      "n_families_meeting": 2
+    },
+    {
+      "criterion": 0.65,
+      "families_meeting": [],
+      "n_families_meeting": 0
+    }
+  ]
+}

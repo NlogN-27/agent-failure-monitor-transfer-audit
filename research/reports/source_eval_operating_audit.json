@@ -8,7 +8,7 @@
   },
   "code_sha256": {
     "scripts/run_source_eval_operating_audit.py": "d2f53258df8e1d43ddabd50f77280bbe5c352ca668badd0514ded82a2dbea83b",
-    "src/trace_slicing/source_eval_operating_audit.py": "fd407a73f617aa7bf9f2317209991f0c929815cc51ea97e36e79471a35d71d57"
+    "src/trace_slicing/source_eval_operating_audit.py": "4dc8dbce41365a5c47e5f3dde0279f0f953b8cf55ecc636cee62b320d710e7d0"
   },
   "descriptive_reading": {
     "band": "|FPR - 0.10| <= 0.05, the frozen calibration criterion used as a descriptive reference only",
@@ -102,11 +102,11 @@
     "implementation_clarifications_sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae",
     "preregistration_raw_sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad",
     "prior_audit_path": "reports/calibration_weighting_audit.json",
-    "prior_audit_sha256": "6afd897b1d5102cab72b80c89b0a0fba6e745eac9eaf7b8b034f9942edd5c52c",
+    "prior_audit_sha256": "5d2c850f0f965633fcfb2c64844065e61f7283eafb948a7643ae94912deb8e6f",
     "results_path": "reports/failure_transfer_results.json",
     "results_sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9",
     "reused_code_sha256": {
-      "src/trace_slicing/manuscript_analysis.py": "eedce874afcfcd13405189d3983b7091f84437258a9e78eea44a47d43392cb47"
+      "src/trace_slicing/manuscript_analysis.py": "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3"
     }
   },
   "method": [

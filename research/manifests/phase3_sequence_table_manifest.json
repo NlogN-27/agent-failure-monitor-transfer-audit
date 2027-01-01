@@ -1,0 +1,169 @@
+{
+  "code_sha256": {
+    "scripts/audit_structural_feature_coverage.py": "455eaeb83ef88b472056ce62d98257b7c0b9c44c053befae34fb15089890918b",
+    "scripts/build_phase3_sequence_table.py": "1b72e2f2f300a6e6d3288ee6bd1a392aa039bdfd9bcb039ab69cfc2657f4c534",
+    "scripts/build_structural_feature_table.py": "ab532e23cf45d493ac5399f7fa9eff47fafb7da895d7844ddb88a99d29db1e39",
+    "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "src/trace_slicing/gelato_osworld_adapter.py": "b83bcb85d86d4227728ffda0b1f3023fdbb0aecd6eff06f7a73419ba273aaba5",
+    "src/trace_slicing/mcpmark_adapter.py": "addbe54e8cbf09ab9138e84de6f469fda5c8325a1dab2352cfd4bd26213b2393",
+    "src/trace_slicing/omnilingual_gaia2_adapter.py": "cf0aa456e1d52c0c6b801dc54a1befbca3bc62b51ac99f183c39ae50f5cf416f",
+    "src/trace_slicing/phase3_sequence.py": "7a2791ef5585fcd8d2a68e9f90501827dd7aff70b69d280ec4b742a1e1d6c84c",
+    "src/trace_slicing/source_identity_probe.py": "14bc4b9a5b9b51656a4dca97623f1f0d7956f23f178fbea228441429f6639b12",
+    "src/trace_slicing/structural_features.py": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057",
+    "src/trace_slicing/terminalbench_adapter.py": "88cece3e4eb501b9f70dca5c4bcc905228051b2ddf2aa93f88df449892fe83dc",
+    "tests/test_phase3_sequence.py": "4d00fbb54444d41df5c4c161ba737f44a90582001c19bfee874ebf02e3628a84",
+    "uv.lock": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+  },
+  "columns": [
+    "run_id",
+    "placeholder_sequence",
+    "final_call_count",
+    "truncated"
+  ],
+  "common_inputs_verified": {
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+  "counts": {
+    "max_final_call_count": 325,
+    "median_final_call_count": 50,
+    "rows": 105576,
+    "runs_with_unnamed_call": 13,
+    "total_calls": 5192957,
+    "truncated_runs": 313,
+    "unnamed_calls": 72,
+    "zero_call_runs": 258
+  },
+  "encoding": {
+    "final_call_count": "N = calls in the whole operation stream = sequence length",
+    "placeholder_sequence": "int32 list; tool_k -> k by first occurrence within the run, in operation-stream order; null element = call without a source tool name",
+    "run_id": "<dataset>:<run id>, the frozen feature-table key",
+    "truncated": "structural_features.is_truncated; truncated runs keep the reader's sequence and have unavailable frozen features"
+  },
+  "feature_reproduction": {
+    "counts": {
+      "rows": 422304,
+      "rows_by_progress": {
+        "100": 105576,
+        "25": 105576,
+        "50": 105576,
+        "75": 105576
+      },
+      "runs": 105576
+    },
+    "expected_logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+    "frozen_parquet_sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+    "logical_sha256": "b68b87f30f2f31e32507328c5a0d1ff691d63b88e26976741471b9d946b9f113",
+    "null_counts_match_frozen_and_coverage": true,
+    "parquet_sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446",
+    "reason_counts_match_frozen": true,
+    "same_pass": true
+  },
+  "input_manifest": {
+    "columns_read": [
+      "run_id"
+    ],
+    "file": "failure_transfer_dataset_manifest.json",
+    "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+  },
+  "logical_hash_rule": "sha256 of JSON lines [[column, value], ...] in column order; lists as JSON arrays, null elements as null",
+  "logical_sha256": "aac348dd0b18d11a7859d89d13faa3309c3df84fe0c2517c72bdcbfcd26b03d1",
+  "parallelism": {
+    "max_workers": 8,
+    "numerical_threads": 1,
+    "unit": "one process per source",
+    "workers": 6
+  },
+  "parquet": {
+    "bytes": 3482702,
+    "rebuilds_identical": true,
+    "settings": {
+      "compression": "zstd",
+      "compression_level": 9,
+      "data_page_version": "2.0",
+      "row_group_size": 65536,
+      "use_dictionary": false,
+      "version": "2.6",
+      "write_statistics": true
+    },
+    "sha256": "3bd1b65e583525fbe0d0f431bb291c8991eb6ebc41119a7bc49b261ceb1ed47c"
+  },
+  "procedure": "phase3_prep_2026-12-31/S0_SEQUENCE_EXTRACTION.md",
+  "procedure_sha256": "0e5856e49a7ffb75665c0546c4304b63f52f3538de30152e00e5d20451980c57",
+  "read_path": "coverage loaders -> FeatureView (events, steps, truncation flag only)",
+  "row_order": [
+    "run_id"
+  ],
+  "schema": "phase3-sequence-table-manifest/1.0",
+  "software": {
+    "agentpile": "0.3.1@c8095e2d96e83271f9acd7701ad20cbdca6b399f",
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.1"
+  },
+  "source_pins": {
+    "gelato_osworld": "b9495a8eca361b16d564e62cc0041ed3aecef618",
+    "mcpmark": "e50578f0ab904d8e6a7c576c387c1e76ae482c89",
+    "omnilingual_gaia2": "a40f8b318cc2267b8916c8cdc7d2b4f778e4e382",
+    "terminalbench2": "04e8940f5b6736a7ce8d22224fe2f2af74163ed2"
+  },
+  "status": "S0 label-free placeholder sequences; local-only run-level output",
+  "table": "phase3_sequence_table.parquet"
+}

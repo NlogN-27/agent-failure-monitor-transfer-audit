@@ -1,0 +1,165 @@
+{
+  "attempt_log": {
+    "note": "global attempt log not edited by this runner; owner appends this record",
+    "path": "phase3_prep_2026-12-31/EXECUTION_ATTEMPTS.json",
+    "proposed_entry": {
+      "attempt": 2,
+      "kind": "3D",
+      "outputs_sha256": {
+        "phase3d_worst_source_threshold.json": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c",
+        "phase3d_worst_source_threshold.md": "6f346389a8125e4e26d274a17f73087e30adfb279d41aaf49cd2922780b9ed84"
+      },
+      "started_utc": "2026-12-31T20:27:12.383240+00:00",
+      "status": "completed"
+    },
+    "sha256_at_preflight": "efda6b6da12bd6148b6d36eed4dc1da7c612d08853c28e8db46a702cc01219ff"
+  },
+  "code_sha256": {
+    "scripts/run_failure_transfer.py": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff",
+    "scripts/run_phase3d_worst_source_threshold.py": "483cd49fc48d436f088172d6cf7c01970e2aa38fef31d3f40e5b4cc58ebf5df1",
+    "src/trace_slicing/failure_transfer_model.py": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d",
+    "src/trace_slicing/feature_table.py": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4",
+    "src/trace_slicing/manuscript_analysis.py": "8595b27fa9aeaa6b61cd7dbb4e4f6a0d89f679a096b9b6e610d4d716171133d3",
+    "src/trace_slicing/phase3_worst_source_threshold.py": "befb2afd0f771b9d056b7d862c2085c0d216c82bcfa9dcffaa9e119bde7b45eb",
+    "src/trace_slicing/source_eval_operating_audit.py": "4dc8dbce41365a5c47e5f3dde0279f0f953b8cf55ecc636cee62b320d710e7d0",
+    "tests/test_phase3_worst_source_threshold.py": "f9a249160262d7ca3b5ee91ae3d9319913905082d83b28f4bf41d7a647fbfedb"
+  },
+  "common_sha256": "dcd9c03eedd1b86e837366d68ee968b4f47e9d1aa5d866b878425cfe57c54666",
+  "execution": {
+    "command": "python scripts/run_phase3d_worst_source_threshold.py --execute",
+    "derivation_blas": {
+      "env": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "pools": [
+        {
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "version": null
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "version": "0.3.29"
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "version": "0.3.28"
+        }
+      ]
+    },
+    "finished_utc": "2026-12-31T20:28:42.752675+00:00",
+    "max_workers": 8,
+    "refit_blas": {
+      "env": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "pools": [
+        {
+          "internal_api": "openmp",
+          "num_threads": 48,
+          "version": null
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 48,
+          "version": "0.3.29"
+        },
+        {
+          "internal_api": "openblas",
+          "num_threads": 48,
+          "version": "0.3.28"
+        }
+      ]
+    },
+    "refit_seconds": 61.2,
+    "runtime_seconds": 90.4,
+    "started_utc": "2026-12-31T20:27:12.383240+00:00",
+    "worker_processes": 1
+  },
+  "inputs": {
+    "dataset_manifest": {
+      "path": "manifests/failure_transfer_dataset_manifest.json",
+      "sha256": "f149a285f6a6345a93488b725dd208079519a82b902912f65fab3434183bc15b"
+    },
+    "environment_lock": {
+      "path": "uv.lock",
+      "sha256": "686b258da1b7eab1d9b6250b3684376b03ecf2cbe84a7e9e275a5ff0a1c49907"
+    },
+    "failure_transfer_model": {
+      "path": "src/trace_slicing/failure_transfer_model.py",
+      "sha256": "3056c1cb14cc2bb9a8924e4e02f20348378a19046d94747a5b86d7f76a4ccb6d"
+    },
+    "feature_table": {
+      "path": "manifests/structural_feature_table.parquet",
+      "sha256": "bf8338b614190a72fe312a0f1e12cba35280610d948b35628132954cbcd9d446"
+    },
+    "feature_table_code": {
+      "path": "src/trace_slicing/feature_table.py",
+      "sha256": "051f3d07f8e162f2a7134a08ebd52fb5433690243842e0beba8886ac53fea5a4"
+    },
+    "feature_table_manifest": {
+      "path": "manifests/structural_feature_table_manifest.json",
+      "sha256": "a756e291726be0764e64b48ccfa825a483ab6325d6e61f3ff5f5bdd3e50e3179"
+    },
+    "frozen_runner": {
+      "path": "scripts/run_failure_transfer.py",
+      "sha256": "43e70e8eca576bd77420e3c1399f3492f260132ee121d4179c72e38f47abf4ff"
+    },
+    "implementation_clarifications": {
+      "path": "manifests/failure_transfer_implementation_clarifications.json",
+      "sha256": "0bdb0421b97827c7a056c5f232eda2bd7a6e99b50990d6e41d30fe601558f4ae"
+    },
+    "predictions": {
+      "path": "reports/failure_transfer_primary_predictions.parquet",
+      "sha256": "ae791cdf3201403fbb516fb2e6c0ecfceb904164a350632f7e0a443cdfe53cf0"
+    },
+    "predictions_manifest": {
+      "path": "reports/failure_transfer_primary_predictions_manifest.json",
+      "sha256": "1dc90dbf3cd9d15216142ccf7bc1663e8815f5786d65839aef9c7f750c344fec"
+    },
+    "preregistration": {
+      "path": "manifests/failure_transfer_preregistration.json",
+      "sha256": "9a967136977ebf6ccc2b1531e22cd43431c5f31e87110212587089d1330d3fad"
+    },
+    "results": {
+      "path": "reports/failure_transfer_results.json",
+      "sha256": "ea9e1254a87985f03fa8bf241ca18ab32a68470bfa09019267515bdf6858a6c9"
+    },
+    "structural_features": {
+      "path": "src/trace_slicing/structural_features.py",
+      "sha256": "a03c442f3f42176bc9a5aa482262e6872d82bcc0170a0903d5469c9e269d5057"
+    },
+    "target_assisted_baselines": {
+      "path": "src/trace_slicing/target_assisted_baselines.py",
+      "sha256": "dcd84f1861e7cc5f7a3b228af9c32f7034af579820615e4bf2b2e5052ff99333"
+    }
+  },
+  "outputs": {
+    "phase3d_worst_source_threshold.json": {
+      "bytes": 669413,
+      "sha256": "2261264f351f6c1e28a8d00fbdd31846b358717ebdf2840bccbc5b1d60f9442c"
+    },
+    "phase3d_worst_source_threshold.md": {
+      "bytes": 15575,
+      "sha256": "6f346389a8125e4e26d274a17f73087e30adfb279d41aaf49cd2922780b9ed84"
+    }
+  },
+  "protocol_sha256": "aa311049f6c1aec315b3fa7f12acb5dd3e4740d0010918f7f6fc72e042a5c2c9",
+  "run_level_outputs": "none written",
+  "schema": "failure-transfer-phase3-3d-manifest/1.0",
+  "software": {
+    "numpy": "2.2.6",
+    "pyarrow": "18.1.0",
+    "python": "3.12.14",
+    "scipy": "1.15.1",
+    "sklearn": "1.6.1"
+  },
+  "status": "post-result exploratory",
+  "study": "3D"
+}
